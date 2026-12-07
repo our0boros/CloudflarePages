@@ -1,7 +1,7 @@
 """Bake fixed-camera 3D models into depth-sorted sprites. Run with Pillow; not part of deployment."""
 import json, math, random
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 OUT=Path(__file__).resolve().parents[1]/'public/assets/atlas/city'
 OUT.mkdir(exist_ok=True)
@@ -10,7 +10,7 @@ def project(p):
     x,y,z=p; return (round(800+30*(x-z)/S),round(435+18.7*(x+z)/S-23.45*y))
 def at(u,v):return ((u+v)/S,(v-u)/S)
 def tint(c,m):return tuple(min(255,round(int(c[i:i+2],16)*m)) for i in (0,2,4))
-stone='e5cdaa'; white='f8e3bc'; roof='ba6344'; brick='ac815e'; shade='485959'; pine='586d56'
+stone='f8f8f8'; white='ffffff'; roof='f4f4f4'; brick='eaeaea'; shade='999999'; pine='d5d5d5'
 def face(points,c,m=1): polys.append((sum(x+.96*y+z for x,y,z in points)/len(points),[project(p) for p in points],tint(c,m)))
 def render(draw):
     for _,p,c in sorted(polys,key=lambda k:k[0]):draw.polygon(p,fill=c)
@@ -85,7 +85,7 @@ def scene(kind,x,z):
     elif kind=='gate':
         arch(x,z,2.5);tower(x-1.8,z);tower(x+1.8,z)
     elif kind=='gardens':
-        tier(x,z,4.2,3.2);box(x,.61,z,3.5,.04,2.4,'6da3a0');
+        tier(x,z,4.2,3.2);box(x,.61,z,3.5,.04,2.4,'ededed');
         for dx in [-2.4,2.4]:
             for dz in [-1.6,0,1.6]:tree(x+dx,z+dz)
     elif kind=='beacon':
@@ -100,29 +100,37 @@ edge=[]
 for i in range(76):
     a=T*i/76;r=1+.040*math.cos(5*a)+.027*math.sin(7*a)+R.uniform(-.014,.014);edge.append(at(24.4*r*math.cos(a),18.6*r*math.sin(a)))
 def coastline(scale,y):return [project((x*scale,y,z*scale)) for x,z in edge]
-for scale,col in [(1.065,'#8eb7b3'),(1.047,'#a8c6bd'),(1.035,'#c7d4be')]:draw.polygon(coastline(scale,-.60),fill=col)
+for scale,col in [(1.055,'#dcdcdc'),(1.052,'#fafafa'),(1.027,'#e1e1e1'),(1.023,'#f5f5f5')]:draw.polygon(coastline(scale,-.6),fill=col)
 for i,(x,z) in enumerate(edge):
     X,Z=edge[(i+1)%len(edge)];face([(x,0,z),(X,0,Z),(X*1.015,-.8,Z*1.015),(x*1.015,-.8,z*1.015)],brick,.7+R.random()*.38)
-render(draw);draw.polygon(coastline(1,0),fill='#c9c5a6');mask=Image.new('L',(W,H));ImageDraw.Draw(mask).polygon(coastline(.98,0),fill=255)
+render(draw);draw.polygon(coastline(1,0),fill='#fdfdfd');mask=Image.new('L',(W,H));ImageDraw.Draw(mask).polygon(coastline(.98,0),fill=255)
 yard=Image.new('RGBA',(W,H));d=ImageDraw.Draw(yard)
 for i in range(-7,8):
     for j in range(-7,8):
-        x,z=i*4.8,j*4.8; c=R.choice(['#c6c4a4','#bbbba1','#d4c6a5','#c6bd9a','#cbc3a4']);d.polygon([project((x+a,0,z+b)) for a,b in [(-2,-2),(2,-2),(2,2),(-2,2)]],fill=c)
+        x,z=i*4.8,j*4.8; c=R.choice(['#f8f8f8','#fbfbfb','#f4f4f4','#f2f2f2']);d.polygon([project((x+a,0,z+b)) for a,b in [(-2,-2),(2,-2),(2,2),(-2,2)]],fill=c)
 for k in range(-8,9):
-    for a,b in [((k*4.8+2.4,0,-38),(k*4.8+2.4,0,38)),((-38,0,k*4.8+2.4),(38,0,k*4.8+2.4))]:d.line((project(a),project(b)),fill='#e8d8b8',width=5)
+    for a,b in [((k*4.8+2.4,0,-38),(k*4.8+2.4,0,38)),((-38,0,k*4.8+2.4),(38,0,k*4.8+2.4))]:d.line((project(a),project(b)),fill='#c9c9c9',width=1)
 for i in range(6400):
-    x=R.randrange(W);y=R.randrange(H);d.point((x,y),fill=R.choice(['#aeb2a0','#ede0bb']))
+    x=R.randrange(W);y=R.randrange(H);d.point((x,y),fill=R.choice(['#dedede','#ffffff']))
 yard.putalpha(Image.composite(yard.getchannel('A'),Image.new('L',(W,H)),mask));base.alpha_composite(yard);draw=ImageDraw.Draw(base)
-for r in [5,4.7,4.4]:draw.line([project(p) for p in ring(0,.1,0,r,80)+ring(0,.1,0,r,80)[:1]],fill='#ece0bb',width=2)
+for r in [5,4.7,4.4]:draw.line([project(p) for p in ring(0,.1,0,r,80)+ring(0,.1,0,r,80)[:1]],fill='#bababa',width=2)
 # A little masonry survives at the beginning, so the island reads as a ruin in the fog.
 for u,v in [(-18,1),(-9,-12),(13,-9),(16,7),(-8,12)]:
     x,z=at(u,v);tier(x,z,2.4,1.6);drum(x,.60,z,.30,.27,R.uniform(.7,1.3),white,10)
-render(draw);base.save(OUT/'island.webp',quality=88,method=6)
+render(draw)
 sites=[(-12,3,'sanctuary'),(11,-5,'houses'),(-4,-13,'aqueduct'),(9,8,'gardens'),(-11,-7,'houses'),(17,2,'beacon'),(-6,11,'houses'),(5,-13,'rotunda'),(-18,-3,'gate'),(1,14,'theatre'),(16,-7,'houses'),(-11,9,'gardens'),(7,12,'houses'),(-15,-8,'basilica'),(0,-8,'gardens'),(16,7,'houses'),(-2,9,'gate'),(11,-12,'sanctuary'),(-19,4,'houses'),(1,-16,'houses'),(19,-1,'houses'),(-9,-13,'beacon'),(-13,6,'houses'),(13,2,'basilica')]
 items=[]
 for idx,(u,v,k) in enumerate(sites):
     x,z=at(u,v);im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im);scene(k,x,z)
     # Each structure's shadow is baked into the same sprite so it fades with the building.
-    ground=[project((x+a+.65,.12,z+b+.80)) for a,b in [(-2.2,-1.7),(1.9,-1.7),(2.3,2),(-1.9,2)]];d.polygon(ground,fill=(61,78,71,65));render(d)
+    ground=[project((x+a+.65,.12,z+b+.80)) for a,b in [(-2.2,-1.7),(1.9,-1.7),(2.3,2),(-1.9,2)]];d.polygon(ground,fill=(50,50,50,55));render(d)
     l,t,r,b=im.getbbox();im.crop((l,t,r,b)).save(OUT/f'{idx}.webp',quality=92,method=6);items.append(dict(n=idx,x=l,y=t,w=r-l,h=b-t,depth=v))
 (OUT/'map.json').write_text(json.dumps(sorted(items,key=lambda i:i['depth']),separators=(',',':')))
+# The first impression is a graphite working drawing of the *same* buildings.
+# As the opaque marble impressions register over it, edges stay aligned at every stage.
+for item in sorted(items,key=lambda i:i['depth']):
+    sprite=Image.open(OUT/f"{item['n']}.webp").convert('RGBA');gray=Image.new('L',sprite.size,255);gray.paste(sprite.convert('L'),mask=sprite.getchannel('A'))
+    line=ImageChops.subtract(gray.filter(ImageFilter.MaxFilter(3)),gray.filter(ImageFilter.MinFilter(3)))
+    ink=Image.new('RGBA',gray.size,(65,66,79));ink.putalpha(line.point(lambda x:min(125,int(x*.98))))
+    base.alpha_composite(ink,(item['x'],item['y']))
+base.save(OUT/'island.webp',quality=92,method=6)

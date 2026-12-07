@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 130">
+<title>Engraved study of a fluted Doric column</title>
+<defs><pattern id="lathe" width="7" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><path d="M0 1h7" stroke="white" stroke-width="1.7"/></pattern><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="white"/></pattern></defs>
+<path fill="#2938c7" d="M0 0h192v130H0z"/><circle cx="136" cy="64" r="51" fill="url(#dots)"/>
+<g transform="translate(10 4) rotate(-17 70 70)"><path fill="#2938c7" stroke="white" d="M12 0h105v9h-5v7h-5q-1 11-16 16l3 111H37l3-111Q24 27 23 16h-5V9h-6Z"/><path fill="url(#lathe)" d="M12 0h105v9h-5v7h-5q-1 11-16 16H40Q24 27 23 16h-5V9h-6Z"/><g fill="none" stroke="white"><path d="M12 9h105M18 16h94M33 28h63M39 32h53M40 35h51"/><path d="M43 37q2-4 4 0l-2 106h-5zm9 0q3-4 5 0l-1 106h-5zm10 0q3-4 6 0v106h-7zm12 0q3-4 5 0l2 106h-6zm10 0q3-4 4 0l4 106h-5z"/></g></g><path d="m0 115 192-83M145 0v130" stroke="white" opacity=".55" stroke-dasharray="3 3" fill="none"/><path d="M142 32h7m-4-4v8" stroke="white"/></svg>
