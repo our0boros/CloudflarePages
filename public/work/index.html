@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Hongjun Xu</title>
+<meta name="description" content="Research systems by Hongjun Xu: experience compilation, portable operator tables, executable world models, training-free multimodal retrieval, and efficient vision.">
+<meta property="og:title" content="Work — Hongjun Xu">
+<meta property="og:description" content="Five systems, one through-line: what to keep, in what form, and how to know it still holds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Hongjun Xu — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17"/>
+      <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+    </svg>
+    <span>HX</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/work/" aria-current="page">Work</a>
+    <a href="/#papers">Papers</a>
+    <a href="/writing/">Writing</a>
+    <a href="/gadgets/">Gadgets</a>
+    <a href="/about/">About</a>
+  </nav>
+  <span class="nav-meta">HK <b id="clock">--:--</b> HKT</span>
+</header>
+
+<main class="doc-main">
+  <div class="wrap">
+    <section class="doc-hero">
+      <div>
+        <p class="eyebrow"><span class="num">W1</span> Work index</p>
+        <h1>Five<br>systems.</h1>
+      </div>
+      <div>
+        <p class="lede">
+          One through-line: <b>what to keep, in what form, and how to know it still holds</b> when the world
+          changes underneath. Each project takes a different cut at the same problem — experience, priors,
+          simulators, retrieval, and the cost of inference.
+        </p>
+      </div>
+    </section>
+
+    <div style="padding:clamp(44px,6vw,72px) 0 0">
+      <div class="project-head">
+        <span>No.</span><span>System</span><span>Area</span><span>Status</span><span style="text-align:right">Link</span>
+      </div>
+
+      <div class="project-row">
+        <span class="n">01</span>
+        <h3><a href="/projects/experiencecompiler/">ExperienceCompiler</a><small>Evaluator-grounded experience, compiled into callable artifacts.</small></h3>
+        <span class="meta">Agent experience<br>Artifact compilation</span>
+        <span class="meta">2026<br>Under review</span>
+        <span class="go"><a href="/projects/experiencecompiler/">Project ↗</a></span>
+      </div>
+
+      <div class="project-row">
+        <span class="n">02</span>
+        <h3><a href="/projects/mosaicpfn/">MosaicPFN</a><small>Portable operator tables for unseen environments.</small></h3>
+        <span class="meta">Prior-fitted networks<br>System identification</span>
+        <span class="meta">2026<br>Preprint</span>
+        <span class="go"><a href="/projects/mosaicpfn/">Project ↗</a></span>
+      </div>
+
+      <div class="project-row" id="patchworld">
+        <span class="n">03</span>
+        <h3>PatchWorld<small>Executable world models, repaired by counterexample.</small></h3>
+        <span class="meta">World models<br>Program induction</span>
+        <span class="meta">2026<br>Under review</span>
+        <span class="go" style="color:var(--dim-2)">Private</span>
+      </div>
+
+      <div class="project-row">
+        <span class="n">04</span>
+        <h3><a href="https://github.com/our0boros/MERO">MERO</a><small>Training-free multimodal retrieval by evolving prompts.</small></h3>
+        <span class="meta">Multimodal retrieval<br>Prompt optimization</span>
+        <span class="meta">2026<br>CIBDA 2026 · accepted</span>
+        <span class="go"><a href="https://github.com/our0boros/MERO">Code ↗</a></span>
+      </div>
+
+      <div class="project-row" id="reslite">
+        <span class="n">05</span>
+        <h3>ResLite<small>A small CNN that keeps most of the accuracy.</small></h3>
+        <span class="meta">Efficient vision<br>Image classification</span>
+        <span class="meta">2025<br>AIPT 2025 · published</span>
+        <span class="go" style="color:var(--dim-2)">Private</span>
+      </div>
+    </div>
+
+    <section class="doc-section" style="padding-top:clamp(64px,8vw,96px)">
+      <h2>Open questions</h2>
+      <div class="cv-item">
+        <div class="cv-when">01</div>
+        <div class="cv-what"><h3>When does an experience become an artifact?</h3><p>A trace is evidence. An artifact is a claim that can be re-invoked. The gap between them is where most agent memory quietly fails.</p></div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-when">02</div>
+        <div class="cv-what"><h3>Can a prior carry structure without carrying a domain?</h3><p>Portable operator tables are one attempt: infer couplings and hidden state from a short log, then leave the weights alone.</p></div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-when">03</div>
+        <div class="cv-what"><h3>What makes an executable model trustworthy after the world shifts?</h3><p>A simulator is only as good as the counterexample that has not arrived yet. Repair has to be part of the interface, not an afterthought.</p></div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-when">04</div>
+        <div class="cv-what"><h3>How much can be won by changing the question instead of the weights?</h3><p>Prompt search and layer selection are cheap interventions with surprising reach — and a useful stress test for what fine-tuning actually buys.</p></div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Elsewhere</h2>
+      <p class="doc-foot-links" style="margin-top:0">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/#papers">Papers</a>
+        <a href="/gadgets/">Gadgets</a>
+        <a href="/writing/">Writing</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </p>
+      <p style="margin-top:26px;max-width:66ch;font-size:12.5px;line-height:1.7;color:var(--dim)">
+        Some repositories stay private while a manuscript is under review. Drafts and artifacts are available on
+        request — the fastest way to reach me is email.
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Let's make something<br>that <em>remembers.</em></h2>
+      <a class="footer-mail" href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hongjun Xu · Hong Kong</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/assets/CV_HongjunXu.pdf">CV</a>
+        <a href="/archive/">Operator files</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </nav>
+      <span>Static archive · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/doc.js"></script>
+</body>
+</html>

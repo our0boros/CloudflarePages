@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadgets — Hongjun Xu</title>
+<meta name="description" content="Small tools built for the pleasure of making a system behave: a cube sudoku, a marble sculpting toy, a lo-fi room, a zip tool, a terminal fluid sim, an image-to-Excel converter.">
+<meta property="og:title" content="Gadgets — Hongjun Xu">
+<meta property="og:description" content="Small tools, built to be used once and kept.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Hongjun Xu — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17"/>
+      <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+    </svg>
+    <span>HX</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/work/">Work</a>
+    <a href="/#papers">Papers</a>
+    <a href="/writing/">Writing</a>
+    <a href="/gadgets/" aria-current="page">Gadgets</a>
+    <a href="/about/">About</a>
+  </nav>
+  <span class="nav-meta">HK <b id="clock">--:--</b> HKT</span>
+</header>
+
+<main class="doc-main">
+  <div class="wrap">
+    <section class="doc-hero">
+      <div>
+        <p class="eyebrow"><span class="num">03</span> Gadgets</p>
+        <h1>Small tools, <em>kept.</em></h1>
+      </div>
+      <p class="lede">
+        Not every idea deserves a paper. Some deserve a weekend, a single executable, and a small
+        audience of one.
+      </p>
+    </section>
+
+    <div class="doc-grid">
+      <aside class="doc-aside">
+        <p class="aside-label">Index</p>
+        <p class="aside-note">
+          Six tools, all self-contained. No accounts, no telemetry, no cloud. Built with Rust, Go,
+          TypeScript and Python — whichever was least in the way.
+        </p>
+        <p class="aside-note">
+          More experiments live on <a href="https://github.com/our0boros">GitHub</a>.
+        </p>
+      </aside>
+
+      <div class="doc-content">
+        <div class="gadget-grid">
+
+          <a class="gadget" href="https://github.com/our0boros/SuDoKube-CLI">
+            <div class="gadget-top"><span class="gadget-num">01</span><span class="gadget-tag">Rust</span></div>
+            <h3>SuDoKube</h3>
+            <p>
+              Sudoku on the surface of a 9×9×9 cube. 386 cells, six faces, shared edges — a digit
+              placed on one face changes what is legal on another. Constraint-propagation generator,
+              SQLite autosave, and a terminal UI with a rotating 3D preview.
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+          <a class="gadget" href="https://github.com/our0boros/Michelangelo">
+            <div class="gadget-top"><span class="gadget-num">02</span><span class="gadget-tag">Three.js</span></div>
+            <h3>Michelangelo</h3>
+            <p>
+              A marble sculpting toy in the browser. Voxel and SDF operations carve and accumulate
+              stone in real time; the interesting part is how much shape you can get from a few
+              hundred lines of shader and a very forgiving light.
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+          <a class="gadget" href="https://github.com/our0boros/lofi-room">
+            <div class="gadget-top"><span class="gadget-num">03</span><span class="gadget-tag">React</span></div>
+            <h3>Lo-fi Room</h3>
+            <p>
+              A small lo-fi player with a room you can furnish with ambience: rain, keyboard, tape
+              hiss. Built to answer a simple question — how little interface does a music player
+              actually need?
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+          <a class="gadget" href="https://github.com/our0boros/AnyZip">
+            <div class="gadget-top"><span class="gadget-num">04</span><span class="gadget-tag">Rust</span></div>
+            <h3>AnyZip</h3>
+            <p>
+              A Windows zip tool that is one exe, needs no installer, no administrator rights, and
+              no network. Made after one too many archive utilities that wanted an account to
+              extract a folder.
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+          <a class="gadget" href="https://github.com/our0boros/FlowSim">
+            <div class="gadget-top"><span class="gadget-num">05</span><span class="gadget-tag">Go</span></div>
+            <h3>FlowSim</h3>
+            <p>
+              A two-dimensional fluid simulation that runs in a character terminal, in the lineage
+              of the IOCCC endoh1.c. Water falls, splashes, and settles into ASCII — a good reminder
+              that a display is just a grid you agree to update.
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+          <a class="gadget" href="https://github.com/our0boros/image2excel">
+            <div class="gadget-top"><span class="gadget-num">06</span><span class="gadget-tag">Python</span></div>
+            <h3>image2excel</h3>
+            <p>
+              Converts an image into an Excel workbook whose cells are colored from the source
+              pixels. Objectively useless; an excellent test of how far conditional formatting can
+              be pushed before Excel gives up.
+            </p>
+            <span class="gadget-link">Repository ↗</span>
+          </a>
+
+        </div>
+
+        <p class="doc-note">
+          Earlier versions of several of these were built for specific machines and never
+          generalized. The ones listed here are the ones that survived a second user.
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h3>Let's make something<br>that <em>remembers.</em></h3>
+      <a class="footer-mail" href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hongjun Xu · Hong Kong</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/assets/CV_HongjunXu.pdf">CV</a>
+        <a href="/archive/">Operator files</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </nav>
+      <span>Static archive · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/doc.js"></script>
+</body>
+</html>

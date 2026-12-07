@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator files — Hongjun Xu</title>
+<meta name="description" content="A fan-format archive of research projects as operator cards: class, faction, skills, and the cost of deploying them.">
+<meta property="og:title" content="Operator files — Hongjun Xu">
+<meta property="og:description" content="Every project as a unit: a class, a cost, a way of changing the board.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Hongjun Xu — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17"/>
+      <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+    </svg>
+    <span>HX</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/work/">Work</a>
+    <a href="/#papers">Papers</a>
+    <a href="/writing/">Writing</a>
+    <a href="/gadgets/">Gadgets</a>
+    <a href="/about/">About</a>
+  </nav>
+  <span class="nav-meta">HK <b id="clock">--:--</b> HKT</span>
+</header>
+
+<main class="doc-main">
+  <div class="wrap">
+    <section class="archive-hero">
+      <div>
+        <p class="eyebrow"><span class="num">04</span> Archive · Classified</p>
+        <h1>Operator <em>files.</em></h1>
+      </div>
+      <p class="lede">
+        Every project as a unit: a class, a cost, a way of changing the board. A fan-format
+        experiment in describing research the way a game describes a character.
+      </p>
+    </section>
+
+    <section class="operator" id="compiler">
+      <div class="operator-poster">
+        <img src="/assets/img/operator-compiler.png" alt="The Compiler, an archivist in a long coat holding a glowing cube in a foggy library.">
+        <span class="serial">File 01 · Compiler · 6★</span>
+      </div>
+      <div class="operator-info">
+        <p class="stars">★★★★★★</p>
+        <p class="class">Caster · Knowledge systems · The Archive</p>
+        <h2>The <em>Compiler.</em></h2>
+        <p class="quote">
+          "Every trace that passes the gate becomes a tool. The rest becomes a lesson."
+        </p>
+        <dl class="operator-stats">
+          <div><dt>Rarity</dt><dd>6★</dd></div>
+          <div><dt>Class</dt><dd>Caster</dd></div>
+          <div><dt>Faction</dt><dd>The Archive</dd></div>
+          <div><dt>Trait</dt><dd>Compiles verified traces</dd></div>
+          <div><dt>Deploy cost</dt><dd>One evaluator</dd></div>
+          <div><dt>Range</dt><dd>One instance</dd></div>
+        </dl>
+        <dl class="operator-abilities">
+          <div class="ability"><dt>Talent</dt><dd><b>Provenance.</b> Every artifact remembers the trace, the evaluator, and the conditions under which it passed.</dd></div>
+          <div class="ability"><dt>Skill I</dt><dd><b>Compile.</b> Turns a passing subtask trace into a parameterized, callable artifact. Removes the details that belonged to one workbook.</dd></div>
+          <div class="ability"><dt>Skill II</dt><dd><b>Revise backwards.</b> When an invocation fails, walks back to the first step whose precondition no longer holds — instead of patching the answer.</dd></div>
+        </dl>
+        <p class="operator-note">
+          The Compiler is ExperienceCompiler rendered as a unit: evaluator-gated traces, compiled
+          into callable artifacts, revised at the joint that broke. 72.1% on
+          SpreadsheetBench-Verified; 43.3% → 63.3% after freezing the registry and moving it.
+          <a href="/projects/experiencecompiler/">Open the paper →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="doc-section" style="padding-top:56px">
+      <h2>Sealed files</h2>
+      <p class="doc-lead">The rest of the pool is <em>still in review.</em></p>
+      <div class="locked-grid">
+        <div class="locked"><span>02 · The Seer<br>MosaicPFN</span></div>
+        <div class="locked"><span>03 · The Artificer<br>PatchWorld</span></div>
+        <div class="locked"><span>04 · The Scout<br>MERO</span></div>
+        <div class="locked"><span>05 · The Sniper<br>ResLite</span></div>
+        <div class="locked"><span>06 · The Geometer<br>SuDoKube</span></div>
+      </div>
+      <p class="doc-note">
+        A note on the format: this is a design experiment, not a game. There is no gacha, no
+        currency, and no rate-up. The cards are a way of asking what each project actually costs
+        to deploy — and what it changes once it is on the board. Character art is generated;
+        typography and rules are hand-set.
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Let's make something<br>that <em>remembers.</em></h2>
+      <a class="footer-mail" href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hongjun Xu · Hong Kong</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/assets/CV_HongjunXu.pdf">CV</a>
+        <a href="/archive/">Operator files</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </nav>
+      <span>Static archive · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/doc.js"></script>
+</body>
+</html>

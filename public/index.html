@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19232a"><title>Pantheon · A research atlas</title>
+<meta name="description" content="A six-sided Sudoku restores an architectural print. Explore research on agent experience, priors and world models.">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/atlas/atlas.css"></head><body>
+<header class="mast"><a class="wordmark" href="/" aria-label="Pantheon home"><i class="sigil" aria-hidden="true"></i>PANTHEON</a><nav aria-label="Site"><a href="#papers">Work</a><a href="/writing/">Notes</a><a href="/gadgets/">Tools</a><a href="/about/">About</a></nav></header>
+<main><section class="excavation" aria-label="Interactive excavation"><div class="stage">
+<div class="plate"><div class="plate-head"><span>FIELD ATLAS <b>/</b> PLATE 01</span><span>AXONOMETRIC STUDY</span></div>
+<div class="terrain"><canvas id="terrain" role="img" aria-label="A screen-printed temple with a terracotta rotunda, marble colonnades and processional steps, reconstructed from mosaic fragments."></canvas></div>
+<div class="plate-title"><div class="kicker">RESEARCH EXCAVATION <span lang="zh">／ 知识考古</span></div><h1>PAN<span>THEON</span></h1></div>
+<div id="find" class="find" hidden><small id="findSerial"></small><a id="findLink"></a></div>
+<div class="plate-caption"><span><i class="register"></i> Fig. 01 &nbsp; / &nbsp; The rotunda</span><span id="plateState">UNSURVEYED</span></div></div>
+<section class="instrument" aria-label="SuDoKube puzzle">
+<div class="instrument-top"><b>SK<span>/</span>09</b><span>SURFACE INSTRUMENT<br>6 FACES · 386 CELLS</span></div>
+<div class="table" id="table"><div class="orbit"><div id="cube" aria-label="Rotatable Sudoku cube"></div></div><span class="cross a">+</span><span class="cross b">+</span></div>
+<div class="controls"><div class="ctrl-label"><label for="face">VIEW</label><select id="face"><option value="-1">Axonometric</option></select><button id="advance" type="button">Advance</button><button id="refresh" type="button">↻ New puzzle</button></div>
+<div class="keypad" id="keys" aria-label="Enter digit"></div>
+<p id="status" role="status">Preparing the six faces…</p>
+<div class="meter"><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress></div></div></section>
+<div class="guide"><div><b>01 / INSPECT</b><span>Drag to turn. Pick an empty square; enter 1–9.</span></div><div><b>02 / EXCAVATE</b><span>Scroll down outside the cube to fill cells and uncover works.</span></div><a href="#papers">Open work index ↘</a></div>
+</div></section>
+<noscript><p class="noscript">Enable JavaScript to play the cube. All project pages are available below.</p></noscript>
+<section class="records" id="papers"><header><small>COLLECTION / 01—05</small><h2>Recovered works</h2><p>What does an agent keep after a task is over? These projects try five answers, from replayable procedures to models that predict the next observation.</p></header>
+<ol id="works">
+<li data-find="1"><a href="/projects/experiencecompiler/"><b>01</b><div><small>STOA / AGENT EXPERIENCE</small><h3>ExperienceCompiler</h3><p>Turn a verified run into a tool another agent can call.</p></div><i>↗</i></a></li>
+<li data-find="22"><a href="/projects/mosaicpfn/"><b>02</b><div><small>PERISTYLE / PRIORS</small><h3>MosaicPFN</h3><p>Infer the operators of an unfamiliar environment from a short log.</p></div><i>↗</i></a></li>
+<li data-find="46"><a href="/work/#patchworld"><b>03</b><div><small>WORKSHOP / WORLD MODELS</small><h3>PatchWorld</h3><p>Repair an executable model where its predictions break.</p></div><i>↗</i></a></li>
+<li data-find="70"><a href="https://github.com/our0boros/MERO"><b>04</b><div><small>LIBRARY / RETRIEVAL</small><h3>MERO</h3><p>Change the query while the retrieval model stays frozen.</p></div><i>↗</i></a></li>
+<li data-find="94"><a href="/work/#reslite"><b>05</b><div><small>OCULUS / EFFICIENT VISION</small><h3>ResLite</h3><p>Recognise a handwritten letter with a small convolutional network.</p></div><i>↗</i></a></li>
+</ol></section></main>
+<footer><span>PANTHEON / FIELD ARCHIVE</span><div><a href="/archive/">Operator files</a><a href="/about/">Researcher &amp; CV</a><a href="https://github.com/our0boros">GitHub ↗</a></div></footer>
+<script type="module" src="/assets/atlas/excavate.mjs"></script></body></html>

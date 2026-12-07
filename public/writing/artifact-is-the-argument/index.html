@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The artifact is the argument — Hongjun Xu</title>
+<meta name="description" content="A trace is evidence. An artifact is a claim. Notes on experience compilation and what agent memory should be.">
+<meta property="og:title" content="The artifact is the argument — Hongjun Xu">
+<meta property="og:description" content="A trace is evidence. An artifact is a claim.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Hongjun Xu — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17"/>
+      <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+    </svg>
+    <span>HX</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/work/">Work</a>
+    <a href="/#papers">Papers</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/gadgets/">Gadgets</a>
+    <a href="/about/">About</a>
+  </nav>
+  <span class="nav-meta">HK <b id="clock">--:--</b> HKT</span>
+</header>
+
+<main class="doc-main">
+  <div class="wrap">
+    <article class="article">
+      <a class="back-link" href="/writing/">← All writing</a>
+
+      <header class="article-head">
+        <p class="eyebrow"><span class="num">N1</span> Agents · Memory</p>
+        <h1>The artifact is <em>the argument.</em></h1>
+        <p class="dek">Most agent memory is a story about what happened. What survives should be something you can run.</p>
+        <div class="article-meta"><span>2026-11-28</span><span>6 min</span><span>Hongjun Xu</span></div>
+      </header>
+
+      <div class="article-body">
+        <p>
+          The first time I watched an agent finish a spreadsheet task, I believed the transcript. It read like a
+          competent person thinking out loud: open the workbook, notice the merged header, write a helper formula,
+          check the totals, back up, fix the off-by-one. The next day I gave it a related task, retrieved the
+          transcript as context, and watched it repeat the story without the competence.
+        </p>
+
+        <p>
+          It is tempting to call that a retrieval problem. It is not. The transcript was retrieved correctly, in
+          full, with the relevant paragraph on top. The problem is that a transcript is a narrative: it records
+          what happened in one world, in one order, to one workbook. It describes a procedure without becoming
+          one. More text about the past does not give the system a new move.
+        </p>
+
+        <blockquote>A memory says: this happened. An artifact says: try it again.</blockquote>
+
+        <h2>What a trace is for</h2>
+
+        <p>
+          In our harness, every subtask is gated. A candidate trace is replayed in a sandbox and checked by an
+          evaluator; only the parts that pass are allowed to become experience. That gate matters, but it is only
+          the first half. A passing trace is evidence that a procedure worked. Evidence is not yet a capability.
+        </p>
+
+        <p>
+          Compilation is the second half. The procedure is parameterized, stripped of the details that belonged to
+          one instance, and given an interface: a name, inputs, outputs, and the provenance of the trace it came
+          from. The result is callable. It can be invoked on a new input, inspected when it fails, and revised
+          without rewriting the entire transcript.
+        </p>
+
+        <h2>Why callable changes the argument</h2>
+
+        <p>
+          A memory can only be believed. An artifact can be tested. That difference changes the unit of discourse:
+          instead of "this worked once," the system can hold "this works when invoked under these conditions,"
+          and the conditions are part of the artifact rather than a caveat in the surrounding text.
+        </p>
+
+        <p>
+          The revision step is where this becomes more than packaging. When a later invocation disagrees with the
+          world, the fix does not start from the final answer. It walks backwards to the first step whose
+          precondition no longer holds, and revises there. The trace gives you the order; the artifact gives you
+          the joints to cut at.
+        </p>
+
+        <h2>The numbers are not the point</h2>
+
+        <p>
+          On SpreadsheetBench-Verified, the compiled system reaches 72.1%. The number I care about more is the
+          transfer result: artifacts compiled in one registry, frozen, and reused in another setting lift success
+          from 43.3% to 63.3%. That is not a scaling story. It is a hint that the artifact carries something
+          portable — not the answer, and not the transcript, but a procedure with its conditions attached.
+        </p>
+
+        <p>
+          A number is also a story, of course. The claim is narrow on purpose: evaluator-gated artifacts with
+          provenance and backward revision are a better unit of memory than raw traces. Whether that unit
+          generalizes beyond spreadsheets is an empirical question, and one I would rather answer with a
+          counterexample than a slogan.
+        </p>
+
+        <h2>The same test for notes</h2>
+
+        <p>
+          I have started applying the test to my own notes. A note that records only a conclusion is a trace: it
+          says that something seemed true on a particular afternoon. A note that records the conditions under
+          which the conclusion can be re-run is an artifact. It can be picked up later, invoked against a new
+          problem, and found wrong in a specific place.
+        </p>
+
+        <p>
+          This is why I keep deleting notes. Not because they are false, but because they cannot be checked. The
+          archive gets smaller and more useful at the same time.
+        </p>
+
+        <p>
+          Keep fewer things. Keep the ones that can be invoked.
+        </p>
+      </div>
+
+      <footer class="article-foot">
+        <a href="/writing/">← All writing</a>
+        <a href="/writing/what-a-cube-remembers/">Next: What a cube remembers →</a>
+      </footer>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Let's make something<br>that <em>remembers.</em></h2>
+      <a class="footer-mail" href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hongjun Xu · Hong Kong</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/assets/CV_HongjunXu.pdf">CV</a>
+        <a href="/archive/">Operator files</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </nav>
+      <span>Static archive · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Hongjun Xu</title>
+<meta name="description" content="Hongjun Xu is a research assistant at Hong Kong Baptist University working on LLM agents, experience compilation, prior-fitted networks, and executable world models.">
+<meta property="og:title" content="About — Hongjun Xu">
+<meta property="og:description" content="Researcher at HKBU. Experience compilation, prior-fitted networks, executable world models.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Hongjun Xu — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17"/>
+      <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+    </svg>
+    <span>HX</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/work/">Work</a>
+    <a href="/#papers">Papers</a>
+    <a href="/writing/">Writing</a>
+    <a href="/gadgets/">Gadgets</a>
+    <a href="/about/" aria-current="page">About</a>
+  </nav>
+  <span class="nav-meta">HK <b id="clock">--:--</b> HKT</span>
+</header>
+
+<main class="doc-main">
+  <div class="wrap">
+    <section class="doc-hero">
+      <div>
+        <p class="eyebrow"><span class="num">A1</span> About</p>
+        <h1>Hongjun<br><em>Xu.</em></h1>
+      </div>
+      <div>
+        <p class="lede">
+          Research assistant at <b>Hong Kong Baptist University</b>. I study how agents keep what they learn —
+          experience compilation, prior-fitted networks, and executable world models. The question underneath
+          all of it: <b>what should a system carry out of an experience?</b>
+        </p>
+      </div>
+    </section>
+
+    <div class="doc-grid">
+      <aside class="doc-aside">
+        <div class="portrait"><img src="/assets/personal.jpg" alt="Portrait of Hongjun Xu"></div>
+        <p class="who">Hongjun Xu</p>
+        <p class="role">Research Assistant<br>Department of Computer Science<br>Hong Kong Baptist University</p>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk</a></dd>
+          <dt>Location</dt>
+          <dd>Hong Kong SAR</dd>
+          <dt>Elsewhere</dt>
+          <dd><a href="https://github.com/our0boros">GitHub ↗</a><br><a href="/assets/CV_HongjunXu.pdf">CV · PDF ↗</a></dd>
+        </dl>
+      </aside>
+
+      <article>
+        <p class="doc-lead">I build systems that <em>keep</em> what they learn — and can be asked to prove it.</p>
+
+        <section class="doc-section" id="research">
+          <h2>Research</h2>
+
+          <div class="cv-item">
+            <div class="cv-when">2026 —<br>Under review</div>
+            <div class="cv-what">
+              <h3>ExperienceCompiler</h3>
+              <p class="sub">First author · with Jiaxin Bai</p>
+              <p>
+                Compiles evaluator-verified subtask traces into parameterized, provenance-linked artifacts that a
+                system can invoke, inspect, and revise. An artifact is admitted only after sandboxed replay and
+                evaluator checks; when the environment disagrees, the revision runs backwards through the trace.
+              </p>
+              <ul>
+                <li>72.1% on SpreadsheetBench-Verified.</li>
+                <li>Highest average partial credit on DA-Code, 0.539.</li>
+                <li>Frozen-registry transfer improves from 43.3% to 63.3%.</li>
+              </ul>
+              <div class="links"><a href="/projects/experiencecompiler/">Project page</a><a href="/projects/experiencecompiler/paper.pdf">Paper</a><a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">Code</a></div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026 —<br>Under review</div>
+            <div class="cv-what">
+              <h3>PatchWorld</h3>
+              <p class="sub">Co-author · with Jiaxin Bai et al.</p>
+              <p>
+                Gradient-free executable world models. Counterexample-guided code repair turns offline trajectories
+                into readable Python simulators — no learned transition network, no gradient step, and no LLM call
+                at prediction time.
+              </p>
+              <ul>
+                <li>7 AgentGym environments.</li>
+                <li>76.4% macro one-step-lookahead success with zero LLM calls.</li>
+              </ul>
+              <div class="links"><a href="/work/#patchworld">Overview</a></div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026 —<br>Preprint</div>
+            <div class="cv-what">
+              <h3>MosaicPFN</h3>
+              <p class="sub">With Jiaxin Bai</p>
+              <p>
+                Portable operator tables for unfamiliar environments. A frozen prior-fitted backbone infers hidden
+                state, coupling edges, and module bindings from a short interaction log, without target-domain
+                fine-tuning.
+              </p>
+              <ul>
+                <li>18 environments, zero-shot.</li>
+                <li>19 ms per episode.</li>
+              </ul>
+              <div class="links"><a href="/projects/mosaicpfn/">Project page</a><a href="/projects/mosaicpfn/MosaicPFN.pdf">Paper</a><a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a></div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026 —<br>CIBDA 2026<br>Accepted</div>
+            <div class="cv-what">
+              <h3>MERO</h3>
+              <p class="sub">Sole author · ACM</p>
+              <p>
+                Training-free multimodal retrieval by evolving the question instead of the weights. Frozen
+                Qwen3-VL-8B, prompt search, and a layer-selection strategy that does the heavy lifting.
+              </p>
+              <ul>
+                <li>0.697 NDCG@5 in 2.83 GPU-hours.</li>
+                <li>Above LoRA-tuned ColQwen3-8B at 0.670.</li>
+              </ul>
+              <div class="links"><a href="https://github.com/our0boros/MERO">Code</a></div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2025 —<br>AIPT 2025<br>Published</div>
+            <div class="cv-what">
+              <h3>ResLite</h3>
+              <p class="sub">Sole author</p>
+              <p>
+                A lightweight ResNet-derived CNN for image classification, built around the question of how much
+                accuracy survives when the model has to run cheaply.
+              </p>
+              <ul>
+                <li>95.11% on EMNIST Letters.</li>
+                <li>2.96 ms inference.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="education">
+          <h2>Education</h2>
+
+          <div class="cv-item">
+            <div class="cv-when">2023 — 2025<br>Canberra, AU</div>
+            <div class="cv-what">
+              <h3>Australian National University</h3>
+              <p class="sub">Master of Computing · Computer Science</p>
+              <p>
+                ANU Chancellor's International Scholarship. Entered with a 7/7 GPA and spent the degree moving
+                from scene reconstruction toward agents and representation.
+              </p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2019 — 2023<br>Taichung, TW</div>
+            <div class="cv-what">
+              <h3>Tunghai University</h3>
+              <p class="sub">B.Sc. Computer Science · Digital Innovation</p>
+              <p>
+                Graduated top 1% of the program and Outstanding Graduate (top 3 in the department). Undergraduate
+                thesis: <em>Interactive 3D Scene Reconstruction with Semantic Labels</em>.
+              </p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026 —<br>Hong Kong</div>
+            <div class="cv-what">
+              <h3>Hong Kong Baptist University</h3>
+              <p class="sub">Research Assistant · Department of Computer Science</p>
+              <p>
+                Working with Dr. Jiaxin Bai on LLM agents: what experience is worth keeping, in what form, and how
+                a system can tell whether it still holds.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="papers">
+          <h2>Publications &amp; manuscripts</h2>
+
+          <div class="cv-item">
+            <div class="cv-when">2027</div>
+            <div class="cv-what">
+              <h3>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h3>
+              <p class="sub">Hongjun Xu, Jiaxin Bai · under review · first author</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2027</div>
+            <div class="cv-what">
+              <h3>PatchWorld: Gradient-Free Optimization of Executable World Models</h3>
+              <p class="sub">Hongjun Xu, Jiaxin Bai, et al. · under review · co-author</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026</div>
+            <div class="cv-what">
+              <h3>MERO: Training-Free Multimodal Retrieval via Prompt Optimization</h3>
+              <p class="sub">Hongjun Xu · CIBDA 2026, ACM, accepted · sole author</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2026</div>
+            <div class="cv-what">
+              <h3>Portable Operator Tables for Agent Environment Exploration</h3>
+              <p class="sub">Hongjun Xu, Jiaxin Bai · preprint</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-when">2025</div>
+            <div class="cv-what">
+              <h3>ResLite: A Lightweight CNN Approach for Image Classification</h3>
+              <p class="sub">Hongjun Xu · AIPT 2025, published · sole author</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="honors">
+          <h2>Honors</h2>
+          <div class="cv-item">
+            <div class="cv-when">2023</div>
+            <div class="cv-what"><h3>ANU Chancellor's International Scholarship</h3><p class="sub">Australian National University</p></div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-when">2023</div>
+            <div class="cv-what"><h3>Outstanding Graduate</h3><p class="sub">Tunghai University · top 3 in the department</p></div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-when">2020</div>
+            <div class="cv-what"><h3>Outstanding Student</h3><p class="sub">Tunghai University</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="skills">
+          <h2>Tools</h2>
+          <div class="cv-item">
+            <div class="cv-when">Research</div>
+            <div class="cv-what">
+              <p>LLM agents · experience compilation · prior-fitted networks · executable world models · multimodal retrieval · prompt optimization.</p>
+            </div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-when">Engineering</div>
+            <div class="cv-what">
+              <p>PyTorch · Transformers · Qwen-VL · PaliGemma · Python · C/C++ · Java · C# · SQL.</p>
+            </div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-when">Making</div>
+            <div class="cv-what">
+              <p>Typesetting · interface design · Three.js / WebGL · small tools that should probably be smaller.</p>
+            </div>
+          </div>
+        </section>
+
+        <p class="doc-foot-links">
+          <a href="/assets/CV_HongjunXu.pdf">Download CV (PDF)</a>
+          <a href="/work/">Work index</a>
+          <a href="/writing/">Writing</a>
+          <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+        </p>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Let's make something<br>that <em>remembers.</em></h2>
+      <a class="footer-mail" href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hongjun Xu · Hong Kong</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="/assets/CV_HongjunXu.pdf">CV</a>
+        <a href="/archive/">Operator files</a>
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+      </nav>
+      <span>Static archive · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/doc.js"></script>
+</body>
+</html>

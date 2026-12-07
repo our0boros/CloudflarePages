@@ -1,33 +1,19 @@
-# Hongjun Xu — personal site
+# Pantheon
 
-Static personal website: CV overview, selected work, papers, and standalone
-project pages. No framework, no build step, no external fonts or trackers.
+A personal research atlas. Turn the cube, select a square and enter a digit to restore the architectural plate. Scroll down beside the cube, or press **Advance**, to follow the forced solution. The work index and CV are available without playing.
 
-## Structure
+## Run
 
-```
-index.html                     landing page
-assets/style.css               all styles
-assets/personal.jpg            portrait
-assets/poster.png              art plate
-404.html                       not-found page
-_headers                       security headers (Cloudflare Pages)
-projects/experiencecompiler/   ExperienceCompiler paper site
-projects/mosaicpfn/            MosaicPFN paper site
+```sh
+python3 -m http.server 8767 --bind 127.0.0.1 --directory public
+node tests/surface.mjs
 ```
 
-## Local preview
+## Layout
 
-```bash
-python3 -m http.server 8765
-# http://127.0.0.1:8765/
-```
+- `public/assets/atlas/`: original architectural print, CSS 3D cube, canvas print restoration and surface Sudoku generator. No WebGL or animation loop. The six standard Sudoku faces share 386 surface cells; removed clues can be recovered in reverse order without guessing.
+- `public/projects/`: standalone ExperienceCompiler and MosaicPFN sites, including the papers.
+- `public/about/`, `public/work/`, `public/writing/`, `public/gadgets/`, `public/archive/`: CV, research index, notes, tools and operator files.
+- `design/`: original full-resolution temple artwork (not served).
 
-## Deploy on Cloudflare Pages
-
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-2. Pick this repository, branch `main`.
-3. Framework preset: **None**. Build command: empty. Output directory: `/`.
-4. Deploy. Every push to `main` redeploys automatically.
-
-No environment variables or build tooling are required.
+Cloudflare Pages: connect the GitHub branch containing this layout, set framework to **None**, leave the build command empty and set the output directory to **public**.
