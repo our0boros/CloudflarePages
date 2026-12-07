@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hongjun Xu — Machine Learning Researcher</title>
+  <meta name="description" content="Hongjun Xu is a machine learning researcher at Hong Kong Baptist University working on agents, experience compilation, prior-data fitted networks, and world models.">
+  <meta name="theme-color" content="#f2efe8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hongjun Xu — Machine Learning Researcher">
+  <meta property="og:description" content="Agents, experience compilation, prior-data fitted networks, and world models.">
+  <meta property="og:image" content="assets/poster.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js-anim');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Top bar ------------------------------------------------------ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Hongjun Xu, home">
+      <span class="brand-mark">HX</span>
+      <span>Hongjun Xu</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#papers">Papers</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <span class="clock">HKT <b id="clock">--:--</b></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero ------------------------------------------------------- -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div>
+          <div class="kicker mono"><span class="square"></span> Machine learning researcher — Hong Kong</div>
+          <h1 class="display">
+            <span class="line">Hongjun</span>
+            <span class="line indent">Xu<span class="dot">.</span></span>
+          </h1>
+          <div class="hero-lead">
+            <p>I study how agents turn experience into <em>reusable knowledge</em> — compiling verified artifacts, carrying priors into unseen environments, and modelling worlds that are only partly observable.</p>
+            <div class="hero-actions">
+              <a class="btn solid" href="#work">Selected work <span class="arrow">↓</span></a>
+              <a class="btn" href="mailto:cshjxu@comp.hkbu.edu.hk">Email <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-foot mono">
+          Department of Computer Science · Hong Kong Baptist University
+        </div>
+      </div>
+
+      <figure class="hero-photo">
+        <div class="photo-frame">
+          <img src="assets/personal.jpg" alt="Portrait of Hongjun Xu, photographed in Sydney with the Harbour Bridge behind him.">
+          <span class="corner">HX</span>
+        </div>
+        <figcaption class="photo-caption mono">
+          <span>Sydney, AU — 2026</span>
+          <span>Portrait / 01</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Marquee ---------------------------------------------------- -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Experience compilation <i>✳</i> Prior-data fitted networks <i>✳</i> World models <i>✳</i> In-context learning <i>✳</i> Agent benchmarks <i>✳</i></span>
+      <span>Experience compilation <i>✳</i> Prior-data fitted networks <i>✳</i> World models <i>✳</i> In-context learning <i>✳</i> Agent benchmarks <i>✳</i></span>
+    </div>
+  </div>
+
+  <!-- Work ------------------------------------------------------- -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">02 / Work</span>
+        <h2>Selected <em>work</em></h2>
+        <p class="sec-note">Two systems, one question: what should an agent keep from an experience, and how should it carry that forward?</p>
+      </header>
+
+      <div class="work-grid">
+        <article class="card reveal">
+          <a class="card-media" href="projects/experiencecompiler/" aria-label="ExperienceCompiler project page">
+            <img src="projects/experiencecompiler/assets/fig1_harness.png" alt="ExperienceCompiler harness overview figure.">
+            <span class="card-index">01</span>
+            <span class="card-open">Open project ↗</span>
+          </a>
+          <div class="card-body">
+            <div class="card-meta"><span>Preprint · 2026</span><span>Agents</span></div>
+            <h3><a href="projects/experiencecompiler/">ExperienceCompiler</a></h3>
+            <p>Grounds agent experience in verified instances. Artifacts compiled from real subtask traces are admitted only after replay, revised backward-compatibly, and scoped at call time.</p>
+            <p class="metric">+15.0 pts on τ²-bench retail, zero-shot</p>
+            <ul class="tags">
+              <li>Experience compilation</li>
+              <li>Benchmarks</li>
+              <li>Verification</li>
+            </ul>
+            <div class="card-links">
+              <a href="projects/experiencecompiler/">Project page ↗</a>
+              <a href="projects/experiencecompiler/paper.pdf">Paper</a>
+              <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">Code</a>
+              <a href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">Data</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <a class="card-media" href="projects/mosaicpfn/" aria-label="MosaicPFN project page">
+            <img src="projects/mosaicpfn/assets/fig1_mosaic_overview.png" alt="MosaicPFN overview: portable operator tables and bidirectional inference.">
+            <span class="card-index">02</span>
+            <span class="card-open">Open project ↗</span>
+          </a>
+          <div class="card-body">
+            <div class="card-meta"><span>Preprint · 2026</span><span>World models</span></div>
+            <h3><a href="projects/mosaicpfn/">MosaicPFN</a></h3>
+            <p>Portable operator tables for exploring unfamiliar environments. One frozen PFN backbone infers hidden states, coupling edges, and module bindings without any target-domain fine-tuning.</p>
+            <p class="metric">Zero-shot across 18 environments · 19–34 ms per episode</p>
+            <ul class="tags">
+              <li>Prior-data fitted networks</li>
+              <li>System identification</li>
+              <li>In-context learning</li>
+            </ul>
+            <div class="card-links">
+              <a href="projects/mosaicpfn/">Project page ↗</a>
+              <a href="projects/mosaicpfn/MosaicPFN.pdf">Paper</a>
+              <a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a>
+              <a href="https://huggingface.co/HKBU-KnowComp/MosaicPFN">Model</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement + plate ------------------------------------------ -->
+  <section class="split">
+    <div class="wrap split-grid">
+      <div class="split-copy">
+        <p class="statement">Most of my work starts with one question: <em>what should an agent keep from an experience?</em></p>
+        <p class="mono">Research statement / 2026</p>
+      </div>
+      <figure class="split-plate">
+        <img src="assets/poster.png" alt="Abstract Swiss-style poster in black, vermilion red, and cream.">
+        <figcaption class="mono">Plate 01 — Red, black, paper</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Papers ----------------------------------------------------- -->
+  <section class="block" id="papers">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">03 / Papers</span>
+        <h2>Papers <em>&amp;</em> preprints</h2>
+        <p class="sec-note">Current manuscripts. Code, data, and model releases are linked where available.</p>
+      </header>
+
+      <ol class="pubs">
+        <li class="pub reveal">
+          <span class="pub-year">2026</span>
+          <div>
+            <h3>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h3>
+            <p class="authors"><b>Hongjun Xu</b>, Jiaxin Bai</p>
+          </div>
+          <span class="pub-venue">Preprint</span>
+          <div class="pub-links">
+            <a href="projects/experiencecompiler/paper.pdf">PDF</a>
+            <a href="projects/experiencecompiler/">Page</a>
+            <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">Code</a>
+          </div>
+        </li>
+
+        <li class="pub reveal">
+          <span class="pub-year">2026</span>
+          <div>
+            <h3>Portable Operator Tables for Agent Environment Exploration</h3>
+            <p class="authors"><b>Hongjun Xu</b>, Jiaxin Bai</p>
+          </div>
+          <span class="pub-venue">Preprint</span>
+          <div class="pub-links">
+            <a href="projects/mosaicpfn/MosaicPFN.pdf">PDF</a>
+            <a href="projects/mosaicpfn/">Page</a>
+            <a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- About ------------------------------------------------------ -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">04 / About</span>
+        <h2>About <em>me</em></h2>
+        <p class="sec-note">Researcher, occasional designer, permanent tinkerer.</p>
+      </header>
+
+      <div class="about-grid">
+        <div>
+          <p class="about-statement">I build systems that <em>keep what they learn.</em></p>
+          <p class="about-copy">I work at the Department of Computer Science, Hong Kong Baptist University, in the KnowComp group. My research asks how an agent can preserve what it learns: how to compile traces into artifacts that survive execution, how to carry a learned prior into an environment it has never seen, and how to represent a world whose mechanisms are only partly visible. I care about methods that are simple enough to explain and honest enough to fail loudly.</p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Affiliation</dt><dd>Department of Computer Science, Hong Kong Baptist University</dd></div>
+          <div><dt>Group</dt><dd>KnowComp</dd></div>
+          <div><dt>Focus</dt><dd>Agents · World models · Prior-data fitted networks</dd></div>
+          <div><dt>Location</dt><dd>Hong Kong</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:cshjxu@comp.hkbu.edu.hk">cshjxu@comp.hkbu.edu.hk</a></dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/our0boros">github.com/our0boros</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer ------------------------------------------------------- -->
+<footer id="contact">
+  <div class="wrap">
+    <p class="foot-kicker">05 / Contact</p>
+    <h2 class="foot-title">Have a question<br>worth <a href="mailto:cshjxu@comp.hkbu.edu.hk">modelling?</a></h2>
+
+    <div class="foot-row">
+      <span>© 2026 Hongjun Xu</span>
+      <div class="foot-links">
+        <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+        <a href="https://github.com/our0boros">GitHub</a>
+        <a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <span>Hand-built · No trackers · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hong Kong time, updated once a minute.
+  (function () {
+    var el = document.getElementById('clock');
+    if (!el) return;
+    function tick() {
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Hong_Kong',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+
+  // Quiet scroll reveal.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (n) { io.observe(n); });
+  })();
+</script>
+
+</body>
+</html>

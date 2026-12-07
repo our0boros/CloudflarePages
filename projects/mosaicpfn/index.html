@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MosaicPFN: Portable Operator Tables for Agent Environment Modeling</title>
+  <meta name="description" content="MosaicPFN (Mechanism-Oriented System Analysis and In-Context Composition): a Prior-Data Fitted Network backbone for modeling modular, partially observable agent environments via portable operator tables." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafc;
+      --card: #ffffff;
+      --ink: #171725;
+      --muted: #525866;
+      --line: #e4e6ef;
+      --purple: #6442d3;
+      --purple-soft: #f3effe;
+      --purple-border: #d9cef9;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf8;
+      --blue: #1d4ed8;
+      --amber: #b45309;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(23, 23, 37, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .brand img { height: 30px; width: auto; }
+    .brand span.sep { color: #b6bac8; font-weight: 400; }
+    .brand span.sub { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 34px auto 28px;
+      padding: 0 24px;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #f6f3ff 0%, #ffffff 74%);
+      border: 1.5px solid var(--purple-border);
+      border-radius: 20px;
+      padding: 44px 42px 36px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--purple-border);
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.16;
+      font-weight: 600;
+      margin: 0 auto 12px;
+      max-width: 880px;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 auto 20px;
+      max-width: 740px;
+    }
+    .subtitle strong { color: var(--ink); font-weight: 600; }
+    .authors {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .affil {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+      box-shadow: 0 6px 18px rgba(100, 66, 211, 0.12);
+    }
+    .btn.primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #5434be; }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* Stat strip */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      border-top: 1px solid #ebe6fb;
+      padding-top: 24px;
+      text-align: left;
+    }
+    .stat {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .stat .val {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .stat:nth-child(2) .val, .stat:nth-child(4) .val { color: var(--teal); }
+    .stat .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+    section { margin-top: 48px; }
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--purple);
+    }
+    p { margin: 0 0 14px; color: #2b2e3b; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+    .caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .caption strong { color: var(--ink); }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-teal   { background: var(--teal-soft); color: var(--teal); }
+    .tag-blue   { background: #eff6ff; color: var(--blue); }
+    .tag-amber  { background: #fffbeb; color: var(--amber); }
+    .pillar h3 { margin: 0 0 6px; font-size: 1.03rem; }
+    .pillar p  { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Tabs for figures */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 4px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Benchmark table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f0f1f6;
+    }
+    th {
+      background: #f7f8fc;
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.highlight { background: #f3effe; font-weight: 600; }
+    tr.highlight2 { background: #f8f6ff; }
+    tr.ref { color: var(--muted); font-style: italic; }
+
+    /* Code blocks */
+    .code-box {
+      position: relative;
+      background: #141622;
+      color: #eef0f7;
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 17, 26, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--purple); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars { grid-template-columns: 1fr; }
+      .hero-card { padding: 30px 20px 26px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/hkbu_knowcomp_logo.png" alt="HKBU KnowComp Logo" />
+        <span>HKBU-KnowComp</span>
+        <span class="sep">|</span>
+        <span class="sub">MosaicPFN</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#paradigm">Paradigm</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Architecture</a>
+        <a href="#results">Results</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">Prior-Data Fitted Networks for Interactive World Modeling</div>
+      <h1>MosaicPFN: Portable Operator Tables for Agent Environment Modeling</h1>
+      <p class="subtitle">
+        <strong>M</strong>echanism-<strong>O</strong>riented <strong>S</strong>ystem <strong>A</strong>nalysis and <strong>I</strong>n-<strong>C</strong>ontext Composition
+      </p>
+      <div class="authors">Hongjun Xu &nbsp;&middot;&nbsp; HKBU Knowledge Computation Group (KnowComp)</div>
+      <div class="affil">Department of Computer Science, Hong Kong Baptist University</div>
+
+      <div class="btn-row">
+        <a class="btn primary" href="MosaicPFN.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Paper (PDF)
+        </a>
+        <a class="btn" href="https://github.com/HKBU-KnowComp/MosaicPFN" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code (GitHub)
+        </a>
+        <a class="btn" href="https://huggingface.co/HKBU-KnowComp/MosaicPFN" target="_blank" rel="noopener">
+          <span>&#129303;</span>
+          Models (Hugging Face)
+        </a>
+        <a class="btn" href="#citation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="val">18 Envs</div>
+          <div class="lbl">Zero-shot interactive, physical, causal &amp; scientific domains</div>
+        </div>
+        <div class="stat">
+          <div class="val">19 ms</div>
+          <div class="lbl">Single-pass rollout &amp; reverse induction (91&times; faster than TabICLv2)</div>
+        </div>
+        <div class="stat">
+          <div class="val">&minus;45.5%</div>
+          <div class="lbl">NLL reduction vs. TabICLv2 (&minus;55.7% vs. multi-table KumoRFM-2)</div>
+        </div>
+        <div class="stat">
+          <div class="val">75.5%</div>
+          <div class="lbl">Zero-shot object-rule clustering on real C++ AutumnBench (vs. 33.3%)</div>
+        </div>
+        <div class="stat">
+          <div class="val">69.8%</div>
+          <div class="lbl">Oracle gap recovered via 8-sample soft posterior transplantation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="paradigm">
+      <h2>Agent Environment Modeling via Portable Operator Tables</h2>
+      <div class="fig-card">
+        <img src="assets/fig0_agent_paradigm.png" alt="MosaicPFN Paradigm Overview" onclick="openLightbox(this.src)" />
+        <div class="caption">
+          <strong>Figure 1: Agent environment modeling via portable operator tables.</strong>
+          <strong>Top:</strong> In an interactive <em>AutumnBench</em>-style room containing known appliances alongside an unseen mechanism, the agent collects a short partially observed rollout, induces the unknown object into a calibrated operator table in one forward pass, and transplants posterior table samples zero-shot into a rearranged room without gradient updates.
+          <strong>Bottom:</strong> Visual mechanism comparison across (a) LLM and program-synthesis world models, (b) static single- and multi-table PFNs, and (c) <strong>MosaicPFN</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="card">
+        <p>
+          Autonomous agents operating in interactive environments must build world models from sparse, partially observed trajectories, infer latent rules of unfamiliar objects, and reuse discovered rules when entering rearranged scenes. Existing neural world models require per-environment retraining, program-synthesis world models incur multi-second search latency and break under stochastic aliasing, and tabular or relational foundation models treat observations as static records without latent state dynamics or module induction.
+        </p>
+        <p style="margin-bottom:0;">
+          We introduce <strong>MosaicPFN</strong> (<em>Mechanism-Oriented System Analysis and In-Context Composition</em>), a prior-data fitted network (PFN) paradigm for agent environment modeling built around <strong>portable operator tables</strong> that represent local object dynamics as composable state-transition and observation modules. Pretrained purely on a synthetic coupled-mechanism prior, MosaicPFN couples a library of candidate operator tables with multi-object interaction trajectories in a single forward pass: hierarchical prototype addressing and iterative coupled refinement execute forward environment rollouts while routing unseen objects to an open-world slot; row-aligned reverse heads induce calibrated transition and emission posteriors for unobserved modules so posterior samples can be transplanted zero-shot into new environment layouts; and unrolled slot-anchored recurrence carries latent beliefs across streaming horizons. Across 18 interactive programmatic, physical, causal, and scientific environments including real <em>AutumnBench</em> tasks, MosaicPFN achieves state-of-the-art masked rollout log-likelihood in 19 ms per episode.
+        </p>
+      </div>
+    </section>
+
+    <section id="method">
+      <h2>Bidirectional Operator-Table Interface &amp; Architecture</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-tag tag-purple">Operator Tables</span>
+          <h3>Portable Behavioral Abstraction</h3>
+          <p>Encodes each local object module as a masked state-transition and observation tile invariant to latent state relabelings, unifying smooth ODEs, symbolic chemistry, and discrete interactive programs.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag tag-blue">Prototype Addressing</span>
+          <h3>Coupled Trajectory &amp; Graph Inference</h3>
+          <p>Compresses arbitrary-row candidate tables into fixed-budget prototypes and refines inter-object coupling messages over unknown interaction graphs in one pass.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag tag-teal">Bidirectional Inversion</span>
+          <h3>Reverse Induction &amp; Soft Transplantation</h3>
+          <p>Reconstructs calibrated row posteriors for 100% withheld object modules and marginalizes over posterior table samples in new topologies to avoid hard-MAP aliasing traps.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag tag-amber">Open-World &amp; Streaming</span>
+          <h3>Unknown Routing &amp; Slot-Anchored Carry</h3>
+          <p>Routes out-of-library objects to a dedicated open-world slot &ell;* while carrying recurrent slot beliefs across 6&times; longer streaming horizons and zero-shot active probing.</p>
+        </div>
+      </div>
+
+      <div class="fig-card">
+        <img src="assets/fig1_mosaic_overview.png" alt="MosaicPFN Bidirectional Interface" onclick="openLightbox(this.src)" />
+        <div class="caption">
+          <strong>Figure 2: Bidirectional operator-table interface.</strong> A candidate module library (including a blank slot for unseen objects) and a partially observed interaction rollout over a hidden coupling graph are coupled in one forward pass to deliver forward simulation, reverse blank-table posterior induction, and zero-shot soft transplantation.
+        </div>
+      </div>
+
+      <div class="fig-card">
+        <img src="assets/fig2_architecture.png" alt="MosaicPFN Architecture" onclick="openLightbox(this.src)" />
+        <div class="caption">
+          <strong>Figure 3: Four-stage MosaicPFN architecture.</strong> Row-set Transformer encoding with learned prototypes, main-trajectory encoding with unrolled slot-anchored recurrent carry, iterative prototype-pooled cross-attention and soft message coupling, and dual trajectory/reverse-table decoding heads.
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Zero-Shot Empirical Highlights</h2>
+      <p>
+        All MosaicPFN models and parameter-matched neural baselines are trained strictly on our procedural Dirichlet&ndash;CRP synthetic prior and evaluated zero-shot across 18 unseen external environments without gradient updates.
+      </p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-pareto')">Pareto &amp; Scaling (18 Models)</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-autumn')">Real AutumnBench Walkthrough</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-reverse')">Reverse Induction &amp; Open-World</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-cross')">Cross-Domain &amp; Streaming</button>
+      </div>
+
+      <div id="tab-pareto" class="tab-panel active">
+        <div class="fig-card">
+          <img src="assets/fig3_pareto_scaling.png" alt="Pareto Frontier and Scaling" onclick="openLightbox(this.src)" />
+          <div class="caption">
+            <strong>Accuracy&ndash;latency Pareto frontier across 18 models.</strong> MosaicPFN wins 77/80 sub-mechanism strata against parameter-matched FlatMetaGRU-12M and 74/80 against RelationalGNN-12M, while scaling FlatMetaTF 5.25&times; to 34.64M parameters remains flat near 1.04 NLL.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Paradigm / Regime</th>
+                <th class="num">Params</th>
+                <th class="num">Mean NLL &darr;</th>
+                <th class="num">Acc &uarr;</th>
+                <th class="num">Latency / Ep</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ref">
+                <td><code>Ind*</code> (privileged upper ref.)</td>
+                <td>Closed-library exact filter</td>
+                <td class="num">&mdash;</td>
+                <td class="num">0.1733</td>
+                <td class="num">0.939</td>
+                <td class="num">1.4 ms</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>MosaicPFN-S</strong></td>
+                <td>Operator-table PFN</td>
+                <td class="num">11.94M</td>
+                <td class="num"><strong>0.5484</strong></td>
+                <td class="num"><strong>0.782</strong></td>
+                <td class="num">19.0 ms</td>
+              </tr>
+              <tr class="highlight2">
+                <td><strong>MosaicPFN-S+Rec</strong></td>
+                <td>Operator-table PFN + recurrent carry</td>
+                <td class="num">11.94M</td>
+                <td class="num">0.5514</td>
+                <td class="num">0.779</td>
+                <td class="num">18.9 ms</td>
+              </tr>
+              <tr class="highlight2">
+                <td><strong>MosaicPFN-L</strong></td>
+                <td>Operator-table PFN</td>
+                <td class="num">34.05M</td>
+                <td class="num">0.5527</td>
+                <td class="num">0.776</td>
+                <td class="num">22.7 ms</td>
+              </tr>
+              <tr>
+                <td><code>RelationalGNN-12M</code></td>
+                <td>Parameter-matched message-passing GNN</td>
+                <td class="num">12.06M</td>
+                <td class="num">0.6310</td>
+                <td class="num">0.753</td>
+                <td class="num">9.1 ms</td>
+              </tr>
+              <tr>
+                <td><code>FlatMetaGRU-12M</code></td>
+                <td>Parameter-matched flat sequence GRU</td>
+                <td class="num">11.71M</td>
+                <td class="num">0.7392</td>
+                <td class="num">0.673</td>
+                <td class="num">23.3 ms</td>
+              </tr>
+              <tr>
+                <td><code>TabICLv2</code></td>
+                <td>Single-table tabular foundation model</td>
+                <td class="num">28M</td>
+                <td class="num">1.0070</td>
+                <td class="num">0.600</td>
+                <td class="num">1,741.2 ms</td>
+              </tr>
+              <tr>
+                <td><code>FlatMetaTF-35M</code></td>
+                <td>Parameter-matched flat Transformer</td>
+                <td class="num">34.64M</td>
+                <td class="num">1.0435</td>
+                <td class="num">0.546</td>
+                <td class="num">6.4 ms</td>
+              </tr>
+              <tr>
+                <td><code>KumoRFM-2</code> (strict / oracle FK)</td>
+                <td>Multi-table relational PFN (zero-shot)</td>
+                <td class="num">~30M</td>
+                <td class="num">1.2381 / 1.0650</td>
+                <td class="num">0.442 / 0.537</td>
+                <td class="num">105.4 ms</td>
+              </tr>
+              <tr>
+                <td><code>LightGBM</code></td>
+                <td>Gradient boosted decision trees</td>
+                <td class="num">&mdash;</td>
+                <td class="num">2.0271</td>
+                <td class="num">0.580</td>
+                <td class="num">94.5 ms</td>
+              </tr>
+              <tr>
+                <td><code>DeepSeek-V4-Flash</code> (Direct / CoT)</td>
+                <td>Prompted frontier LLM</td>
+                <td class="num">MoE</td>
+                <td class="num">7.2400 / 7.6975</td>
+                <td class="num">0.196 / 0.163</td>
+                <td class="num">4,860.1 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-autumn" class="tab-panel">
+        <div class="fig-card">
+          <img src="assets/fig_autumn_walkthrough.png" alt="AutumnBench Walkthrough" onclick="openLightbox(this.src)" />
+          <div class="caption">
+            <strong>End-to-end walkthrough on real C++ AutumnBench interactive programs.</strong> On program <code>VA6FQ</code>, MosaicPFN identifies all five object slots with 100% pointer accuracy, reconstructs 75.0% of the withheld <code>stove_burner_cycle</code> operator rows, and achieves positive Episode-2 transfer via 8-sample soft posterior marginalization (0.297 NLL vs. 0.340 for hard MAP).
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-reverse" class="tab-panel">
+        <div class="fig-card">
+          <img src="assets/fig4_bidirectional_ool.png" alt="Bidirectional Completion and Open-World Novelty" onclick="openLightbox(this.src)" />
+          <div class="caption">
+            <strong>Reverse blank-table induction, open-world novelty routing, and soft posterior rescue.</strong> MosaicPFN beats 100-sweep collapsed reverse Gibbs sampling on three of four domains in a single forward pass, detects out-of-library mechanisms at 0.87 AUROC (where closed-library exact filtering degrades to 5.06 NLL), and rescues aliased two-hop transfer.
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-cross" class="tab-panel">
+        <div class="fig-card">
+          <img src="assets/fig6_cross_domain.png" alt="Cross-Domain Scientific Transfer" onclick="openLightbox(this.src)" />
+          <div class="caption">
+            <strong>Cross-domain scientific transfer &amp; L=16 distractor scaling.</strong> MosaicPFN achieves the lowest unknown-DAG NLL across 13/13 coupled and newly added scientific domains (ecology, neural excitability, Brusselator, traffic, epidemics) while restricting L=16 distractor degradation to +0.023 nats.
+          </div>
+        </div>
+        <div class="fig-card">
+          <img src="assets/fig5_recurrence_stream.png" alt="Streaming Belief Transport and Active Probing" onclick="openLightbox(this.src)" />
+          <div class="caption">
+            <strong>Long-horizon slot-anchored belief transport (T=192) &amp; zero-shot active probing.</strong> Unrolled recurrent carry yields &Delta;<sub>rec</sub> = &minus;0.1282 nats under 90%-masked streaming horizons, while zero-shot uncertainty probing accelerates early mechanism identification.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart &amp; Pretrained Checkpoints</h2>
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyCode('qs-code', this)">Copy</button>
+<pre id="qs-code" style="margin:0;">git clone https://github.com/HKBU-KnowComp/MosaicPFN.git
+cd MosaicPFN && pip install -e ".[baselines]"
+
+python - &lt;&lt;'PY'
+import numpy as np, torch
+from huggingface_hub import hf_hub_download
+from mosaicpfn import batch_to_torch, make_batch_v3, make_model
+
+ckpt = hf_hub_download(repo_id="HKBU-KnowComp/MosaicPFN", filename="mosaicpfn_l_rec.pt")
+model = make_model("mosaicpfn-l")
+model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=False)["model"])
+model.eval()
+
+batch = batch_to_torch(make_batch_v3(np.random.default_rng(0), B=1, K=4, L=6, T=16, sub_mask="blank", n_blank=1))
+with torch.no_grad():
+    out = model(batch)
+print("Rollout logits:", out["y_logits"].shape, "| Reverse table logits:", out["sub_y_logits"].shape)
+PY</pre>
+      </div>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyCode('bib-code', this)">Copy</button>
+<pre id="bib-code" style="margin:0;">@article{mosaicpfn2026,
+  title   = {MosaicPFN: Portable Operator Tables for Agent Environment Modeling},
+  author  = {Xu, Hongjun and HKBU Knowledge Computation Group},
+  year    = {2026},
+  url     = {https://hkbu-knowcomp.github.io/MosaicPFN}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Expanded Figure" />
+  </div>
+
+  <footer>
+    HKBU Knowledge Computation Group (KnowComp) &middot;
+    <a href="https://github.com/HKBU-KnowComp/MosaicPFN">GitHub</a> &middot;
+    <a href="https://huggingface.co/HKBU-KnowComp/MosaicPFN">Hugging Face</a> &middot;
+    <a href="MosaicPFN.pdf">Paper PDF</a>
+  </footer>
+
+  <script>
+    function switchTab(ev, panelId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      ev.currentTarget.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = old; }, 1600);
+      });
+    }
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+<a href="/" aria-label="Back to Hongjun Xu's site" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;background:#f2efe8;color:#131211;border:1px solid #131211;padding:9px 11px;text-decoration:none;box-shadow:3px 3px 0 #d9481f;">&larr; Hongjun Xu</a>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExperienceCompiler: Grounding Agent Experience in Verified Instances</title>
+  <meta name="description" content="ExperienceCompiler grounds every compiled agent artifact in verified experience instances through admission replay, backward-compatible revision, and call-time scoping.">
+  <style>
+    :root {
+      --purple: #56418a;
+      --purple-dark: #38285c;
+      --purple-tint: #f7f5fb;
+      --purple-border: #d9d1ec;
+      --blue: #1f4e79;
+      --text: #1e232a;
+      --muted: #586069;
+      --bg: #ffffff;
+      --surface: #faf9fc;
+      --border: #e5e7eb;
+      --highlight: #eefbf3;
+      --highlight-text: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.hero {
+      background: var(--purple-tint);
+      border-bottom: 1px solid var(--purple-border);
+      padding: 44px 0 36px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .venue-tag {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .hero-logo {
+      height: 58px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.24;
+      color: #111827;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .authors {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+
+    .authors span + span::before {
+      content: " · ";
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    .affiliation {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--purple-border);
+      background: #ffffff;
+      color: var(--purple-dark);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f0ecf9;
+      border-color: var(--purple);
+    }
+
+    .btn.primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: var(--purple-dark);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    main {
+      padding: 36px 0 64px;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      color: var(--purple-dark);
+      border-bottom: 1.5px solid #ece8f6;
+      padding-bottom: 8px;
+      margin: 0 0 18px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: #111827;
+      margin: 22px 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 24px 0 8px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--purple-border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .abstract-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--purple);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .abstract-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fig-block {
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .fig-block img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .fig-caption {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .teaser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .teaser-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .fig-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--purple-border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .fig-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .fig-toggle button.active {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .pillar-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: var(--surface);
+    }
+
+    .pillar-card h3 {
+      margin-top: 0;
+      color: var(--purple-dark);
+    }
+
+    .pillar-card p {
+      font-size: 14.5px;
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--purple-tint);
+      color: var(--purple-dark);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.ours td {
+      background: #f5f2fc;
+      font-weight: 600;
+    }
+
+    .badge-gain {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--highlight);
+      color: var(--highlight-text);
+    }
+
+    pre {
+      background: #18181b;
+      color: #f4f4f5;
+      padding: 16px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 12px 0 0;
+    }
+
+    .bib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--purple-border);
+      color: var(--purple-dark);
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #ede8f7;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .hero-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="assets/hkbu_knowcomp_icon.png" alt="HKBU-KnowComp" style="height:26px; width:auto;">
+        <span style="font-weight:700; font-size:15.5px; color:#1e293b;">HKBU-Know<span style="color:#6442d3;">Comp</span></span>
+        <span style="color:#94a3b8;">&middot;</span>
+        <span style="font-size:13.5px; color:#475569;">Knowledge Computation Group</span>
+      </div>
+      <div class="venue-tag">PREPRINT</div>
+    </div>
+    <h1>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h1>
+    <div class="authors">
+      <span>Hongjun Xu</span>
+      <span>Jiaxin Bai</span>
+    </div>
+    <div class="affiliation">Department of Computer Science, Hong Kong Baptist University · <code>{cshjxu, jbai}@comp.hkbu.edu.hk</code></div>
+    <div class="btn-row">
+      <a class="btn primary" href="paper.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper (PDF)
+      </a>
+      <a class="btn" href="https://github.com/HKBU-KnowComp/ExperienceCompiler">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Hugging Face Data
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">80.3% / 86.7%</div>
+        <div class="metric-label">Peak accuracy on WorkBench Revisited and &tau;&sup2;-bench retail</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">+35.9 to +69.2 pts</div>
+        <div class="metric-label">Accuracy gains over zero-shot across WorkBench consumers</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">46 &rarr; 12</div>
+        <div class="metric-label">Silent wrong-write runs out of 120 trials on &tau;&sup2;-bench retail</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">&minus;39% to &minus;73%</div>
+        <div class="metric-label">Consumer output token reduction while leading all 11 baselines</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="overview">
+    <div class="fig-block" style="margin-top: 0;">
+      <div class="teaser-bar">
+        <div class="teaser-title">Experience Reuse Paradigms in Stateful Agent Harnesses</div>
+        <div class="fig-toggle" role="tablist" aria-label="Figure style selector">
+          <button type="button" id="btn-mascot" class="active" onclick="setTeaserMode('mascot')">Mascot Edition</button>
+          <button type="button" id="btn-paper" onclick="setTeaserMode('paper')">Paper Edition</button>
+        </div>
+      </div>
+      <img id="teaser-img" src="assets/fig1_harness_mascot.png" alt="Experience reuse paradigms in stateful agent harnesses">
+      <div class="fig-caption" id="teaser-caption">
+        <strong>Overview:</strong> Starting from shared verified instances (<strong>top</strong>), textual playbooks drop workspace states and drift during per-episode rewrites (<strong>left</strong>), while unanchored single-trace skills discard family evidence and risk silent state corruption on variants (<strong>center</strong>). <strong>ExperienceCompiler</strong> keeps verified instances linked to compiled artifacts for family replay, backward-compatible revision, and call-time scoping (<strong>right</strong>).
+      </div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <div class="abstract-box">
+      <p>
+        Agents that solve recurring tasks in stateful environments often reuse past work as textual rules, retrieved trajectories, or synthesized functions, yet most methods discard source trajectories after initial creation and report only macro task success. We present <strong>ExperienceCompiler</strong>, which grounds every compiled artifact in <em>experience instances</em>, verified records of a task request, initial state, executable trace, and accepted final state, and keeps those links active through admission replay, backward-compatible revision, and call-time scoping.
+      </p>
+      <p>
+        Controlled comparisons projecting identical verified trajectories into text, raw code, and compiled artifacts across WorkBench Revisited and multi-turn &tau;&sup2;-bench retail locate where each mechanism pays off. Verified instances carry the accuracy substrate on localized single-turn scripts, whereas compilation raises accuracy when multi-turn updates couple state across records, shortens consumer outputs, and provides the regression substrate that catches silent state corruption and preserves earlier branches across batches. At call time, compact contract statements and selective on-demand inspection avoid prompt distraction on structured tool interfaces, while multi-order rebuilds show that streaming library construction is sensitive to arrival order and benefits from decoupling offline compilation from online inference.
+      </p>
+      <p>
+        On WorkBench Revisited, ExperienceCompiler leads seven textual and four executable baselines across all three evaluated consumers at 71.6%, 80.3%, and 78.3% task accuracy while cutting cross-model mismatched calls roughly in half. On &tau;&sup2;-bench retail, compiling the same verified trajectories raises DeepSeek-V4-Flash from 63.3% with matched raw code to 82.5% and cuts silent wrong writes from 46 to 13 of 120 trials.
+      </p>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>Method Overview</h2>
+    <p>
+      Rather than discarding solved trajectories once a function is synthesized, ExperienceCompiler keeps verified experience instances linked to every artifact as persistent regression fixtures. Every candidate artifact and every subsequent revision must satisfy contract checks and pass deterministic replay across all accumulated instances in its task family before publication between batches.
+    </p>
+
+    <div class="fig-block">
+      <img src="assets/fig_substrate.png" alt="ExperienceCompiler dual-store architecture and family-wide replay gate">
+      <div class="fig-caption">
+        <strong>Figure 1: Verified instance store and replay-gated artifact lifecycle.</strong> Solved trajectories are stored with deterministic workspace snapshots and post-state verifiers. Candidate synthesis and inter-batch revisions are published only when they preserve backward-compatible signatures and pass full family replay.
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="pillar-card">
+        <h3>1. Verified Experience Substrate</h3>
+        <p>
+          Each experience instance records the task request, initial workspace snapshot, executable trace, and accepted final state. Clean return, local contract check, and final state verification are logged separately.
+        </p>
+      </div>
+      <div class="pillar-card">
+        <h3>2. Backward-Compatible Revision</h3>
+        <p>
+          When new coverage or failure feedback triggers revision, required parameters cannot expand; new branches enter through optional defaulted parameters and must pass replay across all prior family instances.
+        </p>
+      </div>
+      <div class="pillar-card">
+        <h3>3. Controlled Representation Projection</h3>
+        <p>
+          Holding the verified instance store fixed, ExperienceCompiler projects identical trajectories into text, raw code, ungated functions, or replay-gated artifacts to isolate where compilation pays off.
+        </p>
+      </div>
+      <div class="pillar-card">
+        <h3>4. Call-Time Contract Scoping</h3>
+        <p>
+          Compact contract statements and selective on-demand inspection prevent prompt distraction on structured tool interfaces and cut cross-model mismatched calls roughly in half.
+        </p>
+      </div>
+    </div>
+
+    <div class="fig-block">
+      <img src="assets/fig_interfaces.png" alt="Controlled representation projection from the same verified store">
+      <div class="fig-caption">
+        <strong>Figure 2: Controlled representation projection.</strong> All compared conditions draw from the exact same verified instance store, isolating compiled, replay-gated interfaces from raw precedent retrieval.
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Experimental Results</h2>
+
+    <h3>WorkBench Revisited (Single-Turn CSV Synthesis, 276 Test Tasks &times; 3 Seeds)</h3>
+    <p>
+      Across one same-model consumer and two cross-model consumers, ExperienceCompiler (`EC-Full`) leads all seven textual baselines (`Dynamic Cheatsheet`, `AWM`, `ExpeL`, `ReasoningBank`, `Mem0`, `Voyager`, `Precedent-Text`) and four executable baselines (`TroVE`, `SkillWeaver`, `Alita-G`, `CRAFT`, `ASI`), with 32 of 33 external baseline paired bootstrap confidence intervals excluding zero.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition / Baseline</th>
+            <th>V4 &rarr; V4-Flash</th>
+            <th>GLM-5.3 &rarr; Qwen3-480B</th>
+            <th>GLM-5.3 &rarr; Qwen2.5-72B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zero-Shot (`C0`)</td>
+            <td>35.7%</td>
+            <td>22.9%</td>
+            <td>9.1%</td>
+          </tr>
+          <tr>
+            <td>Precedent-Text (`C1`)</td>
+            <td>60.1%</td>
+            <td>68.0%</td>
+            <td>61.1%</td>
+          </tr>
+          <tr>
+            <td>Voyager</td>
+            <td>64.4%</td>
+            <td>69.6%</td>
+            <td>65.2%</td>
+          </tr>
+          <tr>
+            <td>CRAFT</td>
+            <td>68.8%</td>
+            <td>72.8%</td>
+            <td>68.4%</td>
+          </tr>
+          <tr>
+            <td>ASI</td>
+            <td>65.9%</td>
+            <td>75.1%</td>
+            <td>71.6%</td>
+          </tr>
+          <tr class="ours">
+            <td>ExperienceCompiler (`EC-Full`)</td>
+            <td>71.6% <span class="badge-gain">+35.9</span></td>
+            <td>80.3% <span class="badge-gain">+57.4</span></td>
+            <td>78.3% <span class="badge-gain">+69.2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-block">
+      <img src="assets/fig_utilization.png" alt="Experience match and execution mismatch decomposition">
+      <div class="fig-caption">
+        <strong>Figure 3: Experience utilization vs. mismatched calls.</strong> Cross-model consumers (`Qwen3-480B`, `Qwen2.5-72B`) incur 19% to 32% mismatched calls under external library baselines, compared with 7% to 13% under ExperienceCompiler.
+      </div>
+    </div>
+
+    <h3>&tau;&sup2;-bench Retail (Multi-Turn Database Tool Calling, 40 Test Tasks &times; 3 Seeds)</h3>
+    <p>
+      In multi-turn retail support where updates couple state across records, text and raw code exemplars yield 60.0% and 63.3%, and ungated synthesis reaches 67.5%. Replay-gated compilation (`EC-Full`) rises to 82.5% under neutral prompting and 86.7% under `GLM-5.3` library transfer, reducing silent wrong-write runs from 46 to between 12 and 18 out of 120 trials.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Representation Projection</th>
+            <th>V4-Flash Accuracy</th>
+            <th>Silent Wrong Writes (/ 120)</th>
+            <th>GLM-5.3 &rarr; Qwen2.5-72B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zero-Shot</td>
+            <td>57.5%</td>
+            <td>46</td>
+            <td>22.5%</td>
+          </tr>
+          <tr>
+            <td>Precedent-Text (same verified store)</td>
+            <td>60.0%</td>
+            <td>41</td>
+            <td>26.7%</td>
+          </tr>
+          <tr>
+            <td>Raw Instance Code (`EC-InstCode`)</td>
+            <td>63.3%</td>
+            <td>39</td>
+            <td>28.3%</td>
+          </tr>
+          <tr>
+            <td>Ungated Artifacts (`EC-Ungated`)</td>
+            <td>67.5%</td>
+            <td>33</td>
+            <td>30.8%</td>
+          </tr>
+          <tr class="ours">
+            <td>Replay-Gated Artifacts (`EC-Full`, neutral)</td>
+            <td>82.5% <span class="badge-gain">+25.0</span></td>
+            <td>18</td>
+            <td>40.8% <span class="badge-gain">+18.3</span></td>
+          </tr>
+          <tr class="ours">
+            <td>`EC-NoPrecedent` (compiled artifacts only)</td>
+            <td>85.0% <span class="badge-gain">+27.5</span></td>
+            <td>14</td>
+            <td>41.7% <span class="badge-gain">+19.2</span></td>
+          </tr>
+          <tr class="ours">
+            <td>`EC-Full` (`GLM-5.3` library &rarr; `V4-Flash`)</td>
+            <td>86.7% <span class="badge-gain">+29.2</span></td>
+            <td>12</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="fig-block" style="margin:0;">
+        <img src="assets/fig_tau2_families.png" alt="tau2-bench family gains and silent wrong-write reduction">
+        <div class="fig-caption">
+          <strong>Figure 4: Family-level gains on &tau;&sup2;-bench retail.</strong> Multi-write exchange and modification workflows benefit most from replay-verified preconditions.
+        </div>
+      </div>
+      <div class="fig-block" style="margin:0;">
+        <img src="assets/fig_orders_ci.png" alt="Task arrival order sensitivity across independent builds">
+        <div class="fig-caption">
+          <strong>Figure 5: Multi-order build sensitivity.</strong> Across three independent arrival orders, offline compilation followed by frozen online inference stays well above zero-shot and raw precedents.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <h2>Open Code &amp; Hugging Face Artifacts</h2>
+    <p>
+      Core library code, Bubblewrap sandbox runners, zero-leakage splits (`experiments/split_*.json`), and statistical analysis scripts are released in our <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">GitHub repository</a>.
+    </p>
+    <p>
+      Frozen verified instance stores, compiled artifact libraries, inter-batch revision histories (`revisions.jsonl`), and 3-seed evaluation logs (`results.jsonl`) are hosted on <a href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">Hugging Face Datasets</a>.
+    </p>
+  </section>
+
+  <section id="bibtex">
+    <div class="bib-header">
+      <h2 style="border:none; margin:0; padding:0;">Citation</h2>
+      <button class="copy-btn" onclick="copyBib()">Copy BibTeX</button>
+    </div>
+    <pre id="bib-block">@article{xu2026experiencecompiler,
+  title   = {ExperienceCompiler: Grounding Agent Experience in Verified Instances},
+  author  = {Xu, Hongjun and Bai, Jiaxin},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://github.com/HKBU-KnowComp/ExperienceCompiler}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Knowledge Computation Group (KnowComp), Department of Computer Science, Hong Kong Baptist University ·
+    <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">GitHub</a> ·
+    <a href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">Hugging Face</a>
+  </div>
+</footer>
+
+<script>
+function setTeaserMode(mode) {
+  const img = document.getElementById('teaser-img');
+  const btnMascot = document.getElementById('btn-mascot');
+  const btnPaper = document.getElementById('btn-paper');
+  if (mode === 'paper') {
+    img.src = 'assets/fig1_harness.png';
+    btnPaper.classList.add('active');
+    btnMascot.classList.remove('active');
+  } else {
+    img.src = 'assets/fig1_harness_mascot.png';
+    btnMascot.classList.add('active');
+    btnPaper.classList.remove('active');
+  }
+}
+
+function copyBib() {
+  const text = document.getElementById('bib-block').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    const prev = btn.innerText;
+    btn.innerText = 'Copied!';
+    setTimeout(() => { btn.innerText = prev; }, 1600);
+  });
+}
+</script>
+<a href="/" aria-label="Back to Hongjun Xu's site" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;background:#f2efe8;color:#131211;border:1px solid #131211;padding:9px 11px;text-decoration:none;box-shadow:3px 3px 0 #d9481f;">&larr; Hongjun Xu</a>
+</body>
+</html>
