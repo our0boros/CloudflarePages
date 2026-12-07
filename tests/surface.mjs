@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {grids,ids,makePuzzle} from '../public/assets/atlas/surface.mjs';
 assert.equal(ids.length,386);
+assert.deepEqual(makePuzzle(314159),makePuzzle(314159)); // A returning tab must reconstruct the same clues and assist path.
 const memberships=ids.map(id=>grids.filter(g=>g.includes(id)).length);
 assert.deepEqual([1,2,3].map(n=>memberships.filter(x=>x===n).length),[294,84,8]);
 const units=[];

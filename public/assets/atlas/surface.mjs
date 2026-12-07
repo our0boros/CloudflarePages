@@ -14,8 +14,8 @@ const units = grids.flatMap(g=>Array.from({length:9},(_,i)=>{
 }).flat());
 const peers=Array.from({length:729},()=>new Set());
 for(const unit of units) for(const id of unit) for(const other of unit) if(other!==id) peers[id].add(other);
-function shuffle(items){ for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items; }
-export function makePuzzle(){
+export function makePuzzle(seed=Math.floor(Math.random()*4294967296)){
+  function shuffle(items){ for(let i=items.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=Math.floor(seed/4294967296*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items; }
   // Two ternary digits per axis. The low trits of x,y,z use three pairwise
   // independent directions in F3², making every aligned 3×3 box bijective.
   const digits=shuffle([1,2,3,4,5,6,7,8,9]);
