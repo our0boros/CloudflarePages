@@ -1,23 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#19232a"><title>Pantheon · A research atlas</title>
-<meta name="description" content="A six-sided Sudoku restores an architectural print. Explore research on agent experience, priors and world models.">
+<meta name="description" content="Restore an ancient city from the air by solving a six-sided Sudoku. Explore research on agent experience, priors and world models.">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/atlas/atlas.css"></head><body>
 <header class="mast"><a class="wordmark" href="/" aria-label="Pantheon home"><i class="sigil" aria-hidden="true"></i>PANTHEON</a><nav aria-label="Site"><a href="#papers">Work</a><a href="/writing/">Notes</a><a href="/gadgets/">Tools</a><a href="/about/">About</a></nav></header>
 <main><section class="excavation" aria-label="Interactive excavation"><div class="stage">
-<div class="plate"><div class="plate-head"><span>FIELD ATLAS <b>/</b> PLATE 01</span><span>AXONOMETRIC STUDY</span></div>
-<div class="terrain"><canvas id="terrain" role="img" aria-label="A screen-printed temple with a terracotta rotunda, marble colonnades and processional steps, reconstructed from mosaic fragments."></canvas></div>
-<div class="plate-title"><div class="kicker">RESEARCH EXCAVATION <span lang="zh">／ 知识考古</span></div><h1>PAN<span>THEON</span></h1></div>
+<div class="world" id="table"><div class="city-map" id="terrain" role="img" aria-label="An aerial view of an island city. Temples, houses and an aqueduct emerge from sea mist around the central forum."><img class="land" src="/assets/atlas/city/island.webp" alt=""></div><div class="mist" aria-hidden="true"></div>
+<header class="cartouche"><small>FIELD ATLAS &nbsp; / &nbsp; 02</small><h1>The sunken<br>forum<span>.</span></h1><p>AERIAL SURVEY &nbsp; / &nbsp; 知识考古</p></header>
+<div class="survey-tag"><i></i><span id="plateState">FOGBOUND</span></div>
+<div class="orbit"><div id="cube" aria-label="Rotatable Sudoku cube"></div></div>
 <div id="find" class="find" hidden><small id="findSerial"></small><a id="findLink"></a></div>
-<div class="plate-caption"><span><i class="register"></i> Fig. 01 &nbsp; / &nbsp; The rotunda</span><span id="plateState">UNSURVEYED</span></div></div>
-<section class="instrument" aria-label="SuDoKube puzzle">
-<div class="instrument-top"><b>SK<span>/</span>09</b><span>SURFACE INSTRUMENT<br>6 FACES · 386 CELLS</span></div>
-<div class="table" id="table"><div class="orbit"><div id="cube" aria-label="Rotatable Sudoku cube"></div></div><span class="cross a">+</span><span class="cross b">+</span></div>
-<div class="controls"><div class="ctrl-label"><label for="face">VIEW</label><select id="face"><option value="-1">Axonometric</option></select><button id="advance" type="button">Advance</button><button id="refresh" type="button">↻ New puzzle</button></div>
+<span class="map-key" aria-hidden="true">N ↗ &nbsp; ━╋━ &nbsp; 100 P.</span></div>
+<section class="controls" aria-label="SuDoKube controls"><div class="ctrl-label"><label for="face">VIEW</label><select id="face"><option value="-1">Axonometric</option></select><button id="spin" type="button" aria-pressed="true">Auto-rotate</button><button id="refresh" type="button">↻ New puzzle</button></div>
 <div class="keypad" id="keys" aria-label="Enter digit"></div>
 <p id="status" role="status">Preparing the six faces…</p>
-<div class="meter"><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress></div></div></section>
-<div class="guide"><div><b>01 / INSPECT</b><span>Drag to turn. Pick an empty square; enter 1–9.</span></div><div><b>02 / EXCAVATE</b><span>Scroll down outside the cube to fill cells and uncover works.</span></div><a href="#papers">Open work index ↘</a></div>
+<div class="meter"><button id="rewind" type="button">− Rewind</button><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress><button id="advance" type="button">Advance +</button></div></section>
+<div class="guide"><div><b>01 / INSPECT</b><span>Drag to turn. Select a square; enter 1–9.</span></div><div><b>02 / SURVEY</b><span>Scroll outside the cube: ↓ restore · ↑ undo auto-fills.</span></div><a href="#papers">Open work index ↘</a></div>
 </div></section>
 <noscript><p class="noscript">Enable JavaScript to play the cube. All project pages are available below.</p></noscript>
 <section class="records" id="papers"><header><small>COLLECTION / 01—05</small><h2>Recovered works</h2><p>What does an agent keep after a task is over? These projects try five answers, from replayable procedures to models that predict the next observation.</p></header>

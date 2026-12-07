@@ -1,6 +1,6 @@
 # Pantheon
 
-A personal research atlas. Turn the cube, select a square and enter a digit to restore the architectural plate. Scroll down beside the cube, or press **Advance**, to follow the forced solution. The work index and CV are available without playing.
+A personal research atlas. A six-sided Sudoku floats above an island forum. Pick a square and enter a digit to lift the mist and restore buildings. Scroll down beside the cube to fill forced digits, or scroll up to undo automatic entries. **Advance** and **Rewind** also work on touchscreens. Manual entries survive rewinding. The work index and CV are available without playing.
 
 ## Run
 
@@ -11,9 +11,10 @@ node tests/surface.mjs
 
 ## Layout
 
-- `public/assets/atlas/`: original architectural print, CSS 3D cube, canvas print restoration and surface Sudoku generator. No WebGL or animation loop. The six standard Sudoku faces share 386 surface cells; removed clues can be recovered in reverse order without guessing.
+- `public/assets/atlas/`: six cached canvas faces, a CSS 3D cube and a surface Sudoku generator. The six standard Sudoku faces share 386 surface cells; removed clues can be recovered in reverse order without guessing. The cube turns automatically until selected or dragged, and respects reduced-motion preferences.
+- `public/assets/atlas/city/`: fixed-camera orthographic island and 24 building layers. Restoring cells changes layer opacity without redrawing the whole city.
 - `public/projects/`: standalone ExperienceCompiler and MosaicPFN sites, including the papers.
 - `public/about/`, `public/work/`, `public/writing/`, `public/gadgets/`, `public/archive/`: CV, research index, notes, tools and operator files.
-- `design/`: original full-resolution temple artwork (not served).
+- `design/`: original temple illustration and `bake-city.py`, the offline city renderer (Python + Pillow). The prebuilt city assets are included; no build step is needed.
 
 Cloudflare Pages: connect the GitHub branch containing this layout, set framework to **None**, leave the build command empty and set the output directory to **public**.

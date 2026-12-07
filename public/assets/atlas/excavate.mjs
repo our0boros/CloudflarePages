@@ -1,88 +1,91 @@
 import {faces,grids,makePuzzle} from './surface.mjs';
-const $=id=>document.getElementById(id);
-const cube=$('cube'),faceSelect=$('face'),status=$('status'),count=$('count'),bar=$('progress');
-const works=[...document.querySelectorAll('#works li')];
+const $=id=>document.getElementById(id),cube=$('cube'),faceSelect=$('face'),status=$('status'),bar=$('progress');
+const works=[...document.querySelectorAll('#works li')], mist=document.querySelector('.mist'), buildings=[];
 const turns=['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'];
-const views=[ [0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0] ];
-const copies=new Map();let puzzle,values,selected=null,position=null,done=0,rx=-17,ry=-27,drag=null,bank=0;
-const art=new Image(),terrain=$('terrain'),ctx=terrain.getContext('2d');
-const coarse=document.createElement('canvas'),rough=coarse.getContext('2d');
-const title=document.querySelector('.plate-title');let frame=0;
-// Survey the portico first, then uncover the courtyard and dome in strips.
-const tiles=Array.from({length:192},(_,i)=>({x:i%16,y:Math.floor(i/16)}))
-  .sort((a,b)=>rank(a)-rank(b));
-function rank({x,y}){return Math.abs(x-10)*.6+Math.abs(y-6)*1.1+((x*13+y*23)%11)*.4;}
-const dots=document.createElement('canvas');dots.width=dots.height=6;
-const stamp=dots.getContext('2d');if(stamp){stamp.fillStyle='rgba(21,33,40,.25)';stamp.fillRect(1,1,1.3,1.3);}
-const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});};
-function draw(){
-  if(!art.naturalWidth||!ctx||!rough)return;
-  const W=terrain.clientWidth,H=terrain.clientHeight;if(!W||!H)return;
-  const dpr=Math.min(devicePixelRatio||1,1.35),w=Math.ceil(W*dpr),h=Math.ceil(H*dpr);
-  if(terrain.width!==w||terrain.height!==h){terrain.width=w;terrain.height=h;}
-  ctx.setTransform(w/W,0,0,h/H,0,0);
-  const p=done/puzzle.order.length, rise=22*(1-p), scale=Math.max(W/art.width,(H+22)/art.height),sw=W/scale,sh=H/scale;
-  const sx=(art.width-sw)*.66,sy=Math.max(0,(art.height-sh)*.55-rise/scale*.4);
-  ctx.imageSmoothingEnabled=true;
-  if(p>=1){ctx.drawImage(art,sx,sy,sw,sh,0,0,W,H);return;}
-  const px=10-6*p;coarse.width=Math.ceil(W/px);coarse.height=Math.ceil(H/px);
-  rough.drawImage(art,sx,sy,sw,sh,0,0,coarse.width,coarse.height);
-  ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(coarse,0,0,W,H);ctx.fillStyle='rgba(233,231,212,.18)';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=ctx.createPattern(dots,'repeat');ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.beginPath();for(const {x,y} of tiles.slice(0,24+Math.ceil(168*p))){
-    ctx.rect(Math.floor(x*W/16),Math.floor(y*H/12),Math.ceil(W/16)+1,Math.ceil(H/12)+1);
-  }ctx.clip();ctx.imageSmoothingEnabled=true;ctx.drawImage(art,sx,sy,sw,sh,0,0,W,H);ctx.restore();
+const views=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]];
+const stone=['#f5efdc','#ced4ca','#eee4ce','#e5dbc9','#fff5dc','#c8c8bc'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), surfaces=[], copies=new Map(), auto=[];
+let puzzle,values,selected=null,position=null,done=0,rx=-19,ry=-28,drag=null,bank=0,motion=null,turnFrame=0;
+let wantsSpin=!reduced.matches,visible=true,hovering=false,latestFind=-2;
+
+// A fixed aerial camera: the opaque faces and shadows of each 3D building were baked once.
+async function loadCity(){
+  const res=await fetch('/assets/atlas/city/map.json');if(!res.ok)throw Error('Missing city manifest');
+  for(const {n,x,y,w,h} of await res.json()){
+    const img=new Image();img.alt='';img.draggable=false;img.className='building';img.style.cssText=`left:${x/16}%;top:${y/8.6}%;width:${w/16}%;height:${h/8.6}%`;
+    img.src=`/assets/atlas/city/${n}.webp`;$('terrain').append(img);buildings[n]=img;
+  }
+  revealCity();
 }
-art.onload=schedule;art.src='/assets/atlas/pantheon.webp';new ResizeObserver(schedule).observe(terrain);
-function rotate(){cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
-function orient(f){[rx,ry]=views[f]||[-17,-27];faceSelect.value=String(f);$('table').classList.toggle('face-view',f>=0);rotate();}
-function paint(id){for(const node of copies.get(id)){
-  const value=values[id];node.textContent=value||'';node.className='cell'+(!value?' blank':puzzle.given[id]?'':' entry')+(id===selected?' selected':'');
+function revealCity(){const p=done/puzzle.order.length;
+  mist.style.opacity=String(.72*(1-p));
+  buildings.forEach((img,i)=>{const a=Math.max(0,Math.min(1,p*buildings.length-i));
+    if(img.dataset.level===String(a))return;img.dataset.level=a;img.style.opacity=a;img.style.transform=`translateY(${(1-a)*12}px)`;});
+}
+
+const pose=(x,y)=>`rotateX(${x}deg) rotateY(${y}deg)`;
+function rotate(){cube.style.transform=pose(rx,ry);}
+function stopSpin(){if(!motion)return;ry=(ry+(Number(motion.currentTime)||0)*360/90000)%360;motion.cancel();motion=null;rotate();}
+function spinning(){if(!wantsSpin||document.hidden||!visible||hovering||drag){stopSpin();return;}
+  if(!motion)motion=cube.animate([{transform:pose(rx,ry)},{transform:pose(rx,ry+360)}],{duration:90000,iterations:Infinity,easing:'linear'});
+}
+function setSpin(b){wantsSpin=b;$('spin').setAttribute('aria-pressed',String(b));spinning();}
+function orient(f){stopSpin();[rx,ry]=views[f]||[-19,-28];faceSelect.value=String(f);$('table').classList.toggle('face-view',f>=0);for(const face of cube.children)face.classList.toggle('front-sheet',Number(face.dataset.f)===f);rotate();}
+
+// Six cached face textures. One shared cell changes at most three small rectangles.
+const cell=52;
+function paint(id){for(const [f,i] of copies.get(id)){
+  const c=surfaces[f],col=i%9,row=Math.floor(i/9),x=col*cell,y=row*cell,v=values[id],on=id===selected;
+  c.fillStyle=on?'#fb8552':v&&!puzzle.given[id]?'#ffcd97':stone[f];c.fillRect(x,y,cell,cell);
+  c.fillStyle='#959f95';c.fillRect(x+cell-1,y,1,cell);c.fillRect(x,y+cell-1,cell,1);
+  c.fillStyle='#445350';if(col%3===2)c.fillRect(x+cell-3,y,3,cell);if(row%3===2)c.fillRect(x,y+cell-3,cell,3);
+  c.fillStyle=v?'#202925':'#879188';if(v)c.fillText(v,x+cell/2,y+cell/2+1);else c.fillRect(x+cell/2-2,y+cell/2-2,4,4);
 }}
-function select(f,i,focus=true){const old=selected;selected=grids[f][i];position={f,i};if(old!==null)paint(old);paint(selected);
+function select(f,i,focus=true){setSpin(false);const old=selected;selected=grids[f][i];position={f,i};if(old!==null)paint(old);paint(selected);
   const shared=copies.get(selected).length;
-  status.textContent=`${faces[f]} · row ${1+Math.floor(i/9)}, col ${1+i%9} · ${values[selected]?`${puzzle.given[selected]?'clue':'restored'} ${values[selected]}`:'enter 1–9'}${shared>1?` · shared by ${shared} faces`:''}`;
-  if(focus)cube.focus({preventScroll:true});
+  status.textContent=`${faces[f]} · row ${1+Math.floor(i/9)}, col ${1+i%9} · ${values[selected]?`${puzzle.given[selected]?'clue':'restored'} ${values[selected]}`:'enter 1–9'}${shared>1?` · shared by ${shared} faces`:''}`;if(focus)cube.focus({preventScroll:true});
 }
-function progress(){const n=puzzle.order.length,p=done/n;bar.max=n;bar.value=done;count.textContent=`${String(done).padStart(3,'0')} / ${n}`;
-  $('plateState').textContent=done===n?'RESTORED':done?`SURVEY / ${Math.round(p*100)}%`:'UNSURVEYED';
-  title.style.opacity=String(1-.8*p);
-  const k=works.findLastIndex(w=>done>0 && (w===works[0] || p*100>=Number(w.dataset.find)));
-  $('find').hidden=k<0;
-  if(k>=0){const item=works[k];$('findLink').textContent=item.querySelector('h3').textContent+' ↗';$('findLink').href=item.querySelector('a').href;
-    $('findSerial').textContent=`FIND 0${k+1} / ${item.querySelector('small').textContent.split(' / ')[0]}`;}
-  if(done===n)status.textContent='Survey complete. All six faces agree.';
-  schedule();
+function progress(){const n=puzzle.order.length,p=done/n;bar.max=n;bar.value=done;$('count').textContent=`${String(done).padStart(3,'0')} / ${n}`;
+  $('plateState').textContent=done===n?'RESTORED':done?`SURVEY / ${Math.round(p*100)}%`:'FOGBOUND';
+  $('rewind').disabled=!auto.length;$('advance').disabled=done===n;
+  const k=works.findLastIndex((w,i)=>done>0 && (!i||100*p>=Number(w.dataset.find)));
+  if(k!==latestFind){latestFind=k;$('find').hidden=k<0;if(k>=0){const item=works[k];$('findLink').textContent=item.querySelector('h3').textContent+' ↗';$('findLink').href=item.querySelector('a').href;$('findSerial').textContent=`FIND 0${k+1} / ${item.querySelector('small').textContent.split(' / ')[0]}`;}}
+  if(done===n)status.textContent='City restored. All six faces agree.';revealCity();
 }
 function input(n){if(selected===null){status.textContent='Pick an empty square on the cube first.';return;}
-  if(values[selected]){status.textContent='This square is already set. Pick an empty square.';return;}
-  if(n!==puzzle.answer[selected]){status.textContent=`${n} does not fit here. Check the row, column and box on each adjoining face.`;return;}
-  values[selected]=n;done++;paint(selected);status.textContent=`${n} confirmed${copies.get(selected).length>1?' across the shared edge or corner':''}. Pick the next square.`;progress();}
-function assist(n){if(done===puzzle.order.length)return;for(const id of puzzle.order){if(values[id])continue;values[id]=puzzle.answer[id];paint(id);done++;if(--n===0)break;}
-  status.textContent='Survey advance · forced cells restored.';progress();}
-function reset(){puzzle=makePuzzle();values=puzzle.given.slice();selected=null;position=null;done=0;bank=0;
-  for(const id of copies.keys())paint(id);orient(-1);progress();status.textContent='Pick a blank square. Each row, column and 3×3 box uses 1–9.';}
+  if(values[selected]){status.textContent='Already set. Pick an empty square.';return;}
+  if(n!==puzzle.answer[selected]){status.textContent=`${n} does not fit here. Check the neighbouring rows, columns and boxes.`;return;}
+  values[selected]=n;done++;paint(selected);status.textContent=`${n} confirmed. Pick the next square.`;progress();}
+function assist(n){if(n<0){if(!auto.length)return;while(n++<0&&auto.length){const id=auto.pop();values[id]=0;done--;paint(id);}status.textContent='Survey rewound. Your own entries are kept.';}
+  else{if(done===puzzle.order.length)return;for(const id of puzzle.order){if(values[id])continue;values[id]=puzzle.answer[id];auto.push(id);done++;paint(id);if(--n===0)break;}status.textContent='Survey advanced · forced digits restored.';}progress();}
+function reset(){puzzle=makePuzzle();values=puzzle.given.slice();selected=null;position=null;done=0;bank=0;auto.length=0;for(const id of copies.keys())paint(id);orient(-1);spinning();progress();status.textContent='Pick a blank square. Each row, column and 3×3 box uses 1–9.';}
 for(let f=0;f<6;f++){
-  const side=document.createElement('div');side.className='face';side.style.setProperty('--turn',turns[f]);side.style.setProperty('--stone',['#f2ecda','#cbd2c8','#f1e4d3','#e5dbc9','#fff6e3','#c8c8bc'][f]);
-  grids[f].forEach((id,i)=>{const s=document.createElement('span');s.dataset.f=f;s.dataset.i=i;s.dataset.id=id;side.append(s);if(!copies.has(id))copies.set(id,[]);copies.get(id).push(s);});cube.append(side);faceSelect.add(new Option(faces[f],f));}
-cube.tabIndex=0;cube.setAttribute('role','group');cube.setAttribute('aria-label','Sudoku cube. Use arrow keys to select a square, type a digit. Use the view menu to change face.');cube.setAttribute('aria-describedby','status');
+  const side=document.createElement('canvas');side.width=side.height=9*cell;side.className='face';side.dataset.f=f;side.style.setProperty('--turn',turns[f]);side.setAttribute('aria-hidden','true');cube.append(side);
+  const c=side.getContext('2d',{alpha:false});c.font='bold 34px monospace';c.textAlign='center';c.textBaseline='middle';surfaces.push(c);
+  grids[f].forEach((id,i)=>{if(!copies.has(id))copies.set(id,[]);copies.get(id).push([f,i]);});faceSelect.add(new Option(faces[f],f));}
+cube.tabIndex=0;cube.setAttribute('role','group');cube.setAttribute('aria-label','Sudoku cube. Use arrow keys to select a square and type a digit. Use View to change face.');cube.setAttribute('aria-describedby','status');
 for(let n=1;n<=9;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>input(n);$('keys').append(b);}
-cube.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;const cell=e.target.closest('.cell');if(!cell)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,rx,ry,moved:false,cell};cube.setPointerCapture(e.pointerId);});
+cube.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;spinning();}});
+cube.addEventListener('pointerleave',()=>{hovering=false;spinning();});
+cube.onfocus=()=>setSpin(false);
+cube.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||!e.target.matches('.face'))return;
+  const face=e.target,idx=v=>Math.max(0,Math.min(8,Math.floor(v*9/face.clientWidth)));
+  setSpin(false);drag={id:e.pointerId,x:e.clientX,y:e.clientY,rx,ry,moved:false,f:+face.dataset.f,i:9*idx(e.offsetY)+idx(e.offsetX)};cube.setPointerCapture(e.pointerId);});
 cube.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved && Math.hypot(dx,dy)<5)return;drag.moved=true;cube.classList.add('dragging');$('table').classList.remove('face-view');rx=Math.max(-90,Math.min(90,drag.rx-dy*.48));ry=drag.ry+dx*.48;faceSelect.value='-2';rotate();});
-cube.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved)select(+drag.cell.dataset.f,+drag.cell.dataset.i);drag=null;cube.classList.remove('dragging');});
+  if(!drag.moved && Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;cube.classList.add('dragging');$('table').classList.remove('face-view');faceSelect.value='-2';}
+  rx=Math.max(-90,Math.min(90,drag.rx-dy*.48));ry=drag.ry+dx*.48;if(!turnFrame)turnFrame=requestAnimationFrame(()=>{turnFrame=0;rotate();});});
+cube.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved)select(drag.f,drag.i);drag=null;cube.classList.remove('dragging');});
 cube.addEventListener('lostpointercapture',()=>{drag=null;cube.classList.remove('dragging');});
 faceSelect.add(new Option('Free rotation',-2));faceSelect.lastElementChild.disabled=true;
-faceSelect.onchange=()=>{const f=Number(faceSelect.value);orient(f);if(f>=0)select(f,grids[f].findIndex(id=>!values[id])<0?0:grids[f].findIndex(id=>!values[id]));};
+faceSelect.onchange=()=>{setSpin(false);const f=Number(faceSelect.value);orient(f);if(f>=0)select(f,Math.max(0,grids[f].findIndex(id=>!values[id])));};
 cube.onkeydown=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-9]$/.test(e.key)){input(+e.key);e.preventDefault();return;}
-  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();setSpin(false);
   const {f,i}=position||{f:0,i:40};orient(f);select(f,Math.max(0,Math.min(8,Math.floor(i/9)+d[1]))*9+Math.max(0,Math.min(8,i%9+d[0])));};
-$('refresh').onclick=reset;$('advance').onclick=()=>assist(12);
-const stage=document.querySelector('.stage');
-// Let the browser scroll normally: one downward wheel gesture also advances the survey.
-stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.deltaY<=0||e.target.closest('#cube,button,select,a')||Math.abs(e.deltaX)>e.deltaY)return;
-  bank+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);const n=Math.floor(bank/7);if(n){bank%=7;assist(n);}
+$('refresh').onclick=reset;$('advance').onclick=()=>assist(8);$('rewind').onclick=()=>assist(-8);
+$('spin').onclick=()=>{if(!wantsSpin){faceSelect.value='-2';$('table').classList.remove('face-view');if(Math.abs(rx)>75)rx=-19;}setSpin(!wantsSpin);};
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;spinning();}).observe(cube);document.addEventListener('visibilitychange',spinning);reduced.addEventListener('change',()=>setSpin(!reduced.matches));
+document.querySelector('.stage').addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('#cube,button,select,a')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(Math.sign(dy)!==Math.sign(bank))bank=0;
+  bank+=dy;const n=Math.trunc(bank/14);if(n){bank%=14;assist(n);}
 },{passive:true});
-reset();
+reset();setSpin(wantsSpin);loadCity().catch(()=>{$('plateState').textContent='MAP OFFLINE';});
