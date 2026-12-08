@@ -21,11 +21,11 @@ async function loadCity(){
   registerSites();progress();
 }
 let parcels=[],sequence=[],pins=[];
-const slugs=['STOA','PERISTYLE','WORKSHOP','LIBRARY','OCULUS'];
+const slugs=['STOA','PERISTYLE','WORKSHOP','LIBRARY'];
 function registerSites(){
   if(!parcels.length)return;
   const map=$('annotations');map.replaceChildren();pins=[];sequence=Array.from({length:parcels.length},(_,i)=>i);
-  const slots=[[.25,.47],[.72,.29],[.29,.70],[.77,.62],[.47,.20]], occupied=new Set();let roll=seed;
+  const slots=[[.25,.47],[.72,.29],[.29,.70],[.77,.62]], occupied=new Set();let roll=seed;
   for(const [i,[tx,ty]] of slots.entries()){
     const candidates=parcels.filter(d=>!occupied.has(d.n)&&d.n!==1&&d.n!==2).sort((a,b)=>Math.hypot(a.pin[0]/1600-tx,a.pin[1]/860-ty)-Math.hypot(b.pin[0]/1600-tx,b.pin[1]/860-ty));roll=(Math.imul(1664525,roll)+1013904223)>>>0;
     const site=candidates[Math.floor(roll/4294967296*4)];occupied.add(site.n);const onset=Math.floor((i?Number(works[i].dataset.find)/100:0)*sequence.length),old=sequence.indexOf(site.n);[sequence[onset],sequence[old]]=[sequence[old],sequence[onset]];
@@ -35,7 +35,7 @@ function registerSites(){
 }
 function layoutPins(){
   if(!pins.length)return;const world=$('table').getBoundingClientRect(),r=$('terrain').getBoundingClientRect(),w=world.width,h=world.height,compact=w<=740;
-  const slots=[[.03,.49],[.78,.24],[.145,.84],[.77,.55],[.49,.08]];
+  const slots=[[.03,.49],[.78,.24],[.145,.84],[.77,.55]];
   pins.forEach(({site,a,g},i)=>{const shown=i<=latestFind&&(!compact||latestFind===i);a.hidden=!shown;g.style.display=shown?'':'none';if(!shown)return;
     const [sx,sy]=site.pin;const x=r.left-world.left+r.width*sx/1600,y=r.top-world.top+r.height*sy/860;
     const left=compact?12:Math.min(w-12-a.offsetWidth,slots[i][0]*w),top=compact?h-a.offsetHeight-9:slots[i][1]*h;const endX=x<left?left:left+a.offsetWidth,endY=top+a.offsetHeight*.52;
