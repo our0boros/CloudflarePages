@@ -7,7 +7,7 @@ const views=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]];
 const elevation=-Math.asin(18.7/30)*180/Math.PI, planView=[elevation,-45];
 const stone=['#f0f0f0','#d3d3d3','#e6e6e6','#dadada','#ffffff','#cacaca'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), surfaces=[], copies=new Map(), auto=[];
-let seed,puzzle,values,selected=null,position=null,done=0,rx=elevation,ry=-45,drag=null,bank=0,motion=null,turnFrame=0,enterMotion=null;
+let seed,puzzle,values,selected=null,position=null,done=0,rx=elevation,ry=-45,drag=null,bank=0,motion=null,turnFrame=0,spinDirection=1;
 let wantsSpin=!reduced.matches,visible=true,hovering=false,keyEdit=false,latestFind=-2;
 
 // A fixed aerial camera: the opaque faces and shadows of each 3D building were baked once.
@@ -52,30 +52,43 @@ function revealCity(){const p=done/puzzle.order.length;
 
 const pose=(x,y)=>`rotateX(${x}deg) rotateY(${y}deg)`;
 function rotate(){cube.style.transform=pose(rx,ry);}
-function stopSpin(){if(enterMotion){const t=enterMotion.effect.getComputedTiming().progress??0;rx+=(elevation-rx)*t;enterMotion.cancel();enterMotion=null;rotate();}if(!motion)return;ry=(ry+(Number(motion.currentTime)||0)*360/90000)%360;motion.cancel();motion=null;rotate();}
+const spinPeriod=90000;
+function stopSpin(){
+  if(!motion)return;
+  ry=(ry+spinDirection*(Number(motion.currentTime)||0)*360/spinPeriod)%360;
+  motion.cancel();motion=null;rotate();
+}
 function spinning(){if(!wantsSpin||document.hidden||!visible||hovering||drag||keyEdit){stopSpin();return;}
-  if(enterMotion)return;
   if($('table').classList.contains('face-view')){$('table').classList.remove('face-view');faceSelect.value='-2';}
-  if(Math.abs(rx-elevation)>.1){enterMotion=cube.animate([{transform:pose(rx,ry)},{transform:pose(elevation,ry)}],{duration:420,easing:'ease-out'});enterMotion.onfinish=()=>{enterMotion=null;rx=elevation;rotate();spinning();};return;}
-  if(!motion)motion=cube.animate([{transform:pose(rx,ry)},{transform:pose(rx,ry+360)}],{duration:90000,iterations:Infinity,easing:'linear'});
+  if(!motion)motion=cube.animate([{transform:pose(rx,ry)},{transform:pose(rx,ry+spinDirection*360)}],{duration:spinPeriod,iterations:Infinity,easing:'linear'});
 }
 function setSpin(b){wantsSpin=b;$('spin').setAttribute('aria-pressed',String(b));spinning();}
 function orient(f){stopSpin();[rx,ry]=views[f]||planView;faceSelect.value=String(f);$('table').classList.toggle('face-view',f>=0);for(const face of cube.children)face.classList.toggle('front-sheet',Number(face.dataset.f)===f);rotate();}
 
 // Six cached face textures. One shared cell changes at most three small rectangles.
 const cell=52;
+const selectedDigit=()=>values[selected]||0;
 function paint(id){for(const [f,i] of copies.get(id)){
   const c=surfaces[f],col=i%9,row=Math.floor(i/9),x=col*cell,y=row*cell,v=values[id],on=id===selected;
-  c.fillStyle=on?'#2938cf':stone[f];c.fillRect(x,y,cell,cell);
+  c.fillStyle=on?'#2938cf':v&&v===selectedDigit()?'#c6ddf8':stone[f];c.fillRect(x,y,cell,cell);
   c.fillStyle='#adadad';c.fillRect(x+cell-1,y,1,cell);c.fillRect(x,y+cell-1,cell,1);
   c.fillStyle='#686868';if(col%3===2)c.fillRect(x+cell-3,y,3,cell);if(row%3===2)c.fillRect(x,y+cell-3,cell,3);
   c.fillStyle=on?'white':v?(puzzle.given[id]?'#202025':'#2534a0'):'#838388';if(v)c.fillText(v,x+cell/2,y+cell/2+1);else c.fillRect(x+cell/2-2,y+cell/2-2,4,4);
 }}
-function select(f,i,focus=true){stopSpin();const old=selected;selected=grids[f][i];position={f,i};if(old!==null)paint(old);paint(selected);
+function refreshMatches(previousDigit){
+  const digit=selectedDigit();
+  if(previousDigit===digit)return;
+  for(const id of copies.keys()){
+    const value=values[id];
+    if(value&&(value===previousDigit||value===digit))paint(id);
+  }
+}
+function select(f,i,focus=true){stopSpin();const old=selected,previousDigit=selectedDigit();selected=grids[f][i];position={f,i};if(old!==null)paint(old);paint(selected);refreshMatches(previousDigit);
   const shared=copies.get(selected).length;
   status.textContent=`${faces[f]} · row ${1+Math.floor(i/9)}, col ${1+i%9} · ${values[selected]?`${puzzle.given[selected]?'clue':'restored'} ${values[selected]}`:'enter 1–9'}${shared>1?` · shared by ${shared} faces`:''}`;if(focus)cube.focus({preventScroll:true});
 }
 function progress(){const n=puzzle.order.length,p=done/n;bar.max=n;bar.value=done;$('count').textContent=`${String(done).padStart(3,'0')} / ${n}`;
+  cube.classList.toggle('solved',done===n);
   $('plateState').textContent=`${String(Math.round(p*100)).padStart(2,'0')}% REGISTERED`;
   $('rewind').disabled=!auto.length;$('advance').disabled=done===n;
   const k=works.findLastIndex((w,i)=>done>0 && (!i||100*p>=Number(w.dataset.find)));
@@ -85,9 +98,9 @@ function progress(){const n=puzzle.order.length,p=done/n;bar.max=n;bar.value=don
 function input(n){if(selected===null){status.textContent='Pick an empty square on the cube first.';return;}
   if(values[selected]){status.textContent='Already set. Pick an empty square.';return;}
   if(n!==puzzle.answer[selected]){status.textContent=`${n} does not fit here. Check the neighbouring rows, columns and boxes.`;return;}
-  values[selected]=n;done++;paint(selected);status.textContent=`${n} confirmed. Pick the next square.`;progress();}
-function assist(n){if(n<0){if(!auto.length)return;while(n++<0&&auto.length){const id=auto.pop();values[id]=0;done--;paint(id);}status.textContent='Survey rewound. Your own entries are kept.';}
-  else{if(done===puzzle.order.length)return;for(const id of puzzle.order){if(values[id])continue;values[id]=puzzle.answer[id];auto.push(id);done++;paint(id);if(--n===0)break;}status.textContent='Survey advanced · forced digits restored.';}progress();}
+  values[selected]=n;done++;paint(selected);refreshMatches(0);status.textContent=`${n} confirmed. Pick the next square.`;progress();}
+function assist(n){const previousDigit=selectedDigit();if(n<0){if(!auto.length)return;while(n++<0&&auto.length){const id=auto.pop();values[id]=0;done--;paint(id);}status.textContent='Survey rewound. Your own entries are kept.';}
+  else{if(done===puzzle.order.length)return;for(const id of puzzle.order){if(values[id])continue;values[id]=puzzle.answer[id];auto.push(id);done++;paint(id);if(--n===0)break;}status.textContent='Survey advanced · forced digits restored.';}refreshMatches(previousDigit);progress();}
 const saveKey='forma-urbis:districts-v1';
 function saved(){try{return JSON.parse(sessionStorage.getItem(saveKey));}catch{return null;}}
 function store(){try{sessionStorage.setItem(saveKey,JSON.stringify({seed,manual:puzzle.order.filter(id=>values[id]&&!auto.includes(id)),auto,spin:wantsSpin}));}catch{}}
@@ -105,12 +118,21 @@ cube.addEventListener('pointerleave',()=>{hovering=false;keyEdit=false;spinning(
 document.addEventListener('pointermove',e=>{if(keyEdit&&e.pointerType==='mouse'&&!cube.contains(e.target)){keyEdit=false;spinning();}},{passive:true});
 cube.onfocus=()=>{keyEdit=cube.matches(':focus-visible');stopSpin();};cube.onblur=()=>{keyEdit=false;spinning();};
 cube.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||!e.target.matches('.face'))return;
+  hovering=e.pointerType==='mouse';
   const face=e.target,idx=v=>Math.max(0,Math.min(8,Math.floor(v*9/face.clientWidth)));
   stopSpin();drag={id:e.pointerId,x:e.clientX,y:e.clientY,rx,ry,moved:false,f:+face.dataset.f,i:9*idx(e.offsetY)+idx(e.offsetX)};cube.setPointerCapture(e.pointerId);});
 cube.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.moved && Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;cube.classList.add('dragging');$('table').classList.remove('face-view');faceSelect.value='-2';}
   rx=Math.max(-90,Math.min(90,drag.rx-dy*.48));ry=drag.ry+dx*.48;if(!turnFrame)turnFrame=requestAnimationFrame(()=>{turnFrame=0;rotate();});});
-cube.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved)select(drag.f,drag.i);drag=null;cube.classList.remove('dragging');});
+cube.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(drag.moved){
+    const dx=ry-drag.ry;
+    if(Math.abs(dx)>2)spinDirection=Math.sign(dx);
+    hovering=false;keyEdit=false;
+  }else select(drag.f,drag.i);
+  drag=null;cube.classList.remove('dragging');spinning();
+});
 cube.addEventListener('lostpointercapture',()=>{drag=null;cube.classList.remove('dragging');spinning();});
 faceSelect.add(new Option('Free rotation',-2));faceSelect.lastElementChild.disabled=true;
 faceSelect.onchange=()=>{const f=Number(faceSelect.value);orient(f);if(f>=0){select(f,Math.max(0,grids[f].findIndex(id=>!values[id])));keyEdit=true;}else spinning();};
