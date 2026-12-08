@@ -46,7 +46,9 @@ nav a,footer a,footer span{font:600 11px var(--mono);text-decoration:none}
 .city-map{position:absolute;container-type:inline-size;width:min(86%,176cqh);aspect-ratio:1600/860;left:51%;top:55%;translate:-50% -50%;pointer-events:none}
 .city-map img{position:absolute;display:block}
 .land{inset:0;width:100%;height:100%}
-.building{opacity:0;transition:opacity .32s ease}
+.building{position:absolute;overflow:hidden}
+.building img{top:0;left:0;width:100%;height:200%}
+.building .marble{top:auto;bottom:0;opacity:0;transition:opacity .32s ease}
 .city-map .near{z-index:3}
 .survey-route{position:absolute;inset:0;width:100%;height:100%;fill:none}
 .trace{stroke:#91919c;stroke-width:2;stroke-dasharray:5 7}
@@ -166,16 +168,14 @@ footer{min-height:74px;background:var(--ink);color:var(--paper)}
 @media(max-width:740px){
   .mast{min-height:46px}.wordmark{font-size:12px;gap:7px}.sigil{width:21px;height:21px}nav a{font-size:10px}
   .stage{min-height:0;height:auto}.world{height:clamp(385px,56svh,560px)}
-  .city-map{width:min(175%,175cqh);left:50%;top:62%}
+  .city-map{width:min(135%,150cqh);left:50%;top:65%}
   .cartouche{top:5%;left:4%}.cartouche small{font-size:7px}.cartouche h1{font-size:clamp(38px,11vw,66px);margin:10px 0 8px}.cartouche p{font-size:7px;letter-spacing:.04em}
   .survey-tag{right:4%;width:min(43%,212px)}.survey-tag ol{font-size:9px;gap:3px}.survey-tag p{font-size:11px}
   .plate{min-width:80px;margin-bottom:7px;padding-top:4px;font-size:7px}.plate b{font-size:26px}
   .specimen{display:none}
-  .cut{z-index:1}
-  .face-view .cut{z-index:auto}
   .pixel-cut{left:-7%;top:74%;width:29%;height:82px;--ink-density:.5}
   .stripe-cut{right:-10%;top:76%;width:34%;height:58px;--ink-density:.48}
-  .whale-cut{left:32%;top:30%;width:62%;--from-x:70vw;--from-y:-9cqh}
+  .whale-cut{left:36%;top:31.5%;width:60%;--from-x:70vw;--from-y:-9cqh}
   .survey-evidence:not([hidden]){gap:3px 6px;font-size:10px}
   .face-view .orbit{--side:min(65vw,270px)}
   .controls{grid-template-columns:minmax(0,1fr);grid-template-areas:'view' 'keys' 'status' 'meter';padding:8px 4%}
@@ -191,6 +191,6 @@ footer{min-height:74px;background:var(--ink);color:var(--paper)}
   #surveySlider{display:block;grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--blue);cursor:pointer;touch-action:pan-y}
 }
 @media(prefers-reduced-motion:reduce){
-  .building,.cut,#impression,#crossing,#joint{transition:none}
+  .building .marble,.cut,#impression,#crossing,#joint{transition:none}
   .cut{transform:rotate(var(--tilt))}
 }

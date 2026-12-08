@@ -35,10 +35,15 @@ async function loadCity(){
   const guide=$('joint-guide');
   guide.setAttribute('x1',800);guide.setAttribute('y1',435);
   guide.setAttribute('x2',jointX);guide.setAttribute('y2',jointY);
-  for(const {n,x,y,w,h,depth} of parcels){
-    const img=new Image();img.alt='';img.draggable=false;img.className='building';img.style.cssText=`left:${x/16}%;top:${y/8.6}%;width:${w/16}%;height:${h/8.6}%`;
-    img.src=`/assets/atlas/city/${n}.webp`;img.classList.toggle('near',depth>=4.8);$('terrain').append(img);buildings[n]=img;
-    if(n===4||n===5)img.style.opacity=1;
+  for(const {n,x,y,w,h,near} of parcels){
+    const parcel=document.createElement('div');
+    parcel.className=near?'building near':'building';
+    parcel.setAttribute('aria-hidden','true');
+    parcel.style.cssText=`left:${x/16}%;top:${y/8.6}%;width:${w/16}%;height:${h/8.6}%`;
+    const sketch=new Image();sketch.alt='';sketch.draggable=false;sketch.src=`/assets/atlas/city/${n}.webp`;
+    const marble=sketch.cloneNode();marble.className='marble';
+    parcel.append(sketch,marble);$('terrain').append(parcel);buildings[n]=marble;
+    if(n===4||n===5)marble.style.opacity=1;
   }
   details=parcels.filter(d=>d.n>=6).sort((a,b)=>a.order-b.order);
   registerSites(parcels);progress();layoutPins();
@@ -61,7 +66,8 @@ function layoutPins(){
   if(!pins.length)return;
   const world=table.getBoundingClientRect(),r=$('terrain').getBoundingClientRect(),w=world.width,h=world.height;
   const compact=matchMedia('(max-width:740px)').matches;
-  const slots=[[.03,.49],[.78,.29],[.145,.82],[.89,.53]];
+  const slots=[[.03,.375],[.852,.285],[.145,.82],[.89,.62]];
+  const title=table.querySelector('.cartouche');
   pins.forEach(({site,a,g},i)=>{
     const shown=i<=latestFind&&(!compact||latestFind===i);
     a.hidden=!shown;g.style.display=shown?'':'none';
@@ -70,6 +76,7 @@ function layoutPins(){
     const x=r.left-world.left+r.width*sx/1600,y=r.top-world.top+r.height*sy/860;
     const width=a.offsetWidth,height=a.offsetHeight;
     let left=Math.min(w-12-width,slots[i][0]*w),top=slots[i][1]*h;
+    if(i===0)top=Math.max(top,title.offsetTop+title.offsetHeight+8);
     if(compact){
       left=Math.max(12,Math.min(w-12-width,x-width/2));
       top=h-height-10;
