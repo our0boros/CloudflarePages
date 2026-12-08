@@ -35,4 +35,14 @@
 @media(max-width:740px){.controls{min-height:185px;grid-template-columns:minmax(0,1fr) 156px;grid-template-areas:'view dial' 'status dial' 'meter meter';align-items:center;gap:5px;padding:8px 12px}.ctrl-label{gap:4px}.ctrl-label button:last-child{margin:0}.controls .dial{grid-area:dial;position:relative;right:auto;bottom:auto;--r:58px;width:156px;height:156px;box-shadow:none}.controls .dial button{width:37px;height:37px}.world .specimen{display:none}.city-map .orbit{--side:max(12cqw,95px)}.face-view .orbit{--side:min(65vw,270px)}.pin b{font-size:15px}.guide{padding-block:8px}}
 .controls .dial{grid-template-columns:1fr;gap:0}.dial span{grid-area:1/1}
 #cube.solved .face{outline:3px solid #172e76;outline-offset:-1.5px}
+/* The transformed container can overlap its own faces during hit testing. */
+#cube{pointer-events:none}
+#cube .face{pointer-events:auto}
+#surveySlider,#sliderHint{display:none}
+@media(max-width:740px),(pointer:coarse){
+  .meter{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;text-align:center}
+  .meter progress,.guide .wheel-hint{display:none}
+  #sliderHint{display:block}
+  #surveySlider{display:block;grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer;touch-action:pan-y}
+}
 .city-map:has(.orbit:hover) .near,.face-view .near{visibility:visible}.city-map .orbit:hover{z-index:4}

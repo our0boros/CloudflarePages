@@ -1,5 +1,5 @@
 import {faces,grids,makePuzzle} from './surface.mjs';
-const $=id=>document.getElementById(id),cube=$('cube'),faceSelect=$('face'),status=$('status'),bar=$('progress');
+const $=id=>document.getElementById(id),cube=$('cube'),faceSelect=$('face'),status=$('status'),bar=$('progress'),slider=$('surveySlider');
 const works=[...document.querySelectorAll('#works li')], mist=document.querySelector('.mist'), buildings=[];
 const turns=['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'];
 const views=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]];
@@ -7,7 +7,8 @@ const views=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]];
 const elevation=-Math.asin(18.7/30)*180/Math.PI, planView=[elevation,-45];
 const stone=['#f0f0f0','#d3d3d3','#e6e6e6','#dadada','#ffffff','#cacaca'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), surfaces=[], copies=new Map(), auto=[];
-let seed,puzzle,values,selected=null,position=null,done=0,rx=elevation,ry=-45,drag=null,bank=0,motion=null,turnFrame=0,spinDirection=1;
+let seed,puzzle,values,selected=null,position=null,done=0,drag=null,bank=0,motion=null,turnFrame=0;
+let orientation=new DOMMatrix(),axisX=0,axisY=1;
 let wantsSpin=!reduced.matches,visible=true,hovering=false,keyEdit=false,latestFind=-2;
 
 // A fixed aerial camera: the opaque faces and shadows of each 3D building were baked once.
@@ -50,20 +51,25 @@ function revealCity(){const p=done/puzzle.order.length;
     if(img.dataset.level===String(a))return;img.dataset.level=a;img.style.opacity=a;});
 }
 
-const pose=(x,y)=>`rotateX(${x}deg) rotateY(${y}deg)`;
-function rotate(){cube.style.transform=pose(rx,ry);}
+function rotate(){cube.style.transform=orientation.toString();}
 const spinPeriod=90000;
 function stopSpin(){
   if(!motion)return;
-  ry=(ry+spinDirection*(Number(motion.currentTime)||0)*360/spinPeriod)%360;
+  orientation=new DOMMatrix(getComputedStyle(cube).transform);
   motion.cancel();motion=null;rotate();
 }
 function spinning(){if(!wantsSpin||document.hidden||!visible||hovering||drag||keyEdit){stopSpin();return;}
   if($('table').classList.contains('face-view')){$('table').classList.remove('face-view');faceSelect.value='-2';}
-  if(!motion)motion=cube.animate([{transform:pose(rx,ry)},{transform:pose(rx,ry+spinDirection*360)}],{duration:spinPeriod,iterations:Infinity,easing:'linear'});
+  if(!motion){
+    // The leftmost rotation uses the screen axes, even when the cube is tilted.
+    const frames=[0,360].map(angle=>({transform:`rotate3d(${axisX},${axisY},0,${angle}deg) ${orientation}`}));
+    motion=cube.animate(frames,{duration:spinPeriod,iterations:Infinity,easing:'linear'});
+  }
 }
 function setSpin(b){wantsSpin=b;$('spin').setAttribute('aria-pressed',String(b));spinning();}
-function orient(f){stopSpin();[rx,ry]=views[f]||planView;faceSelect.value=String(f);$('table').classList.toggle('face-view',f>=0);for(const face of cube.children)face.classList.toggle('front-sheet',Number(face.dataset.f)===f);rotate();}
+function orient(f){stopSpin();const [pitch,yaw]=views[f]||planView;
+  orientation=new DOMMatrix().rotateAxisAngle(1,0,0,pitch).rotateAxisAngle(0,1,0,yaw);axisX=0;axisY=1;
+  faceSelect.value=String(f);$('table').classList.toggle('face-view',f>=0);for(const face of cube.children)face.classList.toggle('front-sheet',Number(face.dataset.f)===f);rotate();}
 
 // Six cached face textures. One shared cell changes at most three small rectangles.
 const cell=52;
@@ -88,6 +94,8 @@ function select(f,i,focus=true){stopSpin();const old=selected,previousDigit=sele
   status.textContent=`${faces[f]} · row ${1+Math.floor(i/9)}, col ${1+i%9} · ${values[selected]?`${puzzle.given[selected]?'clue':'restored'} ${values[selected]}`:'enter 1–9'}${shared>1?` · shared by ${shared} faces`:''}`;if(focus)cube.focus({preventScroll:true});
 }
 function progress(){const n=puzzle.order.length,p=done/n;bar.max=n;bar.value=done;$('count').textContent=`${String(done).padStart(3,'0')} / ${n}`;
+  slider.min=done-auto.length;slider.max=n;slider.value=done;slider.disabled=Number(slider.min)===n;
+  slider.setAttribute('aria-valuetext',`${done} of ${n} cells restored`);
   cube.classList.toggle('solved',done===n);
   $('plateState').textContent=`${String(Math.round(p*100)).padStart(2,'0')}% REGISTERED`;
   $('rewind').disabled=!auto.length;$('advance').disabled=done===n;
@@ -120,15 +128,21 @@ cube.onfocus=()=>{keyEdit=cube.matches(':focus-visible');stopSpin();};cube.onblu
 cube.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||!e.target.matches('.face'))return;
   hovering=e.pointerType==='mouse';
   const face=e.target,idx=v=>Math.max(0,Math.min(8,Math.floor(v*9/face.clientWidth)));
-  stopSpin();drag={id:e.pointerId,x:e.clientX,y:e.clientY,rx,ry,moved:false,f:+face.dataset.f,i:9*idx(e.offsetY)+idx(e.offsetX)};cube.setPointerCapture(e.pointerId);});
-cube.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved && Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;cube.classList.add('dragging');$('table').classList.remove('face-view');faceSelect.value='-2';}
-  rx=Math.max(-90,Math.min(90,drag.rx-dy*.48));ry=drag.ry+dx*.48;if(!turnFrame)turnFrame=requestAnimationFrame(()=>{turnFrame=0;rotate();});});
+  stopSpin();drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,f:+face.dataset.f,i:9*idx(e.offsetY)+idx(e.offsetX)};cube.setPointerCapture(e.pointerId);});
+function turnTo(x,y){
+  const dx=x-drag.x,dy=y-drag.y,distance=Math.hypot(dx,dy);
+  if(distance<(drag.moved?1:5))return;
+  if(!drag.moved){drag.moved=true;cube.classList.add('dragging');$('table').classList.remove('face-view');faceSelect.value='-2';}
+  axisX=-dy/distance;axisY=dx/distance;
+  orientation=new DOMMatrix().rotateAxisAngle(axisX,axisY,0,distance*.48).multiply(orientation);
+  drag.x=x;drag.y=y;
+  if(!turnFrame)turnFrame=requestAnimationFrame(()=>{turnFrame=0;rotate();});
+}
+cube.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)turnTo(e.clientX,e.clientY);});
 cube.addEventListener('pointerup',e=>{
   if(!drag||e.pointerId!==drag.id)return;
+  turnTo(e.clientX,e.clientY);
   if(drag.moved){
-    const dx=ry-drag.ry;
-    if(Math.abs(dx)>2)spinDirection=Math.sign(dx);
     hovering=false;keyEdit=false;
   }else select(drag.f,drag.i);
   drag=null;cube.classList.remove('dragging');spinning();
@@ -140,9 +154,10 @@ cube.onkeydown=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-9]$/.test(e.
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();keyEdit=true;stopSpin();
   const {f,i}=position||{f:0,i:40};orient(f);select(f,Math.max(0,Math.min(8,Math.floor(i/9)+d[1]))*9+Math.max(0,Math.min(8,i%9+d[0])));};
 $('refresh').onclick=reset;$('advance').onclick=()=>assist(8);$('rewind').onclick=()=>assist(-8);
+slider.oninput=()=>{const delta=slider.valueAsNumber-done;if(delta)assist(delta);};
 $('spin').onclick=()=>setSpin(!wantsSpin);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;spinning();}).observe(cube);document.addEventListener('visibilitychange',spinning);reduced.addEventListener('change',()=>setSpin(!reduced.matches));
-document.querySelector('.stage').addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('#cube,button,select,a')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+document.querySelector('.stage').addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('#cube,button,input,select,a')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(Math.sign(dy)!==Math.sign(bank))bank=0;
   if(!dy||(dy>0?done===puzzle.order.length:!auto.length))return;e.preventDefault();
   bank+=dy;const n=Math.trunc(bank/14);if(n){bank%=14;assist(n);}

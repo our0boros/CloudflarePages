@@ -15,8 +15,8 @@
 <section class="controls" aria-label="SuDoKube controls"><div class="ctrl-label"><label for="face">VIEW</label><select id="face"><option value="-1">Axonometric</option></select><button id="spin" type="button" aria-pressed="true">Auto-rotate</button><button id="refresh" type="button">↻ New puzzle</button></div>
 <div class="keypad dial" id="keys" role="group" aria-label="Enter digit, clockwise from 1"><span aria-hidden="true">IX</span></div>
 <p id="status" role="status">Preparing the six faces…</p>
-<div class="meter"><button id="rewind" type="button">− Rewind</button><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress><button id="advance" type="button">Advance +</button></div></section>
-<div class="guide"><div><b>01 / INSPECT</b><span>Drag to turn. Select a square; enter 1–9.</span></div><div><b>02 / SURVEY</b><span>Scroll outside the cube: ↓ restore · ↑ undo auto-fills.</span></div><a href="#papers">Open work index ↘</a></div>
+<div class="meter"><button id="rewind" type="button">− Rewind</button><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress><button id="advance" type="button">Advance +</button><input id="surveySlider" type="range" min="0" max="168" step="1" value="0" aria-label="Restoration progress" aria-describedby="sliderHint"></div></section>
+<div class="guide"><div><b>01 / INSPECT</b><span>Drag to turn. Select a square and enter 1–9.</span></div><div><b>02 / SURVEY</b><span class="wheel-hint">Scroll down to restore. Scroll up to undo auto-fills.</span><span id="sliderHint">Slide right to restore. Slide left to undo auto-fills.</span></div><a href="#papers">Open work index ↘</a></div>
 </div></section>
 <noscript><p class="noscript">Enable JavaScript to play the cube. All project pages are available below.</p></noscript>
 <section class="records" id="papers"><header><small>COLLECTION / 01—05</small><h2>Recovered works</h2><p>What does an agent keep after a task is over? These projects try five answers, from replayable procedures to models that predict the next observation.</p></header>
