@@ -1,6 +1,8 @@
 import {faces,grids,makePuzzle,surveyOpening} from './surface.mjs';
 const $=id=>document.getElementById(id),table=$('table'),cube=$('cube'),faceSelect=$('face'),status=$('status'),bar=$('progress'),slider=$('surveySlider');
 const works=[...document.querySelectorAll('#works li')], steps=[...$('surveySteps').children], buildings=[];
+const impression=$('impression');
+const cuts=[[$('pixelCut'),.07,.28],[$('stripeCut'),.29,.53],[$('whaleCut'),.55,.83]];
 const turns=['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'];
 const views=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]];
 // Match the city's orthographic basis: horizontal scale 30, depth scale 18.7.
@@ -10,17 +12,25 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'), surfaces=[], copie
 let seed,puzzle,opening,values,selected=null,hovered=null,position=null,done=0,drag=null,bank=0,holdUntil=0,motion=null,turnFrame=0;
 let orientation=new DOMMatrix(),axisX=0,axisY=1;
 let wantsSpin=false,visible=true,hovering=false,keyEdit=false,latestFind=-1;
-let details=[],pins=[];
+let details=[],pins=[],beforeJoint=1;
 
 // A fixed aerial camera: the opaque faces and shadows of each 3D building were baked once.
 async function loadCity(){
   const res=await fetch('/assets/atlas/city/map.json');if(!res.ok)throw Error('Missing city manifest');
-  const {parcels,route}=await res.json();
+  const {parcels,route,joint}=await res.json();
   const points=part=>part.map(pair=>pair.join(',')).join(' ');
-  $('trace-near').setAttribute('points',points(route.slice(0,2)));
-  $('trace-far').setAttribute('points',points(route.slice(3)));
-  $('crossing').setAttribute('points',points(route.slice(1,4)));
-  const [jointX,jointY]=route[2];
+  const [jointX,jointY]=route[joint];
+  const gapEnd=([x,y])=>{
+    const dx=x-jointX,dy=y-jointY,t=18/Math.hypot(dx,dy);
+    return [jointX+t*dx,jointY+t*dy];
+  };
+  const start=gapEnd(route[joint-1]),end=gapEnd(route[joint+1]);
+  const near=$('trace-near');
+  near.setAttribute('points',points([...route.slice(0,joint),start]));
+  $('trace-far').setAttribute('points',points([end,...route.slice(joint+1)]));
+  $('crossing').setAttribute('points',points([start,route[joint],end]));
+  impression.setAttribute('points',points(route));
+  beforeJoint=near.getTotalLength()/impression.getTotalLength();
   $('joint').setAttribute('cx',jointX);$('joint').setAttribute('cy',jointY);
   const guide=$('joint-guide');
   guide.setAttribute('x1',800);guide.setAttribute('y1',435);
@@ -30,17 +40,17 @@ async function loadCity(){
     img.src=`/assets/atlas/city/${n}.webp`;img.classList.toggle('near',depth>=4.8);$('terrain').append(img);buildings[n]=img;
     if(n===4||n===5)img.style.opacity=1;
   }
-  details=parcels.filter(d=>d.n>=6).sort((a,b)=>Math.abs(a.pin[0]-route[2][0])-Math.abs(b.pin[0]-route[2][0]));
+  details=parcels.filter(d=>d.n>=6).sort((a,b)=>a.order-b.order);
   registerSites(parcels);progress();layoutPins();
 }
-const siteLabels=['REUSE A RUN','INFER THE RULES','REPAIR A MODEL','FIND EVIDENCE'];
+const siteLabels=['STOA','PERISTYLE','WORKSHOP','LIBRARY'];
 function registerSites(parcels){
   const map=$('annotations'),svg=$('leaders'),ns=svg.namespaceURI;
   pins=works.map((work,i)=>{
     const site=parcels.find(parcel=>parcel.n===i);
     const a=document.createElement('a');a.className='pin';a.href=work.querySelector('a').href;
     a.innerHTML='<small></small><b></b>';
-    a.firstChild.textContent=siteLabels[i];a.lastChild.textContent=work.querySelector('h3').textContent+' ↗';map.append(a);
+    a.firstChild.textContent=`0${i+1} / ${siteLabels[i]}`;a.lastChild.textContent=work.querySelector('h3').textContent+' ↗';map.append(a);
     const g=document.createElementNS(ns,'g');
     for(const tag of ['polyline','circle'])g.append(document.createElementNS(ns,tag));
     svg.append(g);
@@ -51,24 +61,23 @@ function layoutPins(){
   if(!pins.length)return;
   const world=table.getBoundingClientRect(),r=$('terrain').getBoundingClientRect(),w=world.width,h=world.height;
   const compact=matchMedia('(max-width:740px)').matches;
-  const slots=[[.76,.30],[.24,.17],[.08,.68],[.79,.60]];
+  const slots=[[.03,.49],[.78,.29],[.145,.82],[.89,.53]];
   pins.forEach(({site,a,g},i)=>{
     const shown=i<=latestFind&&(!compact||latestFind===i);
     a.hidden=!shown;g.style.display=shown?'':'none';
     if(!shown)return;
     const [sx,sy]=site.pin;
     const x=r.left-world.left+r.width*sx/1600,y=r.top-world.top+r.height*sy/860;
-    const entryAbove=compact&&i===0;
     const width=a.offsetWidth,height=a.offsetHeight;
     let left=Math.min(w-12-width,slots[i][0]*w),top=slots[i][1]*h;
     if(compact){
-      left=entryAbove?w-12-width:12;
-      top=entryAbove?y-height-27:h-height-9;
+      left=Math.max(12,Math.min(w-12-width,x-width/2));
+      top=h-height-10;
     }
     a.style.left=left+'px';a.style.top=top+'px';
-    if(entryAbove){
+    if(compact){
       const endX=Math.max(left+8,Math.min(x,left+width-8));
-      g.firstChild.setAttribute('points',`${x},${y} ${endX},${top+height}`);
+      g.firstChild.setAttribute('points',`${x},${y} ${endX},${top}`);
     }else{
       const endX=x<left?left:left+width,endY=top+height*.52;
       g.firstChild.setAttribute('points',`${x},${y} ${endX+(x<left?-15:15)},${endY} ${endX},${endY}`);
@@ -100,13 +109,18 @@ function revealCity(p,connected){
   if(!table.classList.contains('map-offline')){
     let text='Which digit fits the shared square on both faces?';
     if(phase==='connect')text=`${values[opening.join]} fits both faces. The street connects.`;
-    if(phase==='use')text=latestFind===0?'Follow the street to ExperienceCompiler.':'Open a marked site to explore the research.';
+    if(phase==='use')text='Open a marked site to explore the research.';
     if($('surveyNote').textContent!==text)$('surveyNote').textContent=text;
   }
+  $('edition').textContent=p===1?'III / MARBLE':p?'II / IMPRESSION':'I / GRAPHITE';
+  $('plateState').textContent=`${String(Math.floor(p*100)).padStart(2,'0')}% REGISTERED`;
+  for(const [cut,start,end] of cuts){
+    cut.style.setProperty('--arrival',Math.max(0,Math.min(1,(p-start)/(end-start))));
+  }
   if(!buildings.length)return;
-  buildings[0].style.opacity=connected?Math.min(1,p*100/Number(works[0].dataset.find)):0;
-  for(let i=1;i<works.length;i++)buildings[i].style.opacity=i<=latestFind?1:0;
-  const detailProgress=(p-.05)/.95*details.length;
+  impression.style.strokeDashoffset=String(1-(connected?p:Math.min(p,beforeJoint)));
+  for(let i=0;i<works.length;i++)buildings[i].style.opacity=i<=latestFind?1:0;
+  const detailProgress=p*details.length;
   details.forEach(({n},i)=>{
     const level=String(Math.max(0,Math.min(1,detailProgress-i)));
     if(buildings[n].style.opacity!==level)buildings[n].style.opacity=level;
@@ -221,7 +235,11 @@ for(let f=0;f<6;f++){
   const c=side.getContext('2d',{alpha:false});c.font='bold 34px monospace';c.textAlign='center';c.textBaseline='middle';surfaces.push(c);
   grids[f].forEach((id,i)=>{if(!copies.has(id))copies.set(id,[]);copies.get(id).push([f,i]);});faceSelect.add(new Option(faces[f],f));}
 cube.tabIndex=0;cube.setAttribute('role','group');cube.setAttribute('aria-label','Sudoku cube. Use arrow keys to select a square and type a digit. Use View to change face.');cube.setAttribute('aria-describedby','status');
-for(let n=1;n<=9;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>input(n);$('keys').append(b);}
+for(let n=1;n<=9;n++){
+  const b=document.createElement('button');b.type='button';b.textContent=n;
+  b.style.setProperty('--angle',`${(n-1)*40}deg`);
+  b.onclick=()=>input(n);$('keys').append(b);
+}
 cube.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;spinning();}});
 cube.addEventListener('pointerleave',()=>{hoverCell(null);hovering=false;keyEdit=false;spinning();});
 document.addEventListener('pointermove',e=>{if(keyEdit&&e.pointerType==='mouse'&&!cube.contains(e.target)){keyEdit=false;spinning();}},{passive:true});

@@ -1,23 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f5ef"><title>Pantheon · A research atlas</title>
+<meta name="theme-color" content="#ffffff"><title>Pantheon · A research atlas</title>
 <meta name="description" content="Connect observations in a six-sided Sudoku to build a map of research on what agents learn, represent and reuse.">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/atlas/atlas.css"></head><body>
 <header class="mast"><a class="wordmark" href="/" aria-label="Pantheon home"><i class="sigil" aria-hidden="true"></i>PANTHEON</a><nav aria-label="Site"><a href="#papers">Work</a><a href="/writing/">Notes</a><a href="/gadgets/">Tools</a><a href="/about/">About</a></nav></header>
 <main><section class="excavation" aria-label="Interactive excavation"><div class="stage">
 <div class="world" id="table" data-survey="observe">
+  <div class="collage" aria-hidden="true">
+    <div class="cut pixel-cut" id="pixelCut"></div>
+    <div class="cut stripe-cut" id="stripeCut"></div>
+    <img class="cut whale-cut" id="whaleCut" src="/assets/atlas/whale.webp" width="1050" height="297" alt="" draggable="false">
+  </div>
   <div class="city-map" id="terrain">
-    <img class="land" src="/assets/atlas/city/island.webp" alt="A terraced city plan with a gap in the street beside the central square.">
+    <img class="land" src="/assets/atlas/city/island.webp" alt="An axonometric drawing of a street winding through houses and terraces.">
     <svg class="survey-route" viewBox="0 0 1600 860" aria-hidden="true">
       <polyline id="trace-near" class="trace"/><polyline id="trace-far" class="trace"/>
-      <polyline id="crossing" pathLength="1"/>
+      <polyline id="impression" pathLength="1"/><polyline id="crossing" pathLength="1"/>
       <line id="joint-guide"/>
       <circle id="joint" r="6"/>
     </svg>
     <div class="orbit"><div id="cube"></div></div>
   </div>
-  <header class="cartouche"><small>RESEARCH ATLAS</small><h1>Forma<br>Urbis<span>.</span></h1><p>How partial observations become knowledge an agent can use.</p></header>
+  <header class="cartouche"><small>FIG. 01 &ensp;/&ensp; FIELD ATLAS</small><h1>Forma<br>Urbis<span>.</span></h1><p>THE MARBLE CITY<br>AXONOMETRIC STUDY, NO. 01</p></header>
+  <figure class="specimen" aria-hidden="true"><img src="/assets/atlas/order.svg" alt=""><figcaption>A—A′ &nbsp;/&nbsp; COLUMN STUDY</figcaption></figure>
   <aside class="survey-tag" aria-label="Survey stages">
+    <div class="plate" aria-hidden="true"><b>PL. 01</b><span id="edition">I / GRAPHITE</span><span id="plateState">00% REGISTERED</span></div>
     <ol id="surveySteps"><li aria-current="step">Observe</li><li>Connect</li><li>Use</li></ol>
     <p id="surveyNote" aria-live="polite">Which digit fits the shared square on both faces?</p>
     <dl class="survey-evidence" id="surveyEvidence" aria-label="Starting candidates by face" hidden><dt>Front</dt><dd></dd><dt>Right</dt><dd></dd></dl>
@@ -25,7 +32,7 @@
   <svg class="leaders" id="leaders" aria-hidden="true"></svg><nav id="annotations" aria-label="Research sites"></nav>
 </div>
 <section class="controls" aria-label="SuDoKube controls"><div class="ctrl-label"><label for="face">VIEW</label><select id="face"><option value="-1">Axonometric</option></select><button id="spin" type="button" aria-pressed="false">Auto-rotate</button><button id="refresh" type="button">↻ New puzzle</button></div>
-<div class="keypad" id="keys" role="group" aria-label="Enter a digit"></div>
+<div class="keypad" id="keys" role="group" aria-label="Enter a digit"><span aria-hidden="true">IX</span></div>
 <p id="status" role="status">Preparing the six faces…</p>
 <div class="meter"><button id="rewind" type="button">− Rewind</button><b id="count">000 / 168</b><progress id="progress" max="168" value="0" aria-label="Restoration progress"></progress><button id="advance" type="button">Advance +</button><input id="surveySlider" type="range" min="0" max="168" step="1" value="0" aria-label="Restoration progress" aria-describedby="sliderHint"></div></section>
 <div class="guide"><div><b>INSPECT</b><span>Drag to turn. Select a square and enter 1–9.</span></div><div><b>SURVEY</b><span class="wheel-hint">Scroll down to restore. Scroll up to undo auto-fills.</span><span id="sliderHint">Slide right to restore. Slide left to undo auto-fills.</span></div><a href="#papers">Open work index ↘</a></div>
@@ -33,7 +40,7 @@
 <noscript><p class="noscript">Enable JavaScript to play the cube. All project pages are available below.</p></noscript>
 <section class="records" id="papers"><header><small>COLLECTION / 01—04</small><h2>Recovered works</h2><p>What does an agent keep after a task is over? These projects try four answers, from replayable procedures to models that predict the next observation.</p></header>
 <ol id="works">
-<li data-find="4"><a href="/projects/experiencecompiler/"><b>01</b><div><small>STOA / AGENT EXPERIENCE</small><h3>ExperienceCompiler</h3><p>Turn a verified run into a tool another agent can call.</p></div><i>↗</i></a></li>
+<li data-find="18"><a href="/projects/experiencecompiler/"><b>01</b><div><small>STOA / AGENT EXPERIENCE</small><h3>ExperienceCompiler</h3><p>Turn a verified run into a tool another agent can call.</p></div><i>↗</i></a></li>
 <li data-find="22"><a href="/projects/mosaicpfn/"><b>02</b><div><small>PERISTYLE / PRIORS</small><h3>MosaicPFN</h3><p>Infer the operators of an unfamiliar environment from a short log.</p></div><i>↗</i></a></li>
 <li data-find="46"><a href="/work/#patchworld"><b>03</b><div><small>WORKSHOP / WORLD MODELS</small><h3>PatchWorld</h3><p>Repair an executable model where its predictions break.</p></div><i>↗</i></a></li>
 <li data-find="70"><a href="https://github.com/our0boros/MERO"><b>04</b><div><small>LIBRARY / RETRIEVAL</small><h3>MERO</h3><p>Change the query while the retrieval model stays frozen.</p></div><i>↗</i></a></li>

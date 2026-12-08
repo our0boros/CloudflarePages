@@ -102,7 +102,7 @@ def scene(kind,x,z):
         for dx,dz,w,d,h in [(-1.25,-1,1.8,2.1,1.8),(1.05,-.65,1.85,2.3,1.4),(-.65,1.35,2.03,1.55,1.22)]:house(x+dx,z+dz,w,d,h)
         drum(x+1.5,.15,z+1.3,.52,.45,.82,white,12)
 
-# The plaza stays at zero. The survey street follows one of its two axes.
+# The street winds between the raised districts and skirts the sunken square.
 base=Image.new('RGBA',(W,H)); draw=ImageDraw.Draw(base); polys=[]
 levels=Image.new('L',(W,H)); level_draw=ImageDraw.Draw(levels)
 def ground(u,v,y=0):
@@ -126,55 +126,74 @@ def plate(plan, top, bottom, paper, cliff, index):
     for i in range(-9,10):
         k=i*2.4
         for p,q in [((k,top,-36),(k,top,36)),((-36,top,k),(36,top,k))]:
-            lines.line((project(p),project(q)),fill=('#c4c1b9' if i%2==0 else '#d8d5cd'))
+            lines.line((project(p),project(q)),fill=('#d2d2d5' if i%2==0 else '#e5e5e7'))
     grid.putalpha(ImageChops.multiply(grid.getchannel('A'),mask)); base.alpha_composite(grid)
-    draw.line(upper+[upper[0]],fill='#a09c93',width=2)
+    draw.line(upper+[upper[0]],fill='#b5b5b9',width=2)
     level_draw.polygon([ground(u,v) for u,v in plan],fill=index)
 
 shore=[(-24,-4),(-19,-10),(-10,-15),(-4,-17.5),(5,-17.5),(14,-14),(21,-9),
        (24,-5),(24,2),(20,6),(20,9),(12,14),(5,17),(-3,18.5),(-10,18.5),
        (-15,14),(-21,12),(-24,6),(-25,1)]
-terraces=[(0,shore,-1.65,'#efede6','#383a41'),
-          (1.40,[(-20,-6),(-14,-11),(-8,-13),(-3,-12),(-1,-8),(-5,-4),(-10,-4),(-15,1),(-19,-1)],0,'#e0ddd3','#7c7b76'),
-          (2.80,[(-16.7,-7),(-12,-11),(-7,-11.5),(-4.5,-8),(-8.8,-6),(-13,-4.5)],1.40,'#e9e6df','#63636a'),
-          (1.15,[(8.5,2.5),(14,-3),(19,-2),(21,2.5),(16.5,8.2),(12,11.5),(8,9),(6.8,6)],0,'#e8e5dc','#74747a')]
+terraces=[(0,shore,-1.65,'#f5f5f5','#9d9da3'),
+          (1.40,[(-20,-6),(-14,-11),(-8,-13),(-3,-12),(-1,-8),(-5,-4),(-10,-4),(-15,1),(-19,-1)],0,'#e9e9eb','#a0a0a6'),
+          (2.80,[(-16.7,-7),(-12,-11),(-7,-11.5),(-4.5,-8),(-8.8,-6),(-13,-4.5)],1.40,'#f3f3f4','#8a8a91'),
+          (1.15,[(8.5,2.5),(14,-3),(19,-2),(21,2.5),(16.5,8.2),(12.5,10.5),(9.3,8),(7.5,5.8)],0,'#ededee','#98989f')]
 for i,(top,plan,bottom,paper,cliff) in enumerate(terraces,1):
     plate(plan,top,bottom,paper,cliff,i)
 
 # The square socket lines up with a 12cqw cube on the 1600-unit plate.
 def square(r):
     return [project((x,.02,z)) for x,z in [(-r,-r),(r,-r),(r,r),(-r,r)]]
-draw.polygon(square(4.08),fill='#898780')
-draw.polygon(square(3.88),fill='#cbc8bf')
-draw.polygon(square(3.22),fill='#dfdcd2',outline='#7c7971',width=2)
+draw.polygon(square(4.08),fill='#9c9ca2')
+draw.polygon(square(3.88),fill='#d5d5d9')
+draw.polygon(square(3.22),fill='#e6e6e8',outline='#98989d',width=2)
 for v in [-3.2,-1.07,1.07,3.2]:
     for s in [-1,1]:
-        draw.line((project((v,.03,s*3.22)),project((v,.03,s*4.08))),fill='#55545a',width=2)
-        draw.line((project((s*3.22,.03,v)),project((s*4.08,.03,v))),fill='#55545a',width=2)
+        draw.line((project((v,.03,s*3.22)),project((v,.03,s*4.08))),fill='#82828b',width=2)
+        draw.line((project((s*3.22,.03,v)),project((s*4.08,.03,v))),fill='#82828b',width=2)
 
-street_x=4.55
-route=[project((street_x,.04,z)) for z in (19,6.4,4.6,2.8,-12.2)]
-for a,b in ((0,1),(3,4)):
-    draw.line((route[a],route[b]),fill='#a29e93',width=18)
-    draw.line((route[a],route[b]),fill='#e2ded2',width=14)
-for z in (19,15,11,6.4,2.8,-2,-7,-12.2):
-    draw.line((project((street_x-.35,.05,z)),project((street_x+.35,.05,z))),fill='#8d897f',width=2)
+street=[(-25.5,12.5),(-12.45,-.55),(-5.7,6.2),(-2.85,3.35),(.20,6.40),
+        (14.35,-7.75),(16,-6.1),(4.55,5.35),(12.8,13.6),(25.25,1.15)]
+route=[ground(*point) for point in street]
+segments=list(zip(route,route[1:]))
+lengths=[math.dist(a,b) for a,b in segments]
+
+def street_position(u,v):
+    """Projected setback in pixels and distance along the nearest street segment."""
+    x,y=ground(u,v)
+    positions=[]
+    distance=0
+    for ((ax,ay),(bx,by)),length in zip(segments,lengths):
+        dx,dy=bx-ax,by-ay
+        t=max(0,min(1,((x-ax)*dx+(y-ay)*dy)/length**2))
+        positions.append((math.hypot(x-ax-t*dx,y-ay-t*dy),distance+t*length))
+        distance+=length
+    return min(positions)
+
+road=Image.new('RGBA',(W,H)); road_draw=ImageDraw.Draw(road)
+road_draw.line(route,fill='#d3d3d7',width=16,joint='curve')
+road_draw.line(route,fill='#fbfbfb',width=12,joint='curve')
+road.putalpha(ImageChops.multiply(road.getchannel('A'),levels.point(lambda i:255 if i==1 else 0)))
+base.alpha_composite(road)
 
 # The four research sites, front portico and gate have fixed places on the plate.
-sites=[(12.6,-6.3,'stoa',1.12),(-10.7,-8.6,'rotunda',.98),(-13.3,7.4,'baths',.91),
-       (15,3.8,'library',1.03),(-2.4,5.15,'stoa',.79),(3.5,5.95,'gate',.69),
-       (-12.7,-4.3,'aqueduct',.90),(7.2,-10.4,'basilica',.91),(-19.6,1.8,'theatre',.83),
-       (12.6,8.6,'rotunda',.79),(-5.9,13.9,'gate',.88),(4.2,13.2,'baths',.86)]
-kinds=['houses','stoa','baths','gate','theatre','library','sanctuary','houses','beacon','basilica','rotunda']
-zones=[(-16,-5,6,6),(1,-10,8,4),(16,0,6,7),(-16,7,6,4),(5,12,9,4)]
-while len(sites)<42:
-    cu,cv,du,dv=R.choice(zones)
-    u,v=cu+R.uniform(-du,du),cv+R.uniform(-dv,dv)
+sites=[(-10.75,-1.7,'stoa',.98),(11.6,-4.25,'sanctuary',.80),(-8.9,8.3,'baths',.86),
+       (17.8,4.9,'library',.95),(-2.4,5.15,'stoa',.80),(3.5,5.95,'gate',.72),
+       (-13.7,-5.1,'aqueduct',.76),(6.4,-10.6,'rotunda',.90),(-19.6,4.2,'theatre',.86),
+       (15.3,-10.9,'theatre',.78),(-6.5,14.7,'gate',.76),(8.25,10.9,'baths',.80)]
+kinds=['houses','houses','houses','houses','gate','theatre','sanctuary','houses','beacon','rotunda']
+for _ in range(5000):
+    if len(sites)>=66:break
+    u,v=R.uniform(-23.5,23.5),R.uniform(-16.5,17.3)
     x,z=at(u,v); px,py=ground(u,v)
-    if not levels.getpixel((px,py)) or max(abs(x),abs(z))<5.4: continue
-    if abs(x-street_x)<2.1 and -13<z<21: continue
-    if any(math.hypot(u-a,v-b)<3.05 for a,b,_,_ in sites): continue
-    sites.append((u,v,R.choice(kinds),R.uniform(.46,.66)))
+    level=levels.getpixel((px,py))
+    if not level or max(abs(x),abs(z))<4.9:continue
+    if street_position(u,v)[0]<27:continue
+    if any(math.hypot(u-a,v-b)<(3.0 if i<12 else 2.55) for i,(a,b,_,_) in enumerate(sites)):continue
+    # Leave a margin at either side of a terrace edge for each building's footing.
+    if any(levels.getpixel(ground(u+a,v+b))!=level for a,b in ((.85,0),(-.85,0),(0,1),(0,-1))):continue
+    sites.append((u,v,R.choice(kinds),R.uniform(.47,.71)))
+assert len(sites)==66
 
 items=[]
 for idx,(u,v,kind,s) in enumerate(sites):
@@ -184,20 +203,20 @@ for idx,(u,v,kind,s) in enumerate(sites):
     sprite=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(sprite)
     scene(kind,0,0); placement=(0,0,0,1)
     shadow=[project((x+s*(a+.65),h+.05,z+s*(b+.80))) for a,b in [(-2.2,-1.7),(1.9,-1.7),(2.3,2),(-1.9,2)]]
-    d.polygon(shadow,fill=(40,35,30,55)); render(d)
+    d.polygon(shadow,fill=(45,45,50,46)); render(d)
     l,t,r,b=sprite.getbbox(); sprite.crop((l,t,r,b)).save(OUT/f'{idx}.webp',quality=92,method=6)
-    items.append(dict(n=idx,x=l,y=t,w=r-l,h=b-t,depth=round(v,2),pin=project((x,h+2*s,z))))
+    items.append(dict(n=idx,x=l,y=t,w=r-l,h=b-t,depth=round(v,2),
+                      order=round(street_position(u,v)[1]),pin=project((x,h+2*s,z))))
     cx,cy=project((x,h+.03,z))
-    draw.line((cx-8,cy,cx+8,cy),fill='#8c8982')
-    draw.line((cx,cy-5,cx,cy+5),fill='#8c8982')
+    draw.line((cx-8,cy,cx+8,cy),fill='#adadb3')
+    draw.line((cx,cy-5,cx,cy+5),fill='#adadb3')
 
-# A few measured outlines leave room for the street and terraces to read first.
+# The grey impression is visible before the solid sprites register.
 for item in sorted(items,key=lambda i:i['depth']):
-    if item['n'] not in (0,1,2,3,6,7,8,9,10,11): continue
     sprite=Image.open(OUT/f"{item['n']}.webp").convert('RGBA')
     gray=Image.new('L',sprite.size,255); gray.paste(sprite.convert('L'),mask=sprite.getchannel('A'))
     line=ImageChops.subtract(gray.filter(ImageFilter.MaxFilter(3)),gray.filter(ImageFilter.MinFilter(3)))
-    ink=Image.new('RGBA',gray.size,(65,66,79)); ink.putalpha(line.point(lambda x:min(112,x)))
+    ink=Image.new('RGBA',gray.size,(72,72,81)); ink.putalpha(line.point(lambda x:min(91,round(.57*x))))
     base.alpha_composite(ink,(item['x'],item['y']))
-(OUT/'map.json').write_text(json.dumps(dict(route=route,parcels=sorted(items,key=lambda i:i['depth'])),separators=(',',':')))
+(OUT/'map.json').write_text(json.dumps(dict(route=route,joint=4,parcels=sorted(items,key=lambda i:i['depth'])),separators=(',',':')))
 base.save(OUT/'island.webp',quality=92,method=6)
