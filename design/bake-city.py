@@ -102,69 +102,102 @@ def scene(kind,x,z):
         for dx,dz,w,d,h in [(-1.25,-1,1.8,2.1,1.8),(1.05,-.65,1.85,2.3,1.4),(-.65,1.35,2.03,1.55,1.22)]:house(x+dx,z+dz,w,d,h)
         drum(x+1.5,.15,z+1.3,.52,.45,.82,white,12)
 
-# Ground and perpendicular street grid, on a terraced island cut out of the sea.
-base=Image.new('RGBA',(W,H)); draw=ImageDraw.Draw(base);polys=[]
-edge=[]
-for i in range(76):
-    a=T*i/76;r=1+.040*math.cos(5*a)+.027*math.sin(7*a)+R.uniform(-.014,.014);edge.append(at(24.4*r*math.cos(a),18.6*r*math.sin(a)))
-def coastline(scale,y):return [project((x*scale,y,z*scale)) for x,z in edge]
-for scale,col in [(1.055,'#dcdcdc'),(1.052,'#fafafa'),(1.027,'#e1e1e1'),(1.023,'#f5f5f5')]:draw.polygon(coastline(scale,-.6),fill=col)
-for i,(x,z) in enumerate(edge):
-    X,Z=edge[(i+1)%len(edge)];face([(x,0,z),(X,0,Z),(X*1.015,-.8,Z*1.015),(x*1.015,-.8,z*1.015)],brick,.7+R.random()*.38)
-render(draw);draw.polygon(coastline(1,0),fill='#fdfdfd');mask=Image.new('L',(W,H));ImageDraw.Draw(mask).polygon(coastline(.98,0),fill=255)
-yard=Image.new('RGBA',(W,H));d=ImageDraw.Draw(yard)
-for i in range(-7,8):
-    for j in range(-7,8):
-        x,z=i*4.8,j*4.8; c=R.choice(['#f8f8f8','#fbfbfb','#f4f4f4','#f2f2f2']);d.polygon([project((x+a,0,z+b)) for a,b in [(-2,-2),(2,-2),(2,2),(-2,2)]],fill=c)
-for k in range(-8,9):
-    for a,b in [((k*4.8+2.4,0,-38),(k*4.8+2.4,0,38)),((-38,0,k*4.8+2.4),(38,0,k*4.8+2.4))]:d.line((project(a),project(b)),fill='#c9c9c9',width=1)
-for i in range(6400):
-    x=R.randrange(W);y=R.randrange(H);d.point((x,y),fill=R.choice(['#dedede','#ffffff']))
-yard.putalpha(Image.composite(yard.getchannel('A'),Image.new('L',(W,H)),mask));base.alpha_composite(yard);draw=ImageDraw.Draw(base)
-for r in [5,4.7,4.4]:draw.line([project(p) for p in ring(0,.1,0,r,80)+ring(0,.1,0,r,80)[:1]],fill='#bababa',width=2)
-# A little masonry survives at the beginning, so the island reads as a ruin in the fog.
-for u,v in [(-18,1),(-9,-12),(13,-9),(16,7),(-8,12)]:
-    x,z=at(u,v);tier(x,z,2.4,1.6);drum(x,.60,z,.30,.27,R.uniform(.7,1.3),white,10)
-render(draw)
-# Stepped foundations: each block and its roof share one elevation. The centre
-# stays level for the puzzle; two off-axis hills create opposing skylines.
-hills=[(R.uniform(-16,-9),R.uniform(-8,-3),2.3),(R.uniform(8,15),R.uniform(2,8),1.8)]
-def height(u,v):
-    rim=max(0,min(1,4*(1-(u/23)**2-(v/17)**2)))
-    plaza=max(0,min(1,(math.hypot(u,v)-4.5)/3))
-    return sum(h*math.exp(-((u-a)**2+(v-b)**2)/54) for a,b,h in hills)*rim*plaza
-# Survey contours also exist on the empty plate, before any district is restored.
-def projected(u,v):
-    x,z=at(u,v);return project((x,height(u,v),z))
-for v in range(-17,18):
-    strip=[]
-    for i in range(-88,89):
-        u=i/4
-        if height(u,v)>.18:strip.append(projected(u,v))
-        else:
-            if len(strip)>1:draw.line(strip,fill='#d4d4d9' if v%4==0 else '#e3e3e7')
-            strip=[]
-    if len(strip)>1:draw.line(strip,fill='#e3e3e7')
-sites=[(-12,4,'library'),(-2,5.4,'stoa'),(3.2,5.1,'gate'),(6,-6,'rotunda'),(-10,-8,'aqueduct')]
+# The plaza stays at zero. The survey street follows one of its two axes.
+base=Image.new('RGBA',(W,H)); draw=ImageDraw.Draw(base); polys=[]
+levels=Image.new('L',(W,H)); level_draw=ImageDraw.Draw(levels)
+def ground(u,v,y=0):
+    x,z=at(u,v)
+    return project((x,y,z))
+
+def plate(plan, top, bottom, paper, cliff, index):
+    upper=[ground(u,v,top) for u,v in plan]
+    lower=[ground(u,v,bottom) for u,v in plan]
+    for (a,b),(c,d) in zip(zip(upper,upper[1:]+upper[:1]),zip(lower,lower[1:]+lower[:1])):
+        if a[0]<=b[0]: continue
+        draw.polygon((a,b,d,c),fill=cliff)
+        for y in range(5,c[1]-a[1],8):
+            draw.line((a[0],a[1]+y,b[0],b[1]+y),fill=tint(cliff[1:],1.20))
+        for x in range(8,a[0]-b[0],10):
+            t=x/(a[0]-b[0]); sx=a[0]-x; sy=a[1]+(b[1]-a[1])*t
+            draw.line((sx,sy+2,sx-4,sy+(c[1]-a[1])-2),fill=tint(cliff[1:],1.12))
+    draw.polygon(upper,fill=paper)
+    mask=Image.new('L',(W,H)); ImageDraw.Draw(mask).polygon(upper,fill=255)
+    grid=Image.new('RGBA',(W,H)); lines=ImageDraw.Draw(grid)
+    for i in range(-9,10):
+        k=i*2.4
+        for p,q in [((k,top,-36),(k,top,36)),((-36,top,k),(36,top,k))]:
+            lines.line((project(p),project(q)),fill=('#c4c1b9' if i%2==0 else '#d8d5cd'))
+    grid.putalpha(ImageChops.multiply(grid.getchannel('A'),mask)); base.alpha_composite(grid)
+    draw.line(upper+[upper[0]],fill='#a09c93',width=2)
+    level_draw.polygon([ground(u,v) for u,v in plan],fill=index)
+
+shore=[(-24,-4),(-19,-10),(-10,-15),(-4,-17.5),(5,-17.5),(14,-14),(21,-9),
+       (24,-5),(24,2),(20,6),(20,9),(12,14),(5,17),(-3,18.5),(-10,18.5),
+       (-15,14),(-21,12),(-24,6),(-25,1)]
+terraces=[(0,shore,-1.65,'#efede6','#383a41'),
+          (1.40,[(-20,-6),(-14,-11),(-8,-13),(-3,-12),(-1,-8),(-5,-4),(-10,-4),(-15,1),(-19,-1)],0,'#e0ddd3','#7c7b76'),
+          (2.80,[(-16.7,-7),(-12,-11),(-7,-11.5),(-4.5,-8),(-8.8,-6),(-13,-4.5)],1.40,'#e9e6df','#63636a'),
+          (1.15,[(8.5,2.5),(14,-3),(19,-2),(21,2.5),(16.5,8.2),(12,11.5),(8,9),(6.8,6)],0,'#e8e5dc','#74747a')]
+for i,(top,plan,bottom,paper,cliff) in enumerate(terraces,1):
+    plate(plan,top,bottom,paper,cliff,i)
+
+# The square socket lines up with a 12cqw cube on the 1600-unit plate.
+def square(r):
+    return [project((x,.02,z)) for x,z in [(-r,-r),(r,-r),(r,r),(-r,r)]]
+draw.polygon(square(4.08),fill='#898780')
+draw.polygon(square(3.88),fill='#cbc8bf')
+draw.polygon(square(3.22),fill='#dfdcd2',outline='#7c7971',width=2)
+for v in [-3.2,-1.07,1.07,3.2]:
+    for s in [-1,1]:
+        draw.line((project((v,.03,s*3.22)),project((v,.03,s*4.08))),fill='#55545a',width=2)
+        draw.line((project((s*3.22,.03,v)),project((s*4.08,.03,v))),fill='#55545a',width=2)
+
+street_x=4.55
+route=[project((street_x,.04,z)) for z in (19,6.4,4.6,2.8,-12.2)]
+for a,b in ((0,1),(3,4)):
+    draw.line((route[a],route[b]),fill='#a29e93',width=18)
+    draw.line((route[a],route[b]),fill='#e2ded2',width=14)
+for z in (19,15,11,6.4,2.8,-2,-7,-12.2):
+    draw.line((project((street_x-.35,.05,z)),project((street_x+.35,.05,z))),fill='#8d897f',width=2)
+
+# The four research sites, front portico and gate have fixed places on the plate.
+sites=[(12.6,-6.3,'stoa',1.12),(-10.7,-8.6,'rotunda',.98),(-13.3,7.4,'baths',.91),
+       (15,3.8,'library',1.03),(-2.4,5.15,'stoa',.79),(3.5,5.95,'gate',.69),
+       (-12.7,-4.3,'aqueduct',.90),(7.2,-10.4,'basilica',.91),(-19.6,1.8,'theatre',.83),
+       (12.6,8.6,'rotunda',.79),(-5.9,13.9,'gate',.88),(4.2,13.2,'baths',.86)]
 kinds=['houses','stoa','baths','gate','theatre','library','sanctuary','houses','beacon','basilica','rotunda']
-while len(sites)<66:
-    u,v=R.uniform(-22,22),R.uniform(-17,17)
-    if (u/22.4)**2+(v/17)**2>1 or abs(u)<5 and abs(v)<5 or any(math.hypot(u-a,v-b)<3.05 for a,b,_ in sites):continue
-    sites.append((u,v,R.choice(kinds)))
+zones=[(-16,-5,6,6),(1,-10,8,4),(16,0,6,7),(-16,7,6,4),(5,12,9,4)]
+while len(sites)<42:
+    cu,cv,du,dv=R.choice(zones)
+    u,v=cu+R.uniform(-du,du),cv+R.uniform(-dv,dv)
+    x,z=at(u,v); px,py=ground(u,v)
+    if not levels.getpixel((px,py)) or max(abs(x),abs(z))<5.4: continue
+    if abs(x-street_x)<2.1 and -13<z<21: continue
+    if any(math.hypot(u-a,v-b)<3.05 for a,b,_,_ in sites): continue
+    sites.append((u,v,R.choice(kinds),R.uniform(.46,.66)))
+
 items=[]
-for idx,(u,v,k) in enumerate(sites):
-    x,z=at(u,v);s=R.uniform(.49,.69) if idx not in (1,2) else .83;h=height(u,v)
-    if h>.20:box(x,.05,z,3.5*s,h,3.4*s,'f8f8f8')
-    placement=(x,h,z,s);im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im);scene(k,0,0);placement=(0,0,0,1)
-    # Each structure's shadow is baked into the same sprite so it fades with the building.
-    ground=[project((x+s*(a+.65),.12,z+s*(b+.80))) for a,b in [(-2.2,-1.7),(1.9,-1.7),(2.3,2),(-1.9,2)]];d.polygon(ground,fill=(50,50,50,55));render(d)
-    l,t,r,b=im.getbbox();im.crop((l,t,r,b)).save(OUT/f'{idx}.webp',quality=92,method=6);items.append(dict(n=idx,x=l,y=t,w=r-l,h=b-t,depth=round(v,2),pin=project((x,h+1.9*s,z))))
-(OUT/'map.json').write_text(json.dumps(sorted(items,key=lambda i:i['depth']),separators=(',',':')))
-# The first impression is a graphite working drawing of the *same* buildings.
-# As the opaque marble impressions register over it, edges stay aligned at every stage.
+for idx,(u,v,kind,s) in enumerate(sites):
+    x,z=at(u,v)
+    h=terraces[levels.getpixel(ground(u,v))-1][0]
+    placement=(x,h,z,s)
+    sprite=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(sprite)
+    scene(kind,0,0); placement=(0,0,0,1)
+    shadow=[project((x+s*(a+.65),h+.05,z+s*(b+.80))) for a,b in [(-2.2,-1.7),(1.9,-1.7),(2.3,2),(-1.9,2)]]
+    d.polygon(shadow,fill=(40,35,30,55)); render(d)
+    l,t,r,b=sprite.getbbox(); sprite.crop((l,t,r,b)).save(OUT/f'{idx}.webp',quality=92,method=6)
+    items.append(dict(n=idx,x=l,y=t,w=r-l,h=b-t,depth=round(v,2),pin=project((x,h+2*s,z))))
+    cx,cy=project((x,h+.03,z))
+    draw.line((cx-8,cy,cx+8,cy),fill='#8c8982')
+    draw.line((cx,cy-5,cx,cy+5),fill='#8c8982')
+
+# A few measured outlines leave room for the street and terraces to read first.
 for item in sorted(items,key=lambda i:i['depth']):
-    sprite=Image.open(OUT/f"{item['n']}.webp").convert('RGBA');gray=Image.new('L',sprite.size,255);gray.paste(sprite.convert('L'),mask=sprite.getchannel('A'))
+    if item['n'] not in (0,1,2,3,6,7,8,9,10,11): continue
+    sprite=Image.open(OUT/f"{item['n']}.webp").convert('RGBA')
+    gray=Image.new('L',sprite.size,255); gray.paste(sprite.convert('L'),mask=sprite.getchannel('A'))
     line=ImageChops.subtract(gray.filter(ImageFilter.MaxFilter(3)),gray.filter(ImageFilter.MinFilter(3)))
-    ink=Image.new('RGBA',gray.size,(65,66,79));ink.putalpha(line.point(lambda x:min(125,int(x*.98))))
+    ink=Image.new('RGBA',gray.size,(65,66,79)); ink.putalpha(line.point(lambda x:min(112,x)))
     base.alpha_composite(ink,(item['x'],item['y']))
+(OUT/'map.json').write_text(json.dumps(dict(route=route,parcels=sorted(items,key=lambda i:i['depth'])),separators=(',',':')))
 base.save(OUT/'island.webp',quality=92,method=6)
