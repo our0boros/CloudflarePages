@@ -1,562 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ExperienceCompiler: Grounding Agent Experience in Verified Instances</title>
-  <meta name="description" content="ExperienceCompiler grounds every compiled agent artifact in verified experience instances through admission replay, backward-compatible revision, and call-time scoping.">
+  <meta name="description" content="ExperienceCompiler keeps compiled tools linked to verified agent executions, so each revision can be replayed against the tasks it learned from.">
   <link rel="icon" href="/assets/favicon-knowcomp.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-knowcomp.png" sizes="512x512" type="image/png">
-  <style>
-    :root {
-      --purple: #56418a;
-      --purple-dark: #38285c;
-      --purple-tint: #f7f5fb;
-      --purple-border: #d9d1ec;
-      --blue: #1f4e79;
-      --text: #1e232a;
-      --muted: #586069;
-      --bg: #ffffff;
-      --surface: #faf9fc;
-      --border: #e5e7eb;
-      --highlight: #eefbf3;
-      --highlight-text: #166534;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header.hero {
-      background: var(--purple-tint);
-      border-bottom: 1px solid var(--purple-border);
-      padding: 44px 0 36px;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 18px;
-    }
-
-    .venue-tag {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--purple);
-    }
-
-    .hero-logo {
-      height: 58px;
-      width: auto;
-      flex-shrink: 0;
-    }
-
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.24;
-      color: #111827;
-      margin: 0 0 18px;
-      font-weight: 700;
-    }
-
-    .authors {
-      font-size: 17px;
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 4px;
-    }
-
-    .authors span + span::before {
-      content: " · ";
-      color: #9ca3af;
-      font-weight: 400;
-    }
-
-    .affiliation {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--purple-border);
-      background: #ffffff;
-      color: var(--purple-dark);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn:hover {
-      background: #f0ecf9;
-      border-color: var(--purple);
-    }
-
-    .btn.primary {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #ffffff;
-    }
-
-    .btn.primary:hover {
-      background: var(--purple-dark);
-    }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    main {
-      padding: 36px 0 64px;
-    }
-
-    section {
-      margin-bottom: 48px;
-    }
-
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      color: var(--purple-dark);
-      border-bottom: 1.5px solid #ece8f6;
-      padding-bottom: 8px;
-      margin: 0 0 18px;
-    }
-
-    h3 {
-      font-size: 17px;
-      color: #111827;
-      margin: 22px 0 10px;
-    }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 15.5px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 24px 0 8px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .metric-val {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--purple);
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
-    .metric-label {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .abstract-box {
-      background: var(--surface);
-      border-left: 3.5px solid var(--purple);
-      padding: 18px 22px;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .abstract-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .fig-block {
-      margin: 22px 0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      background: #ffffff;
-    }
-
-    .fig-block img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
-    }
-
-    .fig-caption {
-      margin-top: 12px;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .teaser-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .teaser-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--purple-dark);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .pillar-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 20px;
-      background: var(--surface);
-    }
-
-    .pillar-card h3 {
-      margin-top: 0;
-      color: var(--purple-dark);
-    }
-
-    .pillar-card p {
-      font-size: 14.5px;
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 16px 0 24px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--purple-tint);
-      color: var(--purple-dark);
-      font-weight: 600;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr.ours td {
-      background: #f5f2fc;
-      font-weight: 600;
-    }
-
-    .badge-gain {
-      display: inline-block;
-      padding: 1px 7px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--highlight);
-      color: var(--highlight-text);
-    }
-
-    pre {
-      background: #18181b;
-      color: #f4f4f5;
-      padding: 16px 18px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 13px;
-      line-height: 1.55;
-      margin: 12px 0 0;
-    }
-
-    .bib-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .copy-btn {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
-      color: var(--purple-dark);
-      padding: 5px 12px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      background: #ede8f7;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--blue);
-      text-decoration: none;
-    }
-
-    @media (max-width: 760px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
-      .hero-top { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/research-page.css">
+  <script src="workbench.js" defer></script>
+  <script src="/assets/research-citation.js" defer></script>
 </head>
-<body>
+<body id="top">
+<nav class="research-nav" aria-label="Page sections"><div class="research-wrap"><a href="#top">ExperienceCompiler</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">WorkBench</a><a href="#retail">Retail</a><a href="#limits">Limits</a></div></nav>
+<main>
+  <header class="research-wrap research-hero">
+    <h1><span class="research-name">ExperienceCompiler</span> Grounding Agent Experience in Verified Instances</h1>
+    <p>Hongjun Xu<sup>1</sup>, Jiaxin Bai<sup>1</sup></p>
+    <p class="research-affil"><sup>1</sup> Department of Computer Science, Hong Kong Baptist University</p>
+    <div class="research-links"><a href="paper.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Read paper</a><a href="#bibtex">BibTeX</a></div>
+  </header>
 
-<header class="hero">
-  <div class="container">
-    <div class="hero-top">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <img src="assets/hkbu_knowcomp_icon.png" alt="HKBU-KnowComp" style="height:26px; width:auto;">
-        <span style="font-weight:700; font-size:15.5px; color:#1e293b;">HKBU-Know<span style="color:#6442d3;">Comp</span></span>
-        <span style="color:#94a3b8;">&middot;</span>
-        <span style="font-size:13.5px; color:#475569;">Knowledge Computation Group</span>
-      </div>
-        <div class="venue-tag">Experience systems · 2026</div>
+  <section class="research-wrap" id="overview" aria-labelledby="overview-heading">
+    <figure class="research-figure">
+      <a href="assets/fig1_harness_mascot.png" aria-label="Open Figure 1 at full size"><img src="assets/fig1_harness_mascot.png" width="1988" height="1137" alt="Three ways to reuse experience: a prose playbook, a tool from one trace, and compiled tools linked to verified executions"></a>
+      <figcaption><strong>Figure 1.</strong> A prose playbook leaves out the workspace states. A tool built from one trace has only that trace as evidence. ExperienceCompiler keeps the tool linked to a family of verified runs.</figcaption>
+    </figure>
+    <div class="research-lead" id="abstract">
+      <h2 id="overview-heading">Can you change an agent's tool without breaking the tasks it already solves?</h2>
+      <p>Suppose a calendar tool can schedule a meeting. The next request asks it to leave a gap between meetings. A new branch can handle that request, but how do you know it still handles the old ones?</p>
+      <p>ExperienceCompiler keeps four things from each verified run: the request, the starting workspace, the executable trace, and the final workspace accepted by the evaluator. It compiles related runs into a callable tool, then uses those same runs as regression tests for every revision.</p>
     </div>
-    <h1>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h1>
-    <div class="authors">
-      <span>Hongjun Xu</span>
-      <span>Jiaxin Bai</span>
-    </div>
-    <div class="affiliation">Department of Computer Science, Hong Kong Baptist University · <code>{cshjxu, jbai}@comp.hkbu.edu.hk</code></div>
-    <div class="btn-row">
-      <a class="btn primary" href="paper.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Paper (PDF)
-      </a>
-      <a class="btn" href="https://github.com/HKBU-KnowComp/ExperienceCompiler">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Code
-      </a>
-      <a class="btn" href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        Hugging Face Data
-      </a>
-      <a class="btn" href="#bibtex">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        BibTeX
-      </a>
-    </div>
+    <dl class="research-metrics">
+      <div><dt>84.9%</dt><dd>Qwen3-480B on WorkBench with post-hoc routing</dd></div>
+      <div><dt>81.3%</dt><dd>Qwen2.5-72B on the same WorkBench tasks with post-hoc routing</dd></div>
+      <div><dt>47 / 47</dt><dd>Linked instances passed GLM-5.3 revision replay, vs. 30 / 47 with a one-shot rewrite</dd></div>
+      <div><dt>78.3%</dt><dd>DeepSeek retail database success with runtime checks, over 120 trials</dd></div>
+    </dl>
+  </section>
 
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-val">84.9% / 81.3%</div>
-        <div class="metric-label">WorkBench cross-model accuracy with deterministic evidence routing (480B / 72B)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">+9.8 / +9.7 pts</div>
-        <div class="metric-label">Over the strongest external baseline, ASI, on cross-model WorkBench consumers</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">78.3%</div>
-        <div class="metric-label">Retail database success with runtime guards (V4; 120 trials)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">47 / 47</div>
-        <div class="metric-label">Linked instances replayed after incremental revision (vs. 30/47 one-shot)</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-  <section id="overview">
-    <div class="fig-block" style="margin-top: 0;">
-      <div class="teaser-bar">
-        <div class="teaser-title">Experience Reuse Paradigms in Stateful Agent Harnesses</div>
-      </div>
-      <img id="teaser-img" src="assets/fig1_harness_mascot.png" alt="Experience reuse paradigms in stateful agent harnesses">
-      <div class="fig-caption" id="teaser-caption">
-        <strong>Overview:</strong> Starting from shared verified instances (<strong>top</strong>), textual playbooks drop workspace states and drift during per-episode rewrites (<strong>left</strong>), while unanchored single-trace skills discard family evidence and risk silent state corruption on variants (<strong>center</strong>). <strong>ExperienceCompiler</strong> keeps verified instances linked to compiled artifacts for family replay, backward-compatible revision, and call-time scoping (<strong>right</strong>).
-      </div>
+  <section class="research-section" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">From a verified run to a reusable tool</h2>
+    <div class="research-wrap">
+      <p>The model that builds the library is the <em>producer</em>; the model that uses it is the <em>consumer</em>. The producer groups runs with similar requests and workspace operations. A candidate tool must reproduce each group's accepted final states from fresh copies of the starting workspaces. The library can change between learning batches, but stays frozen during testing.</p>
+      <figure class="research-figure">
+        <a href="assets/framework.png" aria-label="Open Figure 3 at full size"><img src="assets/framework.png" width="2816" height="1074" alt="Workflow from task execution to verified instances, clustered tools, and replay before publication" loading="lazy"></a>
+        <figcaption><strong>Figure 3.</strong> The agent uses a frozen library within each batch. Only tools that pass every linked replay enter the next version.</figcaption>
+      </figure>
+      <h3>What changes when a calendar request needs a gap?</h3>
+      <p>The first tool version passed three linked cases. When a new request needed a meeting-gap check, the revision added two optional parameters, kept the old parameter names and replayed all four cases. A rewrite that added new required arguments was rejected. Passing those replays says the previous calls still work; it does not prove that the tool handles every new request.</p>
+      <figure class="research-figure">
+        <a href="assets/fig_case.png" aria-label="Open Figure 4 at full size"><img src="assets/fig_case.png" width="1578" height="950" alt="A calendar variant adds optional parameters and passes replay; a contract-breaking rewrite is rejected" loading="lazy"></a>
+        <figcaption><strong>Figure 4.</strong> A revision adds a calendar case without making existing callers supply new arguments.</figcaption>
+      </figure>
+      <h3 id="revision-results">Replay after revision</h3>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="revision-results"><table>
+        <thead><tr><th scope="col">Library producer</th><th scope="col">First version</th><th scope="col">One-shot, same budget</th><th scope="col">Incremental revision</th></tr></thead>
+        <tbody><tr><th scope="row">GLM-5.3</th><td>28 / 47</td><td>30 / 47</td><td class="best">47 / 47</td></tr><tr><th scope="row">DeepSeek-V4-Flash</th><td>18 / 29</td><td>12 / 29</td><td class="best">29 / 29</td></tr></tbody>
+      </table></div>
+      <p class="research-note">Counts are replays of linked instances in the revised clusters, not held-out task scores. <a href="paper.pdf#page=10">Table 3</a> also reports replay of recorded test calls.</p>
     </div>
   </section>
 
-  <section id="abstract">
-    <h2>Abstract</h2>
-    <div class="abstract-box">
-      <p>
-        Agents that solve recurring tasks in stateful environments reuse past work as text rules, retrieved trajectories, or synthesized functions, but a reusable item is rarely kept linked to the executions it came from. Without that link, gains are hard to attribute, revisions break earlier callers, and tools are called outside their scope. We present <strong>ExperienceCompiler</strong>, which stores each solved request with its initial state, executable trace, and verified final state as an <em>experience instance</em>, and compiles clusters of related instances into parameterized tools that stay linked to their sources. Every revision is replayed against all instances behind a tool, and applicability conditions are derived from the same instances.
-      </p>
-      <p>
-        On WorkBench Revisited, where a strong model builds the library and a weaker model uses it, verified code lifts task success by more than 50 points over prose summaries, and compiled tools match raw-code accuracy with 38.5% to 72.5% fewer completion tokens. Incremental revision reproduces all 47 linked instances in the GLM-5.3 library where matched-budget recompilation reproduces 30. Routing each request by whether it resembles the instances behind a tool reaches 84.9% and 81.3% task success on Qwen3-480B and Qwen2.5-72B, ahead of all 11 external baselines. On &tau;&sup2;-bench retail with DeepSeek-V4-Flash, applicability conditions raise database success from 68.3% to 78.3%.
-      </p>
+  <section class="research-section" id="results" aria-labelledby="workbench-heading">
+    <h2 id="workbench-heading">WorkBench: code, tools, and output length</h2>
+    <div class="research-wrap">
+      <p>WorkBench Revisited asks the consumer to write Python over CSV workspaces. Each test condition uses the same 276 held-out tasks, run three times for 828 trials. The controlled comparisons expose the experience as prose, raw verified code, a compiled tool, or a tool with its linked examples.</p>
+      <p>The routing result is a <strong>post-hoc comparison</strong>, not a separate online run. If the nearest verified task belongs to the candidate tool's group, the rule takes the recorded EC-Full outcome. Otherwise it takes the recorded EC-Code outcome.</p>
+      <div class="research-controls" id="workbench-controls" role="group" aria-label="WorkBench model setting" hidden>
+        <button type="button" data-setting="deepseek" aria-pressed="true" aria-controls="workbench-data">DeepSeek self-transfer</button>
+        <button type="button" data-setting="qwen480" aria-pressed="false" aria-controls="workbench-data">GLM-5.3 to Qwen3-480B</button>
+        <button type="button" data-setting="qwen72" aria-pressed="false" aria-controls="workbench-data">GLM-5.3 to Qwen2.5-72B</button>
+      </div>
+      <div id="workbench-data">
+        <div class="research-table" tabindex="0" role="region" aria-label="WorkBench success rates and mean output tokens"><table>
+          <thead><tr><th scope="col">What the consumer sees</th><th scope="col" data-model="deepseek">DeepSeek self-transfer</th><th scope="col" data-model="qwen480">GLM-5.3 to Qwen3-480B</th><th scope="col" data-model="qwen72">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zero-shot</th><td data-model="deepseek">35.7% <span>893 tokens</span></td><td data-model="qwen480">22.9% <span>654 tokens</span></td><td data-model="qwen72">9.1% <span>559 tokens</span></td></tr>
+            <tr><th scope="row">EC-Text: prose</th><td data-model="deepseek">36.5% <span>718 tokens</span></td><td data-model="qwen480">28.3% <span>669 tokens</span></td><td data-model="qwen72">14.4% <span>580 tokens</span></td></tr>
+            <tr><th scope="row">EC-Code: verified code</th><td data-model="deepseek">70.0% <span>537 tokens</span></td><td data-model="qwen480">80.4% <span>402 tokens</span></td><td data-model="qwen72">78.1% <span>422 tokens</span></td></tr>
+            <tr><th scope="row">EC-Tool: compiled tools</th><td data-model="deepseek">66.4% <span>349 tokens</span></td><td data-model="qwen480">78.7% <span>139 tokens</span></td><td data-model="qwen72">72.9% <span>132 tokens</span></td></tr>
+            <tr><th scope="row">EC-Full: tools and linked examples</th><td data-model="deepseek">71.6% <span>330 tokens</span></td><td data-model="qwen480">80.3% <span>142 tokens</span></td><td data-model="qwen72">78.3% <span>116 tokens</span></td></tr>
+            <tr><th scope="row">ExperienceCompiler: routed (post-hoc)</th><td data-model="deepseek">71.7% <span>404 tokens</span></td><td data-model="qwen480" class="best">84.9% <span>232 tokens</span></td><td data-model="qwen72" class="best">81.3% <span>230 tokens</span></td></tr>
+            <tr><th scope="row">CRAFT</th><td data-model="deepseek" class="best">72.1% <span>570 tokens</span></td><td data-model="qwen480">68.4% <span>462 tokens</span></td><td data-model="qwen72">54.2% <span>534 tokens</span></td></tr>
+            <tr><th scope="row">ASI</th><td data-model="deepseek">65.3% <span>272 tokens</span></td><td data-model="qwen480">75.1% <span>156 tokens</span></td><td data-model="qwen72">71.6% <span>96 tokens</span></td></tr>
+          </tbody>
+        </table></div>
+        <details class="research-details"><summary>Other baselines and shared-code diagnostic</summary>
+          <div class="research-table" tabindex="0" role="region" aria-label="Additional WorkBench methods"><table>
+            <thead><tr><th scope="col">Method</th><th scope="col" data-model="deepseek">DeepSeek self-transfer</th><th scope="col" data-model="qwen480">GLM-5.3 to Qwen3-480B</th><th scope="col" data-model="qwen72">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Precedent-Text</th><td data-model="deepseek">35.7% <span>780 tokens</span></td><td data-model="qwen480">25.6% <span>685 tokens</span></td><td data-model="qwen72">9.3% <span>615 tokens</span></td></tr>
+              <tr><th scope="row">AWM</th><td data-model="deepseek">43.5% <span>639 tokens</span></td><td data-model="qwen480">45.8% <span>660 tokens</span></td><td data-model="qwen72">11.7% <span>745 tokens</span></td></tr>
+              <tr><th scope="row">ReasoningBank</th><td data-model="deepseek">39.1% <span>698 tokens</span></td><td data-model="qwen480">29.7% <span>716 tokens</span></td><td data-model="qwen72">8.8% <span>723 tokens</span></td></tr>
+              <tr><th scope="row">Trace2Skill</th><td data-model="deepseek">57.1% <span>1,013 tokens</span></td><td data-model="qwen480">26.6% <span>545 tokens</span></td><td data-model="qwen72">19.3% <span>733 tokens</span></td></tr>
+              <tr><th scope="row">ExpeL-Insights</th><td data-model="deepseek">65.5% <span>551 tokens</span></td><td data-model="qwen480">34.2% <span>705 tokens</span></td><td data-model="qwen72">10.5% <span>698 tokens</span></td></tr>
+              <tr><th scope="row">ExpeL</th><td data-model="deepseek">60.4% <span>599 tokens</span></td><td data-model="qwen480">52.9% <span>509 tokens</span></td><td data-model="qwen72">32.1% <span>453 tokens</span></td></tr>
+              <tr><th scope="row">ACE (frozen)</th><td data-model="deepseek">51.8% <span>740 tokens</span></td><td data-model="qwen480">34.9% <span>699 tokens</span></td><td data-model="qwen72">17.9% <span>688 tokens</span></td></tr>
+              <tr><th scope="row">LATM</th><td data-model="deepseek">40.7% <span>589 tokens</span></td><td data-model="qwen480">53.7% <span>283 tokens</span></td><td data-model="qwen72">56.0% <span>245 tokens</span></td></tr>
+              <tr><th scope="row">SKILL-DISCO</th><td data-model="deepseek">66.3% <span>381 tokens</span></td><td data-model="qwen480">67.8% <span>214 tokens</span></td><td data-model="qwen72">65.9% <span>165 tokens</span></td></tr>
+              <tr><th scope="row">Code, shared (diagnostic)</th><td data-model="deepseek">74.2% <span>483 tokens</span></td><td data-model="qwen480">81.2% <span>439 tokens</span></td><td data-model="qwen72">82.1% <span>439 tokens</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="research-note">The diagnostic reads the top three examples from the compiled store without calling its tools. The paper excludes it from the main ranking.</p>
+        </details>
+      </div>
+      <p class="research-note"><a href="paper.pdf#page=8">Table 1</a>. Tokens are mean completion tokens per trial. Highlighting marks the highest success rate in the main comparison.</p>
+      <p>With the GLM-5.3 library, Qwen3-480B gets 80.4% with raw code and 80.3% with tools plus linked examples. Its mean output drops from 402 to 142 tokens. EC-Full saves 38.5% to 72.5% in completion tokens across the three settings, but costs more than EC-Code once library building and test runs are counted.</p>
+      <details class="research-details"><summary>What the shorter outputs cost in dollars</summary>
+        <div class="research-table" tabindex="0" role="region" aria-label="Total WorkBench library and evaluation cost"><table>
+          <thead><tr><th scope="col">Model setting</th><th scope="col">EC-Code</th><th scope="col">EC-Full</th></tr></thead>
+          <tbody><tr><th scope="row">DeepSeek-V4-Flash self-transfer</th><td>$0.324</td><td>$0.471</td></tr><tr><th scope="row">GLM-5.3 to Qwen3-480B</th><td>$1.282</td><td>$2.126</td></tr><tr><th scope="row">GLM-5.3 to Qwen2.5-72B</th><td>$2.229</td><td>$3.271</td></tr></tbody>
+        </table></div>
+        <p class="research-note"><a href="paper.pdf#page=25">Table 11</a>. Reported spend for building the library and running 828 test trials, not an estimate of savings at another usage volume.</p>
+      </details>
+      <p>For DeepSeek self-transfer, CRAFT has the highest main-table success rate at 72.1%, versus 71.7% for post-hoc routing. ASI is the strongest external baseline only in the two cross-model settings.</p>
+      <figure class="research-figure">
+        <a href="assets/fig_methods_pareto.png" aria-label="Open Figure 5 at full size"><img src="assets/fig_methods_pareto.png" width="1368" height="495" alt="WorkBench accuracy plotted against mean completion tokens for each producer and consumer setting" loading="lazy"></a>
+        <figcaption><strong>Figure 5.</strong> Compiled tools with linked examples use fewer output tokens than raw code at similar accuracy. The horizontal axis is reversed and logarithmic; dollar cost is reported separately in the paper.</figcaption>
+      </figure>
+      <h3 id="silent-failures">No exception does not mean a correct result</h3>
+      <p>On Qwen2.5-72B, 131 of 180 EC-Full failures finished without an exception. Some called a suitable tool with the wrong arguments; others called a tool outside its scope. Evidence routing reduced wrong-state reused trials from 131 to 70.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="silent-failures"><table>
+        <thead><tr><th scope="col">Qwen2.5-72B condition</th><th scope="col">Wrong-state reused trials</th></tr></thead>
+        <tbody><tr><th scope="row">EC-Full</th><td>131</td></tr><tr><th scope="row">ExperienceCompiler, post-hoc routing</th><td>70</td></tr></tbody>
+      </table></div>
+      <p class="research-note">828 WorkBench trials per condition. <a href="paper.pdf#page=12">Figure 7</a> shows first-call mismatches and component removals separately.</p>
     </div>
   </section>
 
-  <section id="method">
-    <h2>Method Overview</h2>
-    <p>
-      ExperienceCompiler stores each successful request with its initial workspace, executed trace, and evaluator-accepted final state. Compiled tools remain linked to those verified instances: admission and revision require full-family replay, while call-time applicability checks prevent silent use outside the evidence-supported scope.
-    </p>
-
-    <div class="fig-block">
-      <img src="assets/framework.png" alt="Current ExperienceCompiler framework linking task execution, verified instances, artifact compilation, and call-time applicability">
-      <div class="fig-caption">
-        <strong>Current framework.</strong> Successful executions become linked experience instances; compiled artifacts pass family-wide replay before release, and retrieved tools are scoped at call time.
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="pillar-card">
-        <h3>1. Verified Experience Substrate</h3>
-        <p>
-          Each experience instance records the task request, initial workspace snapshot, executable trace, and accepted final state. An instance enters the library only after acceptance on the first attempt or after one error-guided repair; failed trajectories are logged but never compiled.
-        </p>
-      </div>
-      <div class="pillar-card">
-        <h3>2. Backward-Compatible Revision</h3>
-        <p>
-          When new coverage or failure feedback triggers revision, required parameters cannot expand; new branches enter through optional defaulted parameters and must pass replay across all prior family instances.
-        </p>
-      </div>
-      <div class="pillar-card">
-        <h3>3. Controlled Representation Projection</h3>
-        <p>
-          Holding the verified instance store fixed, ExperienceCompiler projects identical trajectories into text, raw code, ungated functions, or replay-gated artifacts to isolate where compilation pays off.
-        </p>
-      </div>
-      <div class="pillar-card">
-        <h3>4. Call-Time Contract Scoping</h3>
-        <p>
-          Evidence-derived applicability cues and runtime guards reduce mismatched calls; out-of-scope requests can fall back to primitive tools.
-        </p>
-      </div>
-    </div>
-
-    <div class="fig-block">
-        <img src="assets/fig_case.png" alt="Calendar artifact revision with replayed instances, guarded branch, and an out-of-scope sibling task">
-      <div class="fig-caption">
-        <strong>Revision case study.</strong> A new calendar variant adds optional parameters, then the revised artifact is replayed against all linked instances; an out-of-scope task is routed to a different artifact.
-      </div>
+  <section class="research-section" id="retail" aria-labelledby="retail-heading">
+    <h2 id="retail-heading">Retail: check the order before writing</h2>
+    <div class="research-wrap">
+      <p>In &tau;²-bench retail, the first user message can be too short to decide whether a tool fits. Instead of WorkBench-style routing, the agent gets notes about when to use each tool. At call time, the tool checks the live order status and the types of entity keys it received. For example, it can block an exchange on a pending order, then let the agent use the primitive tools in the same conversation.</p>
+      <div class="research-table" tabindex="0" role="region" aria-label="Retail database success and false success claims"><table>
+        <thead><tr><th scope="col">Condition (11 primitive tools)</th><th scope="col">DeepSeek self-transfer</th><th scope="col">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zero-shot (primitive tools)</th><td>55.8% <span>45 false claims</span></td><td>26.7% <span>64 false claims</span></td></tr>
+          <tr><th scope="row">EC-Code (visible from turn one)</th><td>62.5% <span>39 false claims</span></td><td class="best">35.0% <span>64 false claims</span></td></tr>
+          <tr><th scope="row">EC-Tool</th><td>70.8% <span>30 false claims</span></td><td>23.3% <span>73 false claims</span></td></tr>
+          <tr><th scope="row">EC-Full</th><td>68.3% <span>32 false claims</span></td><td>25.8% <span>75 false claims</span></td></tr>
+          <tr><th scope="row">ExperienceCompiler (runtime checks)</th><td class="best">78.3% <span>20 false claims</span></td><td>34.2% <span>65 false claims</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note"><a href="paper.pdf#page=9">Table 2</a>. Each condition runs 40 tasks three times. A false claim is a failed database trial in which the agent says it succeeded. With the stock set of 16 tools, DeepSeek zero-shot scores 90.8%; it is a different toolset, not a row in this comparison.</p>
+      <p>The runtime checks help DeepSeek most. On Qwen2.5-72B, raw code has a slightly higher success rate than the guarded tools. Full trajectories can show the weaker caller when to request confirmation and how to order several writes, which a call-time check cannot do.</p>
     </div>
   </section>
 
-  <section id="results">
-    <h2>Results with protocol boundaries</h2>
-    <h3>WorkBench Revisited · 276 test tasks × 3 seeds</h3>
-    <p>Each condition uses 276 held-out tasks × 3 seeds (828 trials); the task library is frozen during testing. Routed results are deterministic post-hoc selection between recorded EC-Full and EC-Code branches using evidence membership, not a trained router.</p>
-    <div class="table-wrap"><table><thead><tr><th>Condition</th><th>V4 → V4</th><th>GLM-5.3 → Qwen3-480B</th><th>GLM-5.3 → Qwen2.5-72B</th></tr></thead><tbody>
-      <tr><td>Zero-shot</td><td>35.7%</td><td>22.9%</td><td>9.1%</td></tr>
-      <tr><td>EC-Code</td><td>70.0%</td><td>80.4%</td><td>78.1%</td></tr>
-      <tr><td>EC-Full</td><td>71.6%</td><td>80.3%</td><td>78.3%</td></tr>
-      <tr class="ours"><td>Routed (post-hoc)</td><td>71.7%</td><td>84.9%</td><td>81.3%</td></tr>
-      <tr><td>Strongest external (ASI)</td><td>65.3%</td><td>75.1%</td><td>71.6%</td></tr>
-      <tr><td>CRAFT (execution-checked)</td><td>72.1%</td><td>68.4%</td><td>54.2%</td></tr>
-    </tbody></table></div>
-    <div class="fig-block"><img src="assets/fig_methods_pareto.png" alt="Success rate and completion-token trade-offs across representation conditions and consumers"><div class="fig-caption"><strong>Success and output length.</strong> Compilation matches raw verified code accuracy while reducing consumer completion tokens by 38.5%, 64.8%, and 72.5% across the three consumers. Total dollar spend remains higher than EC-Code.</div></div>
-    <div class="fig-block"><img src="assets/fig4_evolution_batches.png" alt="Instance replay pass rate during incremental revision and task success across batches"><div class="fig-caption"><strong>Revision under accumulated evidence.</strong> Across revised GLM clusters, incremental revision replays 47/47 linked instances, compared with 30/47 under matched-budget one-shot recompilation. V4: 29/29 versus 12/29.</div></div>
-    <h3>&tau;²-bench retail · 40 test tasks × 3 seeds</h3>
-    <p>With 11 primitive tools and turn-1 visible retrieval, runtime guards plus deterministic evidence routing raise DeepSeek-V4-Flash database success from 55.8% (11-tool zero-shot) and 68.3% (EC-Full) to 78.3%, reducing false success claims from 45 (11-tool zero-shot) and 32 (EC-Full) to 20 of 120 trials. On Qwen2.5-72B, routed reaches 34.2% versus 26.7% zero-shot; the confidence interval for that gain crosses zero.</p>
-    <div class="fig-block"><img src="assets/fig2_mismatch_mechanism.png" alt="Current mismatch mechanism and ablation results"><div class="fig-caption"><strong>Applicability matters.</strong> Evidence-linked scope cues and runtime guards address silent mismatches that may not raise execution errors.</div></div>
-    <p class="fig-caption">WorkBench routed scores are post-hoc selection over recorded branches. Retail figures use the clean_v2 no-leakage protocol. Results are task- and consumer-specific; compilation does not improve accuracy uniformly.</p>
-  </section>
-
-  <section id="artifacts">
-    <h2>Open Code &amp; Hugging Face Artifacts</h2>
-    <p>
-      Core library code, Bubblewrap sandbox runners, zero-leakage splits (`experiments/split_*.json`), and statistical analysis scripts are released in our <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">GitHub repository</a>.
-    </p>
-    <p>
-      Frozen verified instance stores, compiled artifact libraries, inter-batch revision histories (`revisions.jsonl`), and 3-seed evaluation logs (`results.jsonl`) are hosted on <a href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">Hugging Face Datasets</a>.
-    </p>
-  </section>
-
-  <section id="bibtex">
-    <div class="bib-header">
-      <h2 style="border:none; margin:0; padding:0;">Citation</h2>
-      <button class="copy-btn" onclick="copyBib()">Copy BibTeX</button>
-    </div>
-    <pre id="bib-block">@article{xu2026experiencecompiler,
-  title   = {ExperienceCompiler: Grounding Agent Experience in Verified Instances},
-  author  = {Xu, Hongjun and Bai, Jiaxin},
-  journal = {arXiv preprint},
-  year    = {2026},
-  url     = {https://github.com/HKBU-KnowComp/ExperienceCompiler}
+  <section class="research-section" id="limits" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">What replay does not guarantee</h2>
+    <div class="research-wrap">
+      <p>These experiments use workspaces that can be reset and checked. Replaying a write against an external system with irreversible or unpredictable side effects would need a way to roll it back or simulate the state. The guards check scope, not every possible invariant. And a library that passes its recorded examples can still miss a new request or change when the training tasks arrive in a different order.</p>
+      <p id="artifacts">The manuscript and figures are available here. Code and data release links are not listed until public access is confirmed.</p>
+      <details class="research-details research-citation"><summary>Citation</summary>
+        <button class="research-copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+        <pre id="bibtex">@misc{xu2026experiencecompiler,
+  title = {ExperienceCompiler: Grounding Agent Experience in Verified Instances},
+  author = {Xu, Hongjun and Bai, Jiaxin},
+  year = {2026},
+  note = {Preprint}
 }</pre>
+      </details>
+    </div>
   </section>
 </main>
-
-<footer>
-  <div class="container">
-    Knowledge Computation Group (KnowComp), Department of Computer Science, Hong Kong Baptist University ·
-    <a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">GitHub</a> ·
-    <a href="https://huggingface.co/datasets/HKBU-KnowComp/experiencecompiler-data">Hugging Face</a>
-  </div>
-</footer>
-
-<script>
-function copyBib() {
-  const text = document.getElementById('bib-block').innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.querySelector('.copy-btn');
-    const prev = btn.innerText;
-    btn.innerText = 'Copied!';
-    setTimeout(() => { btn.innerText = prev; }, 1600);
-  });
-}
-</script>
-<a href="/" aria-label="Back to the main site" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;background:#f2efe8;color:#131211;border:1px solid #131211;padding:9px 11px;text-decoration:none;box-shadow:3px 3px 0 #d9481f;">&larr; MAIN</a>
+<footer class="research-wrap research-footer"><a href="/">Main site</a> / <a href="/work/">All work</a> / <a href="#top">Back to top</a></footer>
 </body>
 </html>

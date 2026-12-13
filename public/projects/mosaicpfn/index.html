@@ -1,620 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling</title>
-  <meta name="description" content="A frozen prior-fitted network completes behavioral operator tables to predict, induce, transfer, route, and stream models of unfamiliar environments." />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #fafafc;
-      --card: #ffffff;
-      --ink: #171725;
-      --muted: #525866;
-      --line: #e4e6ef;
-      --purple: #6442d3;
-      --purple-soft: #f3effe;
-      --purple-border: #d9cef9;
-      --teal: #0f766e;
-      --teal-soft: #ecfdf8;
-      --blue: #1d4ed8;
-      --amber: #b45309;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(23, 23, 37, 0.05);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Top bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 250, 252, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .brand img { height: 30px; width: auto; }
-    .brand span.sep { color: #b6bac8; font-weight: 400; }
-    .brand span.sub { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--purple); }
-
-    /* Hero */
-    .hero {
-      max-width: 1080px;
-      margin: 34px auto 28px;
-      padding: 0 24px;
-    }
-    .hero-card {
-      background: linear-gradient(180deg, #f6f3ff 0%, #ffffff 74%);
-      border: 1.5px solid var(--purple-border);
-      border-radius: 20px;
-      padding: 44px 42px 36px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid var(--purple-border);
-      color: var(--purple);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(2rem, 3.8vw, 2.95rem);
-      line-height: 1.16;
-      font-weight: 600;
-      margin: 0 auto 12px;
-      max-width: 880px;
-      letter-spacing: -0.015em;
-    }
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin: 0 auto 20px;
-      max-width: 740px;
-    }
-    .subtitle strong { color: var(--ink); font-weight: 600; }
-    .authors {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .affil {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 26px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--purple);
-      box-shadow: 0 6px 18px rgba(100, 66, 211, 0.12);
-    }
-    .btn.primary {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #ffffff;
-    }
-    .btn.primary:hover { background: #5434be; }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-    /* Stat strip */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      border-top: 1px solid #ebe6fb;
-      padding-top: 24px;
-      text-align: left;
-    }
-    .stat {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-    .stat .val {
-      font-size: 1.38rem;
-      font-weight: 700;
-      color: var(--purple);
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-    .stat:nth-child(2) .val, .stat:nth-child(4) .val { color: var(--teal); }
-    .stat .lbl {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Sections */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px 72px;
-    }
-    section { margin-top: 48px; }
-    h2 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin: 0 0 14px;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    h2::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 22px;
-      border-radius: 3px;
-      background: var(--purple);
-    }
-    p { margin: 0 0 14px; color: #2b2e3b; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .fig-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-top: 18px;
-    }
-    .fig-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      cursor: zoom-in;
-    }
-    .caption {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-    .caption strong { color: var(--ink); }
-
-    /* Pillars */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .pillar {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-    }
-    .pillar-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-    .tag-purple { background: var(--purple-soft); color: var(--purple); }
-    .tag-teal   { background: var(--teal-soft); color: var(--teal); }
-    .tag-blue   { background: #eff6ff; color: var(--blue); }
-    .tag-amber  { background: #fffbeb; color: var(--amber); }
-    .pillar h3 { margin: 0 0 6px; font-size: 1.03rem; }
-    .pillar p  { margin: 0; font-size: 0.9rem; color: var(--muted); }
-
-    /* Tabs for figures */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 4px;
-    }
-    .tab-btn {
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--muted);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #ffffff;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Benchmark table */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #ffffff;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      padding: 10px 14px;
-      text-align: left;
-      border-bottom: 1px solid #f0f1f6;
-    }
-    th {
-      background: #f7f8fc;
-      font-weight: 600;
-      color: var(--ink);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.highlight { background: #f3effe; font-weight: 600; }
-    tr.highlight2 { background: #f8f6ff; }
-    tr.ref { color: var(--muted); font-style: italic; }
-
-    /* Code blocks */
-    .code-box {
-      position: relative;
-      background: #141622;
-      color: #eef0f7;
-      border-radius: 12px;
-      padding: 18px 20px;
-      overflow-x: auto;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.84rem;
-      line-height: 1.6;
-    }
-    .copy-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border-radius: 7px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 17, 26, 0.86);
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 8px;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 24px 40px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    footer a { color: var(--purple); text-decoration: none; }
-
-    @media (max-width: 860px) {
-      .stat-grid { grid-template-columns: repeat(2, 1fr); }
-      .pillars { grid-template-columns: 1fr; }
-      .hero-card { padding: 30px 20px 26px; }
-      .nav-links { display: none; }
-    }
-  </style>
+  <meta name="description" content="MosaicPFN uses a frozen network to predict observations, infer missing rules, and reuse them in new layouts.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/research-page.css">
+  <script src="streaming.js" defer></script>
+  <script src="/assets/research-citation.js" defer></script>
 </head>
-<body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#">
-        <img src="assets/hkbu_knowcomp_logo.png" alt="HKBU KnowComp Logo" />
-        <span>HKBU-KnowComp</span>
-        <span class="sep">|</span>
-        <span class="sub">MosaicPFN</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#paradigm">Paradigm</a>
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Architecture</a>
-        <a href="#results">Results</a>
-        <a href="#quickstart">Release</a>
-        <a href="#citation">BibTeX</a>
-      </nav>
-    </div>
+<body id="top">
+<nav class="research-nav" aria-label="Page sections"><div class="research-wrap"><a href="#top">MosaicPFN</a><a href="#paradigm">Overview</a><a href="#method">Method</a><a href="#results">Prediction</a><a href="#induction">Induction</a><a href="#transfer">Transfer</a><a href="#streaming">Streaming</a></div></nav>
+<main>
+  <header class="research-wrap research-hero">
+    <h1><span class="research-name">MosaicPFN</span> Behavioral Operator Tables for Agent Environment Modeling</h1>
+    <p>Hongjun Xu<sup>1</sup>, Jiaxin Bai<sup>1</sup></p>
+    <p class="research-affil"><sup>1</sup> Department of Computer Science, Hong Kong Baptist University</p>
+    <div class="research-links"><a href="MosaicPFN.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Read paper</a><a href="#citation">BibTeX</a></div>
   </header>
 
-  <div class="hero">
-    <div class="hero-card">
-      <div class="eyebrow">Behavioral Operator Tables · Prior-Data Fitted Networks</div>
-      <h1>MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling</h1>
-      <p class="subtitle">
-        <strong>M</strong>echanism-<strong>O</strong>riented <strong>S</strong>ystem <strong>A</strong>nalysis and <strong>I</strong>n-<strong>C</strong>ontext Composition
-      </p>
-      <div class="authors">Hongjun Xu &nbsp;&middot;&nbsp; Jiaxin Bai</div>
-      <div class="affil">Department of Computer Science, Hong Kong Baptist University</div>
-
-      <div class="btn-row">
-        <a class="btn primary" href="MosaicPFN.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Paper (PDF)
-        </a>
-        <a class="btn" href="#citation">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-          BibTeX
-        </a>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat">
-          <div class="val">5 Uses</div>
-          <div class="lbl">One masked objective: predict, induce, transfer, route, stream</div>
-        </div>
-        <div class="stat">
-          <div class="val">0.4258</div>
-          <div class="lbl">Reverse emission NLL vs. 0.8280 for same-prior MosaicTF</div>
-        </div>
-        <div class="stat">
-          <div class="val">0.842</div>
-          <div class="lbl">Novelty-routing AUROC (128 examples)</div>
-        </div>
-        <div class="stat">
-          <div class="val">+27.7 MB</div>
-          <div class="lbl">Peak memory growth from T=24 to T=3,072 with blocked carry</div>
-        </div>
-        <div class="stat">
-          <div class="val">0.3749</div>
-          <div class="lbl">Forward NLL on 16-cell benchmark; same-prior TF is lower at 0.3005</div>
-        </div>
-      </div>
+  <section class="research-wrap" id="paradigm" aria-labelledby="paradigm-heading">
+    <figure class="research-figure">
+      <a href="assets/fig0_agent_paradigm.png" aria-label="Open Figure 1 at full size"><img src="assets/fig0_agent_paradigm.png" width="2112" height="1518" alt="A dial turns from north to east and sends a signal that lights a connected lamp, represented as a neural model, a program, and local tables"></a>
+      <figcaption><strong>Figure 1.</strong> Turning the dial changes its heading and switches on a connected lamp. The tables keep the dial's rule separate from the lamp's rule and from the wire between them.</figcaption>
+    </figure>
+    <div class="research-lead" id="abstract">
+      <h2 id="paradigm-heading">What if you can see the lamp, but not the dial?</h2>
+      <p>One row of a dial's table answers a local question: given its current heading and a clockwise turn, what heading and signal come next? If the dial is hidden, a few observations may fit more than one rule. MosaicPFN predicts a distribution over missing rows rather than returning one script and treating it as the answer.</p>
+      <p>For a finite local rule, enumerating its possible states and inputs gives a lookup table. That table can travel to another layout; the new layout's connections determine where its outputs go.</p>
     </div>
-  </div>
+    <dl class="research-metrics">
+      <div><dt>0.3749</dt><dd>Forward NLL on 256 episodes; same-prior MosaicTF has lower NLL at 0.3005</dd></div>
+      <div><dt>0.4258</dt><dd>Reverse emission NLL over 64 source/target pairs, vs. 0.8280 for MosaicTF</dd></div>
+      <div><dt>0.842</dt><dd>Novelty-routing AUROC on 128 examples</dd></div>
+      <div><dt>+27.7 MB</dt><dd>Peak GPU allocation growth from 24 to 3,072 steps with block carry</dd></div>
+    </dl>
+  </section>
 
-  <main>
-    <section id="paradigm">
-      <h2>Agent Environment Modeling via Behavioral Operator Tables</h2>
-      <div class="fig-card">
-        <img src="assets/fig0_agent_paradigm.png" alt="Current paper Figure 1: neural, program, and ECS-table representations of a coupled environment step" onclick="openLightbox(this.src)" />
-        <div class="caption">
-          <strong>Figure 1: One coupled environment step, three representations.</strong> Neural models entangle rules in dense weights; program search returns per-world code; ECS tables expose local mechanisms and their links. MosaicPFN fills unknown table rows in one forward pass so rules can be reused in a new layout.
-        </div>
-      </div>
-    </section>
+  <section class="research-section" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">What the network sees, and what it fills in</h2>
+    <div class="research-wrap">
+      <p>A prior-data fitted network, or PFN, learns on many synthetic systems before it sees a test environment. During training, some observations, table rows, and links are hidden. The network learns to predict the missing entries from the visible ones. At test time, the weights stay fixed; the tables and observations are what change.</p>
+      <figure class="research-figure">
+        <a href="assets/fig1_mosaic_overview.png" aria-label="Open Figure 2 at full size"><img src="assets/fig1_mosaic_overview.png" width="2552" height="1078" alt="Known and blank tables plus a partially observed trace feed the same model for forward prediction, rule induction, and reuse" loading="lazy"></a>
+        <figcaption><strong>Figure 2.</strong> The same input format covers known tables, missing rules, and partial observations. Transfer uses an inferred table as input to a second prediction.</figcaption>
+      </figure>
+      <ul class="research-uses">
+        <li><a href="#results">Forward prediction</a>: hide an observation and predict it from the visible trace and tables.</li>
+        <li><a href="#induction">Reverse induction</a>: show part of the trace but leave a table blank; predict its transition and emission rows.</li>
+        <li><a href="#transfer">Cross-layout transfer</a>: infer a table from one trace, insert it into a new layout, then predict there.</li>
+        <li><a href="#novelty">Novelty routing</a>: read the probability assigned to the blank table when known rules do not explain an object.</li>
+        <li><a href="#streaming">Streaming</a>: carry a fixed-size summary of each object's belief into the next block instead of loading the whole trace.</li>
+      </ul>
+    </div>
+  </section>
 
-    <section id="abstract">
-      <h2>Abstract</h2>
-      <div class="card">
-        <p>
-          An agent in an unfamiliar environment must infer how objects respond to actions from sparse, partially observed trajectories, while retaining uncertainty and reusing rules across layouts. For finite local mechanisms, a program and a lookup table describe the same function up to latent-state relabeling. MosaicPFN turns environment modeling into completing the missing rows of behavioral operator tables.
-        </p>
-        <p style="margin-bottom:0;">
-          We introduce <strong>MosaicPFN</strong> (<em>Mechanism-Oriented System Analysis and In-Context Composition</em>), a frozen PFN pretrained on synthetic coupled modular systems. One masked objective supports forward prediction, reverse table induction, cross-layout transfer, novelty routing, and bounded-memory streaming. On a 16-cell forward benchmark, MosaicPFN-M reaches 0.3749 NLL, 0.0475 ECE, and 21.1 ms per episode; the same-prior transformer has a lower short-static NLL of 0.3005. MosaicPFN's clearest gains are in reverse induction (0.4258 emission NLL vs. 0.8280 for the same-prior transformer) and fixed-memory streaming (+27.7 MB peak allocation from T=24 to T=3,072). These results apply to distinct protocols and should not be read as a single leaderboard.
-        </p>
-      </div>
-    </section>
+  <section class="research-section" id="results" aria-labelledby="forward-heading">
+    <h2 id="forward-heading">Forward prediction</h2>
+    <div class="research-wrap">
+      <p>What comes out of the lamp next? The forward test scores the probability the model gives the actual observation. Lower negative log-likelihood (NLL) is better. Expected calibration error (ECE) asks whether confidence matches how often predictions are right.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="forward-heading"><table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Observation NLL ↓</th><th scope="col">ECE ↓</th><th scope="col">ms per episode</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MosaicPFN-M</th><td>0.3749</td><td>0.0475</td><td>21.10</td></tr>
+          <tr><th scope="row">MosaicTF (same prior)</th><td class="best">0.3005</td><td class="best">0.0377</td><td>8.98</td></tr>
+          <tr><th scope="row">MosaicNRI (same prior)</th><td>0.5460</td><td>0.0409</td><td>13.99</td></tr>
+          <tr><th scope="row">MosaicGRU (same prior)</th><td>0.7366</td><td>0.0525</td><td>35.75</td></tr>
+          <tr><th scope="row">TabICLv2</th><td>1.0070</td><td>n/a</td><td>1,741.2</td></tr>
+          <tr><th scope="row">Per-environment IO-HMM</th><td>1.1908</td><td>0.1741</td><td>797.9</td></tr>
+          <tr><th scope="row">DreamerV3 adapter</th><td>1.3823</td><td>0.1624</td><td>4,407.8</td></tr>
+          <tr><th scope="row">Word2World-style SFT-LM</th><td>1.3206</td><td>0.1260</td><td>2,153.6</td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note">Selected rows from <a href="MosaicPFN.pdf#page=10">Table 3</a>. The benchmark covers 16 domain/scale settings and 256 episodes. Latencies are descriptive across hardware. The program builders run on a separate 32-episode subset; Ind* is a privileged exact-filter reference.</p>
+      <p>MosaicTF shares the table format and training prior, and has the lower NLL point estimate on this short, static test. MosaicPFN-M's clearest advantages are in reconstructing tables and carrying beliefs across blocks, not short-context prediction.</p>
+      <details class="research-details"><summary>Forward comparison and cold-start curves</summary>
+        <figure class="research-figure">
+          <a href="assets/fig3_pareto_scaling.png" aria-label="Open Figure 3 at full size"><img src="assets/fig3_pareto_scaling.png" width="1575" height="569" alt="NLL comparison across model families and across visible prefix lengths for per-environment baselines" loading="lazy"></a>
+          <figcaption><strong>Figure 3.</strong> The cold-start panel varies the amount of visible history for per-environment models. The MosaicPFN-M marker is the 24-step endpoint, not a curve of its own.</figcaption>
+        </figure>
+      </details>
+      <p>Accurate prediction is not the same as identifying the rule. In the unseen Traffic and SIRS tests, MosaicPFN-M predicts observations with NLLs of 0.1885 and 0.1597, but picks the correct table only 25.3% and 29.4% of the time. Those tests supply the tables and connections; they are not the transfer test below. <a href="MosaicPFN.pdf#page=13">See Table 6</a>.</p>
+    </div>
+  </section>
 
-    <section id="method">
-      <h2>Behavioral Operator-Table Interface</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <span class="pillar-tag tag-purple">Behavioral Operator Tables</span>
-          <h3>Complete missing rows</h3>
-          <p>For finite discrete local mechanisms, each row maps hidden state and input to a distribution over next state and observation. Masked rows represent unknown behavior.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-tag tag-blue">Single masked objective</span>
-          <h3>Five inference regimes</h3>
-          <p>The same conditional model predicts observations, fills a blank table, transfers inferred rules, routes unexplained objects, and carries summaries across streaming blocks.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-tag tag-teal">Reverse induction</span>
-          <h3>Infer a blank mechanism</h3>
-          <p>Condition on a coupled rollout and known object tables to estimate posterior distributions over the missing mechanism's transition and emission rows.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-tag tag-amber">Transfer &amp; streaming</span>
-          <h3>Reuse without weight updates</h3>
-          <p>Transfer posterior table samples to a new layout and process long traces in blocks with a fixed-size carried belief state.</p>
-        </div>
-      </div>
+  <section class="research-section" id="induction" aria-labelledby="induction-heading">
+    <h2 id="induction-heading">Recovering a missing table</h2>
+    <div class="research-wrap">
+      <p>Here the input includes observations, but one rule table is blank. The model has to infer both how the object's hidden state changes and what the object emits. The test uses 16 source/target episode pairs in each of four domains, for <strong>64 pairs</strong> in all. To see whether a recovered table is useful, the paper also inserts it into the target episode and scores the resulting predictions.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="induction-heading"><table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Next-state NLL ↓</th><th scope="col">Emission NLL ↓</th><th scope="col">Target NLL with inferred table ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MosaicPFN-M</th><td class="best">0.9483</td><td>0.4258</td><td class="best">0.2876</td></tr>
+          <tr><th scope="row">MosaicPFN-S</th><td>0.9824</td><td class="best">0.4244</td><td>0.3096</td></tr>
+          <tr><th scope="row">MosaicTF</th><td>1.0552</td><td>0.8280</td><td>0.3427</td></tr>
+          <tr><th scope="row">MosaicNRI</th><td>1.0043</td><td>0.9322</td><td>0.4297</td></tr>
+          <tr><th scope="row">MosaicGRU</th><td>1.1377</td><td>0.8917</td><td>0.5029</td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note">Selected same-prior rows from <a href="MosaicPFN.pdf#page=14">Table 7A</a>. Target scores reflect both the inferred table and the model that reads it.</p>
+      <p>The small and medium MosaicPFN models are close on emission NLL. The medium model does better on next-state prediction and yields the lowest target NLL among the methods shown.</p>
+    </div>
+  </section>
 
-      <div class="fig-card">
-        <img src="assets/fig1_mosaic_overview.png" alt="Current paper Figure 2: operator-table library, coupled rollout, and bidirectional outputs" onclick="openLightbox(this.src)" />
-        <div class="caption">
-          <strong>Figure 2: One network, one masked format.</strong> Known and blank operator tables condition on a coupled rollout to support forward prediction, reverse induction, and zero-shot transfer.
-        </div>
-      </div>
+  <section class="research-section" id="transfer" aria-labelledby="transfer-heading">
+    <h2 id="transfer-heading">Does the rule work in a new layout?</h2>
+    <div class="research-wrap">
+      <p>Infer a rule from the source trace, then plug it into the target layout and predict again. Hard transfer uses one inferred table. Soft transfer averages the predictions from eight sampled tables. Both are compared with leaving the target table blank or using a table inferred from the wrong source.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="transfer-heading"><table>
+        <thead><tr><th scope="col">Target domain</th><th scope="col">Blank</th><th scope="col">Wrong source</th><th scope="col">Hard transfer</th><th scope="col">Soft transfer</th><th scope="col">True table</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aliased Physics</th><td>1.0456</td><td>1.1392</td><td>0.9432</td><td>0.9499</td><td>0.6067</td></tr>
+          <tr><th scope="row">Cellular Automata</th><td>0.6494</td><td>0.6182</td><td>0.6011</td><td>0.6027</td><td>0.5446</td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note"><a href="MosaicPFN.pdf#page=14">Table 7C</a>. NLL on the target object, lower is better. Each domain uses 247 pairs. The true table is a privileged reference.</p>
+      <p>Using the right source helps in both domains: hard and soft transfer do better than either blank or wrong-source controls. Sampling several tables does not improve on using one in these two comparisons.</p>
+      <figure class="research-figure">
+        <a href="assets/fig4_bidirectional_ool.png" aria-label="Open Figure 5 at full size"><img src="assets/fig4_bidirectional_ool.png" width="1497" height="536" alt="Table interventions on Kuramoto on the left, and blank, wrong, inferred and true table comparisons on two target layouts on the right" loading="lazy"></a>
+        <figcaption><strong>Figure 5.</strong> Left: prediction changes when the supplied tables are changed. Right: the correct source yields a better target prediction than a blank table or a table from the wrong source.</figcaption>
+      </figure>
+      <h3 id="novelty">What if none of the known tables fit?</h3>
+      <p>The library leaves one table blank for an unfamiliar rule. MosaicPFN-M uses the probability assigned to that table to distinguish unfamiliar objects from known ones, reaching <strong>0.842 AUROC</strong> over 128 examples. This measures whether it ranks unfamiliar objects above familiar ones, not whether it can fully reconstruct their rules. <a href="MosaicPFN.pdf#page=16">See Table 8A</a>.</p>
+    </div>
+  </section>
 
-    </section>
+  <section class="research-section" id="streaming" aria-labelledby="streaming-heading">
+    <h2 id="streaming-heading">Keeping track over a long trace</h2>
+    <div class="research-wrap">
+      <p>Instead of rereading the whole trace, the model processes blocks of 24 steps and passes a fixed-size belief summary for each object to the next block. Early observations can still inform a prediction when later observations are sparse.</p>
+      <h3 id="stream-quality">Prediction quality at 192 steps</h3>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="stream-quality"><table>
+        <thead><tr><th scope="col">How the model reads the trace</th><th scope="col">Tail NLL ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MosaicPFN-M, carry state</th><td class="best">0.5274</td></tr>
+          <tr><th scope="row">MosaicTF, full context</th><td>0.7492</td></tr>
+          <tr><th scope="row">MosaicPFN-M, full context</th><td>0.8152</td></tr>
+          <tr><th scope="row">MosaicPFN-M, reset between blocks</th><td>0.9204</td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note"><a href="MosaicPFN.pdf#page=16">Table 8B</a>. 32 episodes, eight blocks per trace. In the tail, only 10% of observations are visible.</p>
 
-    <section id="results">
-      <h2>Results by inference regime</h2>
-      <p>All numbers below come from the current v4.1 paper and use separate evaluation protocols. The model is trained on a synthetic prior and evaluated without target-environment gradient updates.</p>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab(event, 'tab-reverse')">Reverse induction</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-forward')">Forward prediction</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-stream')">Streaming &amp; transfer</button>
-      </div>
-      <div id="tab-reverse" class="tab-panel active">
-        <div class="fig-card">
-          <img src="assets/fig4_bidirectional_ool.png" alt="Current v4.1 results for reverse operator-table induction, novelty routing, and cross-layout transfer" onclick="openLightbox(this.src)" />
-          <div class="caption"><strong>Reverse induction and open-world routing.</strong> On the matched 16-pair reverse benchmark, MosaicPFN-M reaches 0.4258 emission NLL versus 0.8280 for the same-prior MosaicTF. Novelty routing reaches 0.842 AUROC on 128 examples; this is a protocol-specific result, not a claim of novelty-detection state of the art.</div>
+      <h3 id="stream-memory">Memory and latency up to 3,072 steps</h3>
+      <p>Peak allocation for block carry rises from <strong>234.3 to 262.0 MB</strong> over the measured range. At 3,072 steps, full-context MosaicTF still runs faster: 3.30 seconds per batch rather than 3.75. This sweep measures GPU allocation and elapsed time, not prediction quality beyond 192 steps.</p>
+      <div class="research-plot" id="stream-plot" hidden>
+        <div class="research-controls" role="group" aria-label="Streaming chart metric">
+          <button type="button" data-metric="memory" aria-pressed="true" aria-controls="stream-chart">Peak GPU allocation</button>
+          <button type="button" data-metric="latency" aria-pressed="false" aria-controls="stream-chart">Median batch latency</button>
         </div>
+        <svg id="stream-chart" viewBox="0 0 600 282" role="img" aria-label="Peak GPU allocation by trajectory length"></svg>
+        <ul class="research-chart-key" aria-label="Chart legend"><li><b>●</b> MosaicPFN-M, carry</li><li><b>■</b> MosaicPFN-M, full</li><li><b>▲</b> MosaicTF, full</li></ul>
       </div>
-      <div id="tab-forward" class="tab-panel">
-        <div class="fig-card">
-          <img src="assets/fig3_pareto_scaling.png" alt="Current v4.1 forward prediction benchmark results" onclick="openLightbox(this.src)" />
-          <div class="caption"><strong>Forward prediction on the 16-cell, 256-episode benchmark.</strong> MosaicPFN-M reaches 0.3749 NLL, 0.0475 ECE, and 21.1 ms per episode. The same-prior MosaicTF is lower on short static prediction at 0.3005 NLL; MosaicPFN's contribution is the shared table interface and support for induction, transfer, and streaming.</div>
-        </div>
-      </div>
-      <div id="tab-stream" class="tab-panel">
-        <div class="fig-card">
-          <img src="assets/fig5_recurrence_stream.png" alt="Current v4.1 streaming performance and peak-memory scaling" onclick="openLightbox(this.src)" />
-          <div class="caption"><strong>Blocked streaming.</strong> At T=192, carried state reduces tail NLL to 0.5274, compared with 0.8152 for full-context MosaicPFN-M and 0.9204 when block state resets. Peak allocation rises by 27.7 MB from T=24 to T=3,072 (B=4, K=4, L=10, block size 24, RTX 4070 Laptop); quality beyond T=192 was not measured.</div>
-        </div>
-        <div class="fig-card">
-          <img src="assets/fig6_cross_domain.png" alt="Evaluation on unseen scientific dynamics families" onclick="openLightbox(this.src)" />
-          <div class="caption"><strong>Unseen dynamics families.</strong> Zero-shot results cover ecology, neural excitability, chemistry, traffic, and epidemics. Good prediction does not always identify a unique mechanism; for example, pointer accuracy remains low on Traffic and SIRS.</div>
-        </div>
-      </div>
-      <p class="caption" style="margin-top:22px">Scope: forward results use 16 domain–scale cells and 256 episodes; reverse induction uses 16 pairs across four domains; novelty routing uses n=128. Program builders are evaluated separately on a four-cell subset. Latency is descriptive across hardware, and Ind* is a privileged exact-filter reference.</p>
-    </section>
+      <p class="research-note">Scroll the table on narrow screens to see all four lengths.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="stream-memory"><table id="stream-data">
+        <thead><tr><th scope="col">Execution mode</th><th scope="col">24 steps</th><th scope="col">192 steps</th><th scope="col">768 steps</th><th scope="col">3,072 steps</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MosaicPFN-M, carry</th><td>234.3 MB<span>27.9 ms</span></td><td>235.9 MB<span>224.5 ms</span></td><td>241.1 MB<span>1,030.3 ms</span></td><td>262.0 MB<span>3,749.8 ms</span></td></tr>
+          <tr><th scope="row">MosaicPFN-M, full</th><td>234.1 MB<span>27.5 ms</span></td><td>315.9 MB<span>61.3 ms</span></td><td>998.8 MB<span>328.6 ms</span></td><td>10,812.8 MB<span>24,224.7 ms</span></td></tr>
+          <tr><th scope="row">MosaicTF, full</th><td>99.1 MB<span>9.0 ms</span></td><td>134.4 MB<span>39.4 ms</span></td><td>256.1 MB<span>271.9 ms</span></td><td>743.0 MB<span>3,300.1 ms</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="research-note"><a href="MosaicPFN.pdf#page=16">Table 8C</a>. Peak GPU allocation and median batch latency; batch size 4 on an RTX 4070 Laptop. Both axes are logarithmic. The chart shows the four lengths in the table.</p>
+    </div>
+  </section>
 
-    <section id="quickstart"><h2>Release status</h2><p>The current English manuscript and its figures are available here. Code and checkpoint links are omitted until their public availability is confirmed.</p></section>
-
-    <section id="citation">
-      <h2>Citation</h2>
-      <div class="code-box">
-        <button class="copy-btn" onclick="copyCode('bib-code', this)">Copy</button>
-<pre id="bib-code" style="margin:0;">@misc{xu2026mosaicpfn,
-  title   = {MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling},
-  author  = {Xu, Hongjun and Bai, Jiaxin},
-  year    = {2026},
-  note    = {Manuscript}
+  <section class="research-section" id="limits" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Where the table stops helping</h2>
+    <div class="research-wrap">
+      <p>The tables describe finite local rules, not arbitrary continuous state or unbounded memory. The implementation caps the number of hidden states and input symbols per table at six apiece; prediction worsens in the reported tests beyond that capacity. These experiments score environment predictions, rule inference, and resource use. They do not measure whether an agent completes more tasks.</p>
+      <p id="quickstart">The manuscript and figures are available here. Code and checkpoint links are not listed until public access is confirmed.</p>
+      <details class="research-details research-citation"><summary>Citation</summary>
+        <button class="research-copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+        <pre id="citation">@misc{xu2026mosaicpfn,
+  title = {MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling},
+  author = {Xu, Hongjun and Bai, Jiaxin},
+  year = {2026},
+  note = {Manuscript}
 }</pre>
-      </div>
-    </section>
-  </main>
-
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Expanded Figure" />
-  </div>
-
-  <footer>
-    HKBU Knowledge Computation Group (KnowComp) &middot;
-    <a href="MosaicPFN.pdf">Paper PDF</a>
-  </footer>
-
-  <script>
-    function switchTab(ev, panelId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      ev.currentTarget.classList.add('active');
-      document.getElementById(panelId).classList.add('active');
-    }
-    function copyCode(id, btn) {
-      const txt = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.innerText;
-        btn.innerText = 'Copied!';
-        setTimeout(() => { btn.innerText = old; }, 1600);
-      });
-    }
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-  </script>
-<a href="/" aria-label="Back to the main site" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;background:#f2efe8;color:#131211;border:1px solid #131211;padding:9px 11px;text-decoration:none;box-shadow:3px 3px 0 #d9481f;">&larr; MAIN</a>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="research-wrap research-footer"><a href="/">Main site</a> / <a href="/work/">All work</a> / <a href="#top">Back to top</a></footer>
 </body>
 </html>
