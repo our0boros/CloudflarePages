@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="338" viewBox="0 0 640 338" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 6. Offline text prediction versus live task success</title>
+  <desc id="desc">Seven program models synthesized with DeepSeek-V4-Flash, all using the same three-step controller at test time. Simple and BeliefExec lie on the frontier. PoE-World and BeliefExec both achieve 64% live success despite different offline Token F1 scores. ReAct, at 53.2%, is a horizontal reference with no offline F1 score.</desc>
+  <style>
+    text { font: 16px Georgia, serif; fill: #1c2936; }
+    .axis text, text.axis { fill: #49596a; }
+    .grid { fill: none; stroke: #d5dee7; }
+    .patch { fill: #214f79; font-weight: bold; }
+    .leader { fill: none; stroke: #627b91; }
+    .baseline { fill: #935418; stroke: white; stroke-width: 1.5; }
+    .frontier { fill: none; stroke: #317787; stroke-width: 1.7; }
+    @media (max-width: 520px) {
+      text { font-size: 22px; }
+    }
+  </style>
+  <!-- Tables 2 and 3: x = 78 + 1420 × (L1 − .45), y = 277 − 12 × (success − 48). -->
+  <path fill="#fff" d="M0 0h640v338H0z"/>
+  <path fill="#f1f7fa" d="M78 82.6H550.9V85h17v192H78z"/>
+  <path class="grid" d="M78 49h525M78 73h525m-525 60h525m-525 60h525m-525 60h525M149 49v228m142-228v228m142-228v228m142-228v228"/>
+  <path class="frontier" d="M78 82.6H550.9V85h17"/>
+  <path d="M78 49v228h525" fill="none" stroke="#8192a2"/>
+  <path d="M78 214.6h525" fill="none" stroke="#687988" stroke-width="1.3" stroke-dasharray="6 5"/>
+  <g class="axis" text-anchor="end">
+    <text x="67" y="79">65%</text><text x="67" y="139">60%</text>
+    <text x="67" y="199">55%</text><text x="67" y="259">50%</text>
+  </g>
+  <g class="axis" text-anchor="middle">
+    <text x="149" y="298">0.5</text><text x="291" y="298">0.6</text>
+    <text x="433" y="298">0.7</text><text x="575" y="298">0.8</text>
+    <text x="341" y="324">Offline Token F1 (L1)</text>
+  </g>
+  <text class="axis" x="78" y="34">Live task success</text>
+  <text class="axis" x="90" y="206">ReAct: 53.2%</text>
+  <path class="frontier" d="M95 100h24"/>
+  <text x="125" y="105" fill="#317787">Pareto frontier</text>
+
+  <g aria-label="Program baselines">
+    <circle class="baseline" cx="112.1" cy="147.4" r="5.5"/><text x="125" y="149">GGP-CWM</text>
+    <circle class="baseline" cx="326.5" cy="85" r="5.5"/><text x="315" y="69" text-anchor="end">PoE-World</text>
+    <circle class="baseline" cx="374.8" cy="193" r="5.5"/><text x="387" y="187">WorldCoder</text>
+    <circle class="baseline" cx="420.2" cy="221.8" r="5.5"/><text x="432" y="243">POMDP-Coder</text>
+  </g>
+  <g aria-label="PatchWorld variants">
+    <path class="leader" d="M550.9 82.6l-15-27h-8M567.9 85l13 26h15M562.2 101.8l-69 12h-16"/>
+    <circle cx="550.9" cy="82.6" r="6" fill="#214f79" stroke="white" stroke-width="1.5"/>
+    <path d="M567.9 77.5l7.5 7.5-7.5 7.5-7.5-7.5z" fill="#214f79" stroke="white" stroke-width="1.5"/>
+    <rect x="557" y="96.6" width="10.4" height="10.4" fill="#fff" stroke="#214f79" stroke-width="2"/>
+    <text class="patch" x="522" y="58" text-anchor="end">Simple</text>
+    <text class="patch" x="596" y="132" text-anchor="end">BeliefExec</text>
+    <text class="patch" x="471" y="118" text-anchor="end">TextRes</text>
+  </g>
+</svg>
