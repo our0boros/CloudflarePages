@@ -242,32 +242,6 @@
       color: var(--purple-dark);
     }
 
-    .fig-toggle {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
-      border-radius: 6px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .fig-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .fig-toggle button.active {
-      background: var(--purple);
-      color: #ffffff;
-    }
-
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -451,10 +425,6 @@
     <div class="fig-block" style="margin-top: 0;">
       <div class="teaser-bar">
         <div class="teaser-title">Experience Reuse Paradigms in Stateful Agent Harnesses</div>
-        <div class="fig-toggle" role="tablist" aria-label="Figure style selector">
-          <button type="button" id="btn-mascot" class="active" onclick="setTeaserMode('mascot')">Mascot Edition</button>
-          <button type="button" id="btn-paper" onclick="setTeaserMode('paper')">Paper Edition</button>
-        </div>
       </div>
       <img id="teaser-img" src="assets/fig1_harness_mascot.png" alt="Experience reuse paradigms in stateful agent harnesses">
       <div class="fig-caption" id="teaser-caption">
@@ -580,21 +550,6 @@
 </footer>
 
 <script>
-function setTeaserMode(mode) {
-  const img = document.getElementById('teaser-img');
-  const btnMascot = document.getElementById('btn-mascot');
-  const btnPaper = document.getElementById('btn-paper');
-  if (mode === 'paper') {
-    img.src = 'assets/fig1_harness.png';
-    btnPaper.classList.add('active');
-    btnMascot.classList.remove('active');
-  } else {
-    img.src = 'assets/fig1_harness_mascot.png';
-    btnMascot.classList.add('active');
-    btnPaper.classList.remove('active');
-  }
-}
-
 function copyBib() {
   const text = document.getElementById('bib-block').innerText;
   navigator.clipboard.writeText(text).then(() => {
