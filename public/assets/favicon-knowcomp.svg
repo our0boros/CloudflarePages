@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="28 -8 142 142" role="img" aria-labelledby="title">
+  <title id="title">Knowledge Computation Group, HKBU symbol</title>
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="72" y1="77" x2="159" y2="64">
+      <stop offset="0%" stop-color="#083879" />
+      <stop offset="17%" stop-color="#044495" />
+      <stop offset="34%" stop-color="#035bbd" />
+      <stop offset="49%" stop-color="#0478df" />
+      <stop offset="67%" stop-color="#1293f1" />
+      <stop offset="83%" stop-color="#2aa8fb" />
+      <stop offset="100%" stop-color="#3eb7fd" />
+    </linearGradient>
+  </defs>
+  <g id="symbol">
+    <path fill="url(#blue)" d="M56 22.25H65.1V63.45L90.75 37.75C99.15 29.2 108.25 25.12 120.6 25.12C140.35 25.12 156.5 37.95 161.25 57.1H150.32C146.22 43.85 134.55 35.48 120.55 35.48C111.05 35.48 104.0 39.48 97.12 46.45L79.87 63.7L97.09 85.94C103.2 94.08 110.9 97.72 120.4 97.72C134.93 97.72 146.28 88.78 150.24 74.15H160.93C156.45 94.4 140.47 108.14 120.14 108.14C107.4 108.14 97.44 103.41 89.47 93.24L72.45 71.01L65.1 78.24V107.59H56Z" />
+    <g id="pixels">
+      <rect x="43.2" y="17.8" width="5" height="5" fill="#04316b" />
+      <rect x="48.25" y="27.2" width="5" height="5.2" fill="#4a9dec" />
+      <rect x="42.1" y="31.5" width="3" height="3" fill="#063574" />
+      <rect x="43.8" y="38.25" width="5.94" height="5.94" fill="#499bec" />
+      <rect x="36.5" y="43.15" width="3" height="2.8" fill="#083776" />
+      <rect x="52" y="43.8" width="4.2" height="4" fill="#4a9cec" />
+      <rect x="45.2" y="48.15" width="4.8" height="4.55" fill="#0755a9" />
+      <rect x="40.48" y="49.8" width="3" height="3" fill="#0b397a" />
+      <rect x="51.85" y="56.1" width="4.35" height="4.75" fill="#09397b" />
+      <rect x="42.8" y="57.9" width="5.3" height="5.05" fill="#09397a" />
+      <rect x="49.05" y="65.53" width="3" height="2.7" fill="#4b9ded" />
+      <rect x="45.25" y="67.45" width="2.95" height="2.7" fill="#093775" />
+      <rect x="53.15" y="68.45" width="3.1" height="3.35" fill="#09397a" />
+      <rect x="50.12" y="71.55" width="3.15" height="3.3" fill="#09397a" />
+      <rect x="53.15" y="74.88" width="3.1" height="3.08" fill="#09397a" />
+    </g>
+    <g id="network">
+      <path d="M101.48 54.97L119.18 42.93L138.0 53.85V81.03L119.04 91.56L103.22 78.69L119.16 67.02L101.48 54.97 M119.18 42.93L119.04 91.56 M138.0 53.85L119.16 67.02L138.0 81.03" fill="none" stroke="#628bc0" stroke-width=".64" stroke-linejoin="round" />
+      <circle cx="101.48" cy="54.97" r="3.35" fill="#0d3b7b" />
+      <circle cx="119.18" cy="42.93" r="2.82" fill="#0d3c7d" />
+      <circle cx="138" cy="53.85" r="4.1" fill="#499cec" />
+      <circle cx="138" cy="81.03" r="3.46" fill="#0e3c7e" />
+      <circle cx="119.04" cy="91.56" r="2.32" fill="#0d3c7e" />
+      <circle cx="103.22" cy="78.69" r="3.39" fill="#499aeb" />
+      <circle cx="119.16" cy="67.02" r="4.02" fill="#0d3d7f" />
+    </g>
+  </g>
+</svg>
