@@ -437,13 +437,10 @@
     <h2>Abstract</h2>
     <div class="abstract-box">
       <p>
-        Agents that solve recurring tasks in stateful environments often reuse past work as textual rules, retrieved trajectories, or synthesized functions, yet most methods discard source trajectories after initial creation and report only macro task success. We present <strong>ExperienceCompiler</strong>, which grounds every compiled artifact in <em>experience instances</em>, verified records of a task request, initial state, executable trace, and accepted final state, and keeps those links active through admission replay, backward-compatible revision, and call-time scoping.
+        Agents that solve recurring tasks in stateful environments reuse past work as text rules, retrieved trajectories, or synthesized functions, but a reusable item is rarely kept linked to the executions it came from. Without that link, gains are hard to attribute, revisions break earlier callers, and tools are called outside their scope. We present <strong>ExperienceCompiler</strong>, which stores each solved request with its initial state, executable trace, and verified final state as an <em>experience instance</em>, and compiles clusters of related instances into parameterized tools that stay linked to their sources. Every revision is replayed against all instances behind a tool, and applicability conditions are derived from the same instances.
       </p>
       <p>
-        Controlled comparisons project identical verified trajectories into text, raw code, and compiled tools across WorkBench Revisited and multi-turn &tau;&sup2;-bench retail. On WorkBench, verified raw code carries most of the cross-model accuracy gain; compilation keeps accuracy comparable while shortening consumer outputs and making revisions replayable. On retail, guards and applicability routing improve database success for the stronger consumer, while compiled tools do not help the weaker consumer. These results distinguish evidence quality, artifact maintenance, and call-time scope instead of treating them as one effect.
-      </p>
-      <p>
-        On WorkBench Revisited, instance-derived routing over frozen EC-Full and EC-Code logs reaches 84.9% and 81.3% on Qwen3-480B and Qwen2.5-72B, 9.8 and 9.7 points above ASI, the strongest of 11 external baselines. This is deterministic post-hoc branch selection, not a trained router. On &tau;&sup2;-bench retail, runtime guards raise DeepSeek-V4-Flash database success from 68.3% to 78.3% and reduce false success claims from 45 to 20 of 120 trials. Compilation matches raw verified code accuracy while reducing completion tokens by 38.5% to 72.5%; it does not reduce measured dollar spend.
+        On WorkBench Revisited, where a strong model builds the library and a weaker model uses it, verified code lifts task success by more than 50 points over prose summaries, and compiled tools match raw-code accuracy with 38.5% to 72.5% fewer completion tokens. Incremental revision reproduces all 47 linked instances in the GLM-5.3 library where matched-budget recompilation reproduces 30. Routing each request by whether it resembles the instances behind a tool reaches 84.9% and 81.3% task success on Qwen3-480B and Qwen2.5-72B, ahead of all 11 external baselines. On &tau;&sup2;-bench retail with DeepSeek-V4-Flash, applicability conditions raise database success from 68.3% to 78.3%.
       </p>
     </div>
   </section>
@@ -465,7 +462,7 @@
       <div class="pillar-card">
         <h3>1. Verified Experience Substrate</h3>
         <p>
-          Each experience instance records the task request, initial workspace snapshot, executable trace, and accepted final state. Clean return, local contract check, and final state verification are logged separately.
+          Each experience instance records the task request, initial workspace snapshot, executable trace, and accepted final state. An instance enters the library only after acceptance on the first attempt or after one error-guided repair; failed trajectories are logged but never compiled.
         </p>
       </div>
       <div class="pillar-card">
@@ -511,7 +508,7 @@
     <div class="fig-block"><img src="assets/fig_methods_pareto.png" alt="Success rate and completion-token trade-offs across representation conditions and consumers"><div class="fig-caption"><strong>Success and output length.</strong> Compilation matches raw verified code accuracy while reducing consumer completion tokens by 38.5%, 64.8%, and 72.5% across the three consumers. Total dollar spend remains higher than EC-Code.</div></div>
     <div class="fig-block"><img src="assets/fig4_evolution_batches.png" alt="Instance replay pass rate during incremental revision and task success across batches"><div class="fig-caption"><strong>Revision under accumulated evidence.</strong> Across revised GLM clusters, incremental revision replays 47/47 linked instances, compared with 30/47 under matched-budget one-shot recompilation. V4: 29/29 versus 12/29.</div></div>
     <h3>&tau;²-bench retail · 40 test tasks × 3 seeds</h3>
-    <p>With 11 primitive tools and turn-1 visible retrieval, runtime guards plus deterministic evidence routing raise DeepSeek-V4-Flash database success from 55.8% (11-tool zero-shot) and 68.3% (EC-Full) to 78.3%, reducing false success claims from 45 to 20 of 120 trials. On Qwen2.5-72B, routed reaches 34.2% versus 26.7% zero-shot; the confidence interval for that gain crosses zero.</p>
+    <p>With 11 primitive tools and turn-1 visible retrieval, runtime guards plus deterministic evidence routing raise DeepSeek-V4-Flash database success from 55.8% (11-tool zero-shot) and 68.3% (EC-Full) to 78.3%, reducing false success claims from 45 (11-tool zero-shot) and 32 (EC-Full) to 20 of 120 trials. On Qwen2.5-72B, routed reaches 34.2% versus 26.7% zero-shot; the confidence interval for that gain crosses zero.</p>
     <div class="fig-block"><img src="assets/fig2_mismatch_mechanism.png" alt="Current mismatch mechanism and ablation results"><div class="fig-caption"><strong>Applicability matters.</strong> Evidence-linked scope cues and runtime guards address silent mismatches that may not raise execution errors.</div></div>
     <p class="fig-caption">WorkBench routed scores are post-hoc selection over recorded branches. Retail figures use the clean_v2 no-leakage protocol. Results are task- and consumer-specific; compilation does not improve accuracy uniformly.</p>
   </section>
