@@ -396,7 +396,7 @@
         <span style="color:#94a3b8;">&middot;</span>
         <span style="font-size:13.5px; color:#475569;">Knowledge Computation Group</span>
       </div>
-      <div class="venue-tag">PREPRINT</div>
+        <div class="venue-tag">Experience systems · 2026</div>
     </div>
     <h1>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h1>
     <div class="authors">
@@ -425,20 +425,20 @@
 
     <div class="metrics-grid">
       <div class="metric-card">
-        <div class="metric-val">80.3% / 86.7%</div>
-        <div class="metric-label">Peak accuracy on WorkBench Revisited and &tau;&sup2;-bench retail</div>
+        <div class="metric-val">84.9% / 81.3%</div>
+        <div class="metric-label">WorkBench cross-model accuracy with deterministic evidence routing (480B / 72B)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">+35.9 to +69.2 pts</div>
-        <div class="metric-label">Accuracy gains over zero-shot across WorkBench consumers</div>
+        <div class="metric-val">+9.8 / +9.7 pts</div>
+        <div class="metric-label">Over the strongest external baseline, ASI, on cross-model WorkBench consumers</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">46 &rarr; 12</div>
-        <div class="metric-label">Silent wrong-write runs out of 120 trials on &tau;&sup2;-bench retail</div>
+        <div class="metric-val">78.3%</div>
+        <div class="metric-label">Retail database success with runtime guards (V4; 120 trials)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">&minus;39% to &minus;73%</div>
-        <div class="metric-label">Consumer output token reduction while leading all 11 baselines</div>
+        <div class="metric-val">47 / 47</div>
+        <div class="metric-label">Linked instances replayed after incremental revision (vs. 30/47 one-shot)</div>
       </div>
     </div>
   </div>
@@ -468,10 +468,10 @@
         Agents that solve recurring tasks in stateful environments often reuse past work as textual rules, retrieved trajectories, or synthesized functions, yet most methods discard source trajectories after initial creation and report only macro task success. We present <strong>ExperienceCompiler</strong>, which grounds every compiled artifact in <em>experience instances</em>, verified records of a task request, initial state, executable trace, and accepted final state, and keeps those links active through admission replay, backward-compatible revision, and call-time scoping.
       </p>
       <p>
-        Controlled comparisons projecting identical verified trajectories into text, raw code, and compiled artifacts across WorkBench Revisited and multi-turn &tau;&sup2;-bench retail locate where each mechanism pays off. Verified instances carry the accuracy substrate on localized single-turn scripts, whereas compilation raises accuracy when multi-turn updates couple state across records, shortens consumer outputs, and provides the regression substrate that catches silent state corruption and preserves earlier branches across batches. At call time, compact contract statements and selective on-demand inspection avoid prompt distraction on structured tool interfaces, while multi-order rebuilds show that streaming library construction is sensitive to arrival order and benefits from decoupling offline compilation from online inference.
+        Controlled comparisons project identical verified trajectories into text, raw code, and compiled tools across WorkBench Revisited and multi-turn &tau;&sup2;-bench retail. On WorkBench, verified raw code carries most of the cross-model accuracy gain; compilation keeps accuracy comparable while shortening consumer outputs and making revisions replayable. On retail, guards and applicability routing improve database success for the stronger consumer, while compiled tools do not help the weaker consumer. These results distinguish evidence quality, artifact maintenance, and call-time scope instead of treating them as one effect.
       </p>
       <p>
-        On WorkBench Revisited, ExperienceCompiler leads seven textual and four executable baselines across all three evaluated consumers at 71.6%, 80.3%, and 78.3% task accuracy while cutting cross-model mismatched calls roughly in half. On &tau;&sup2;-bench retail, compiling the same verified trajectories raises DeepSeek-V4-Flash from 63.3% with matched raw code to 82.5% and cuts silent wrong writes from 46 to 13 of 120 trials.
+        On WorkBench Revisited, instance-derived routing over frozen EC-Full and EC-Code logs reaches 84.9% and 81.3% on Qwen3-480B and Qwen2.5-72B, 9.8 and 9.7 points above ASI, the strongest of 11 external baselines. This is deterministic post-hoc branch selection, not a trained router. On &tau;&sup2;-bench retail, runtime guards raise DeepSeek-V4-Flash database success from 68.3% to 78.3% and reduce false success claims from 45 to 20 of 120 trials. Compilation matches raw verified code accuracy while reducing completion tokens by 38.5% to 72.5%; it does not reduce measured dollar spend.
       </p>
     </div>
   </section>
@@ -479,13 +479,13 @@
   <section id="method">
     <h2>Method Overview</h2>
     <p>
-      Rather than discarding solved trajectories once a function is synthesized, ExperienceCompiler keeps verified experience instances linked to every artifact as persistent regression fixtures. Every candidate artifact and every subsequent revision must satisfy contract checks and pass deterministic replay across all accumulated instances in its task family before publication between batches.
+      ExperienceCompiler stores each successful request with its initial workspace, executed trace, and evaluator-accepted final state. Compiled tools remain linked to those verified instances: admission and revision require full-family replay, while call-time applicability checks prevent silent use outside the evidence-supported scope.
     </p>
 
     <div class="fig-block">
-      <img src="assets/fig_substrate.png" alt="ExperienceCompiler dual-store architecture and family-wide replay gate">
+      <img src="assets/framework.png" alt="Current ExperienceCompiler framework linking task execution, verified instances, artifact compilation, and call-time applicability">
       <div class="fig-caption">
-        <strong>Figure 1: Verified instance store and replay-gated artifact lifecycle.</strong> Solved trajectories are stored with deterministic workspace snapshots and post-state verifiers. Candidate synthesis and inter-batch revisions are published only when they preserve backward-compatible signatures and pass full family replay.
+        <strong>Current framework.</strong> Successful executions become linked experience instances; compiled artifacts pass family-wide replay before release, and retrieved tools are scoped at call time.
       </div>
     </div>
 
@@ -511,159 +511,37 @@
       <div class="pillar-card">
         <h3>4. Call-Time Contract Scoping</h3>
         <p>
-          Compact contract statements and selective on-demand inspection prevent prompt distraction on structured tool interfaces and cut cross-model mismatched calls roughly in half.
+          Evidence-derived applicability cues and runtime guards reduce mismatched calls; out-of-scope requests can fall back to primitive tools.
         </p>
       </div>
     </div>
 
     <div class="fig-block">
-      <img src="assets/fig_interfaces.png" alt="Controlled representation projection from the same verified store">
+        <img src="assets/fig_case.png" alt="Calendar artifact revision with replayed instances, guarded branch, and an out-of-scope sibling task">
       <div class="fig-caption">
-        <strong>Figure 2: Controlled representation projection.</strong> All compared conditions draw from the exact same verified instance store, isolating compiled, replay-gated interfaces from raw precedent retrieval.
+        <strong>Revision case study.</strong> A new calendar variant adds optional parameters, then the revised artifact is replayed against all linked instances; an out-of-scope task is routed to a different artifact.
       </div>
     </div>
   </section>
 
   <section id="results">
-    <h2>Experimental Results</h2>
-
-    <h3>WorkBench Revisited (Single-Turn CSV Synthesis, 276 Test Tasks &times; 3 Seeds)</h3>
-    <p>
-      Across one same-model consumer and two cross-model consumers, ExperienceCompiler (`EC-Full`) leads all seven textual baselines (`Dynamic Cheatsheet`, `AWM`, `ExpeL`, `ReasoningBank`, `Mem0`, `Voyager`, `Precedent-Text`) and four executable baselines (`TroVE`, `SkillWeaver`, `Alita-G`, `CRAFT`, `ASI`), with 32 of 33 external baseline paired bootstrap confidence intervals excluding zero.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Condition / Baseline</th>
-            <th>V4 &rarr; V4-Flash</th>
-            <th>GLM-5.3 &rarr; Qwen3-480B</th>
-            <th>GLM-5.3 &rarr; Qwen2.5-72B</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Zero-Shot (`C0`)</td>
-            <td>35.7%</td>
-            <td>22.9%</td>
-            <td>9.1%</td>
-          </tr>
-          <tr>
-            <td>Precedent-Text (`C1`)</td>
-            <td>60.1%</td>
-            <td>68.0%</td>
-            <td>61.1%</td>
-          </tr>
-          <tr>
-            <td>Voyager</td>
-            <td>64.4%</td>
-            <td>69.6%</td>
-            <td>65.2%</td>
-          </tr>
-          <tr>
-            <td>CRAFT</td>
-            <td>68.8%</td>
-            <td>72.8%</td>
-            <td>68.4%</td>
-          </tr>
-          <tr>
-            <td>ASI</td>
-            <td>65.9%</td>
-            <td>75.1%</td>
-            <td>71.6%</td>
-          </tr>
-          <tr class="ours">
-            <td>ExperienceCompiler (`EC-Full`)</td>
-            <td>71.6% <span class="badge-gain">+35.9</span></td>
-            <td>80.3% <span class="badge-gain">+57.4</span></td>
-            <td>78.3% <span class="badge-gain">+69.2</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="fig-block">
-      <img src="assets/fig_utilization.png" alt="Experience match and execution mismatch decomposition">
-      <div class="fig-caption">
-        <strong>Figure 3: Experience utilization vs. mismatched calls.</strong> Cross-model consumers (`Qwen3-480B`, `Qwen2.5-72B`) incur 19% to 32% mismatched calls under external library baselines, compared with 7% to 13% under ExperienceCompiler.
-      </div>
-    </div>
-
-    <h3>&tau;&sup2;-bench Retail (Multi-Turn Database Tool Calling, 40 Test Tasks &times; 3 Seeds)</h3>
-    <p>
-      In multi-turn retail support where updates couple state across records, text and raw code exemplars yield 60.0% and 63.3%, and ungated synthesis reaches 67.5%. Replay-gated compilation (`EC-Full`) rises to 82.5% under neutral prompting and 86.7% under `GLM-5.3` library transfer, reducing silent wrong-write runs from 46 to between 12 and 18 out of 120 trials.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Representation Projection</th>
-            <th>V4-Flash Accuracy</th>
-            <th>Silent Wrong Writes (/ 120)</th>
-            <th>GLM-5.3 &rarr; Qwen2.5-72B</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Zero-Shot</td>
-            <td>57.5%</td>
-            <td>46</td>
-            <td>22.5%</td>
-          </tr>
-          <tr>
-            <td>Precedent-Text (same verified store)</td>
-            <td>60.0%</td>
-            <td>41</td>
-            <td>26.7%</td>
-          </tr>
-          <tr>
-            <td>Raw Instance Code (`EC-InstCode`)</td>
-            <td>63.3%</td>
-            <td>39</td>
-            <td>28.3%</td>
-          </tr>
-          <tr>
-            <td>Ungated Artifacts (`EC-Ungated`)</td>
-            <td>67.5%</td>
-            <td>33</td>
-            <td>30.8%</td>
-          </tr>
-          <tr class="ours">
-            <td>Replay-Gated Artifacts (`EC-Full`, neutral)</td>
-            <td>82.5% <span class="badge-gain">+25.0</span></td>
-            <td>18</td>
-            <td>40.8% <span class="badge-gain">+18.3</span></td>
-          </tr>
-          <tr class="ours">
-            <td>`EC-NoPrecedent` (compiled artifacts only)</td>
-            <td>85.0% <span class="badge-gain">+27.5</span></td>
-            <td>14</td>
-            <td>41.7% <span class="badge-gain">+19.2</span></td>
-          </tr>
-          <tr class="ours">
-            <td>`EC-Full` (`GLM-5.3` library &rarr; `V4-Flash`)</td>
-            <td>86.7% <span class="badge-gain">+29.2</span></td>
-            <td>12</td>
-            <td>-</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="two-col">
-      <div class="fig-block" style="margin:0;">
-        <img src="assets/fig_tau2_families.png" alt="tau2-bench family gains and silent wrong-write reduction">
-        <div class="fig-caption">
-          <strong>Figure 4: Family-level gains on &tau;&sup2;-bench retail.</strong> Multi-write exchange and modification workflows benefit most from replay-verified preconditions.
-        </div>
-      </div>
-      <div class="fig-block" style="margin:0;">
-        <img src="assets/fig_orders_ci.png" alt="Task arrival order sensitivity across independent builds">
-        <div class="fig-caption">
-          <strong>Figure 5: Multi-order build sensitivity.</strong> Across three independent arrival orders, offline compilation followed by frozen online inference stays well above zero-shot and raw precedents.
-        </div>
-      </div>
-    </div>
+    <h2>Results with protocol boundaries</h2>
+    <h3>WorkBench Revisited · 276 test tasks × 3 seeds</h3>
+    <p>Each condition uses 276 held-out tasks × 3 seeds (828 trials); the task library is frozen during testing. Routed results are deterministic post-hoc selection between recorded EC-Full and EC-Code branches using evidence membership, not a trained router.</p>
+    <div class="table-wrap"><table><thead><tr><th>Condition</th><th>V4 → V4</th><th>GLM-5.3 → Qwen3-480B</th><th>GLM-5.3 → Qwen2.5-72B</th></tr></thead><tbody>
+      <tr><td>Zero-shot</td><td>35.7%</td><td>22.9%</td><td>9.1%</td></tr>
+      <tr><td>EC-Code</td><td>70.0%</td><td>80.4%</td><td>78.1%</td></tr>
+      <tr><td>EC-Full</td><td>71.6%</td><td>80.3%</td><td>78.3%</td></tr>
+      <tr class="ours"><td>Routed (post-hoc)</td><td>71.7%</td><td>84.9%</td><td>81.3%</td></tr>
+      <tr><td>Strongest external (ASI)</td><td>65.3%</td><td>75.1%</td><td>71.6%</td></tr>
+      <tr><td>CRAFT (execution-checked)</td><td>72.1%</td><td>68.4%</td><td>54.2%</td></tr>
+    </tbody></table></div>
+    <div class="fig-block"><img src="assets/fig_methods_pareto.png" alt="Success rate and completion-token trade-offs across representation conditions and consumers"><div class="fig-caption"><strong>Success and output length.</strong> Compilation matches raw verified code accuracy while reducing consumer completion tokens by 38.5%, 64.8%, and 72.5% across the three consumers. Total dollar spend remains higher than EC-Code.</div></div>
+    <div class="fig-block"><img src="assets/fig4_evolution_batches.png" alt="Instance replay pass rate during incremental revision and task success across batches"><div class="fig-caption"><strong>Revision under accumulated evidence.</strong> Across revised GLM clusters, incremental revision replays 47/47 linked instances, compared with 30/47 under matched-budget one-shot recompilation. V4: 29/29 versus 12/29.</div></div>
+    <h3>&tau;²-bench retail · 40 test tasks × 3 seeds</h3>
+    <p>With 11 primitive tools and turn-1 visible retrieval, runtime guards plus deterministic evidence routing raise DeepSeek-V4-Flash database success from 55.8% (11-tool zero-shot) and 68.3% (EC-Full) to 78.3%, reducing false success claims from 45 to 20 of 120 trials. On Qwen2.5-72B, routed reaches 34.2% versus 26.7% zero-shot; the confidence interval for that gain crosses zero.</p>
+    <div class="fig-block"><img src="assets/fig2_mismatch_mechanism.png" alt="Current mismatch mechanism and ablation results"><div class="fig-caption"><strong>Applicability matters.</strong> Evidence-linked scope cues and runtime guards address silent mismatches that may not raise execution errors.</div></div>
+    <p class="fig-caption">WorkBench routed scores are post-hoc selection over recorded branches. Retail figures use the clean_v2 no-leakage protocol. Results are task- and consumer-specific; compilation does not improve accuracy uniformly.</p>
   </section>
 
   <section id="artifacts">

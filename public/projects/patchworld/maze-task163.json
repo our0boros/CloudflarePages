@@ -1,0 +1,2410 @@
+{
+ "env": "maze",
+ "task_idx": 163,
+ "task_id": "maze-test-2026115700",
+ "seed": 2026115700,
+ "grid": [
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ ],
+ "start": [
+  3,
+  1
+ ],
+ "goal": [
+  1,
+  11
+ ],
+ "bfs_distance": 12,
+ "layout_sha256": "23e7a7900dd4c30ce686aa60bd807456debf5dd3659fd28f3aa09d9c1d92354b",
+ "transitions": 12,
+ "steps": [
+  {
+   "i": 0,
+   "action": null,
+   "observation": "You are in a maze. Your goal is to reach the exit goal position in as few steps as possible.\nValid actions are: move up, move down, move left, move right.\nThe goal is at position 1, 11. Your current position is at position 3, 1. There are walls to your right, to your left.",
+   "belief": {
+    "agent_x": 3,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "right"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ]
+    },
+    "visited_cells": [
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": null,
+   "truth": null,
+   "signals": null,
+   "pos": [
+    3,
+    1
+   ]
+  },
+  {
+   "i": 1,
+   "action": "move up",
+   "observation": "You are in a maze. Your goal is to reach the exit goal position in as few steps as possible.\nValid actions are: move up, move down, move left, move right.\nThe goal is at position 1, 11. Your current position is at position 3, 1. There are walls to your right, to your left.",
+   "belief_before": {
+    "agent_x": 3,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "right"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ]
+    },
+    "visited_cells": [
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 2, 1. There are walls to your left, to your right.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 2, 1. There are walls to your right, to your left.",
+   "exact": false,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.0833,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 2,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "right"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ]
+    },
+    "visited_cells": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    2,
+    1
+   ]
+  },
+  {
+   "i": 2,
+   "action": "move up",
+   "observation": "The goal is at position 1, 11. Your current position is at position 2, 1. There are walls to your right, to your left.",
+   "belief_before": {
+    "agent_x": 2,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "right"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ]
+    },
+    "visited_cells": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 1. There are walls to your left, to your right.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 1. There are walls to your left, above you.",
+   "exact": false,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.0909,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    1
+   ]
+  },
+  {
+   "i": 3,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 1. There are walls to your left, above you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 1,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "left",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 2. There are walls above you, to your left.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 2. There are walls above you, below you.",
+   "exact": false,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.1,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 2,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 2. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 2,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 3. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 3. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.1111,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 3,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    3
+   ]
+  },
+  {
+   "i": 5,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 3. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 3,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 4. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 4. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.125,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 4,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    4
+   ]
+  },
+  {
+   "i": 6,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 4. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 4,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 5. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 5. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.1429,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 5,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    5
+   ]
+  },
+  {
+   "i": 7,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 5. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 5,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 6. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 6. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.1667,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 6,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    6
+   ]
+  },
+  {
+   "i": 8,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 6. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 6,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 7. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 7. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.2,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 7,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    7
+   ]
+  },
+  {
+   "i": 9,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 7. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 7,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 8. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 8. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.25,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 8,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    8
+   ]
+  },
+  {
+   "i": 10,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 8. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 8,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 9. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 9. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.3333,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 9,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ],
+     "1,9": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    9
+   ]
+  },
+  {
+   "i": 11,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 9. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 9,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ],
+     "1,9": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "The goal is at position 1, 11. Your current position is at position 1, 10. There are walls above you, below you.",
+   "truth": "The goal is at position 1, 11. Your current position is at position 1, 10. There are walls above you, below you.",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.5,
+    "epistemic_uncertainty": 0.2
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 10,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ],
+     "1,9": [
+      "down",
+      "up"
+     ],
+     "1,10": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    10
+   ]
+  },
+  {
+   "i": 12,
+   "action": "move right",
+   "observation": "The goal is at position 1, 11. Your current position is at position 1, 10. There are walls above you, below you.",
+   "belief_before": {
+    "agent_x": 1,
+    "agent_y": 10,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": null,
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ],
+     "1,9": [
+      "down",
+      "up"
+     ],
+     "1,10": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "prediction": "Success",
+   "truth": "Success",
+   "exact": true,
+   "precondition": {
+    "ok": true,
+    "reason": ""
+   },
+   "signals": {
+    "reward": 1.0,
+    "done": 1.0,
+    "goal_progress": 0.0,
+    "epistemic_uncertainty": 0.0
+   },
+   "belief": {
+    "agent_x": 1,
+    "agent_y": 11,
+    "goal_x": 1,
+    "goal_y": 11,
+    "local_walls": [
+     "down",
+     "up"
+    ],
+    "status": "success",
+    "wall_map": {
+     "3,1": [
+      "left",
+      "right"
+     ],
+     "2,1": [
+      "left",
+      "right"
+     ],
+     "1,1": [
+      "left",
+      "up"
+     ],
+     "1,2": [
+      "down",
+      "up"
+     ],
+     "1,3": [
+      "down",
+      "up"
+     ],
+     "1,4": [
+      "down",
+      "up"
+     ],
+     "1,5": [
+      "down",
+      "up"
+     ],
+     "1,6": [
+      "down",
+      "up"
+     ],
+     "1,7": [
+      "down",
+      "up"
+     ],
+     "1,8": [
+      "down",
+      "up"
+     ],
+     "1,9": [
+      "down",
+      "up"
+     ],
+     "1,10": [
+      "down",
+      "up"
+     ]
+    },
+    "visited_cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "known_entities": [],
+    "latent_variables": {},
+    "mission": "reach the exit goal position",
+    "valid_actions": [
+     "move up",
+     "move down",
+     "move left",
+     "move right"
+    ]
+   },
+   "pos": [
+    1,
+    11
+   ]
+  }
+ ]
+}

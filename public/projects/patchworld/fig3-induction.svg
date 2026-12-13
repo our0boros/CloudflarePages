@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="224pt" viewBox="0 0 504 224">
+<title>PatchWorld Framework: Contrastive Mining, Staged Synthesis, CEGIS Repair and Selection Gating, and Held-Out Evaluation</title>
+<defs>
+  <g id="icon-logs" stroke="#334155" stroke-width="0.9" fill="#FFFFFF">
+    <rect x="-8" y="-7" width="14" height="11" rx="1.2" fill="#E2E8F0"/>
+    <rect x="-5.5" y="-4.5" width="14" height="11" rx="1.2" fill="#F8FAFC"/>
+    <rect x="-3" y="-2" width="14" height="11" rx="1.2" fill="#FFFFFF"/>
+    <line x1="-0.5" y1="1.2" x2="8.5" y2="1.2" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="-0.5" y1="3.8" x2="7.0" y2="3.8" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="-0.5" y1="6.4" x2="8.0" y2="6.4" stroke="#64748B" stroke-width="0.8"/>
+  </g>
+  <g id="icon-shield">
+    <path d="M 0 -6.5 L 5.5 -4.2 V 0.8 C 5.5 4.2 2.8 6.4 0 7.4 C -2.8 6.4 -5.5 4.2 -5.5 0.8 V -4.2 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="0.8"/>
+    <path d="M -2.2 0.2 L -0.6 1.9 L 2.5 -1.6" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="icon-ok">
+    <circle cx="0" cy="0" r="4.5" fill="#1D4ED8"/>
+    <path d="M-2.0 0.1 L-0.5 1.7 L2.3 -1.7" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="icon-target">
+    <circle cx="0" cy="0" r="6" fill="none" stroke="#334155" stroke-width="1.1"/>
+    <circle cx="0" cy="0" r="3.4" fill="none" stroke="#334155" stroke-width="1.0"/>
+    <circle cx="0" cy="0" r="1.4" fill="#334155"/>
+  </g>
+  <g id="icon-chain" stroke="#334155" stroke-width="1.05" fill="#E2E8F0">
+    <circle cx="-5.5" cy="0" r="2.3"/>
+    <circle cx="0" cy="0" r="2.3"/>
+    <circle cx="5.5" cy="0" r="2.3"/>
+    <line x1="-3.2" y1="0" x2="-2.3" y2="0"/>
+    <line x1="2.3" y1="0" x2="3.2" y2="0"/>
+  </g>
+  <g id="icon-tree" stroke="#334155" stroke-width="1.0">
+    <line x1="0" y1="-4.5" x2="-4.8" y2="3.2"/>
+    <line x1="0" y1="-4.5" x2="0" y2="3.2"/>
+    <line x1="0" y1="-4.5" x2="4.8" y2="3.2"/>
+    <circle cx="0" cy="-4.5" r="2.0" fill="#334155"/>
+    <circle cx="-4.8" cy="3.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="0" cy="3.5" r="1.8" fill="#64748B"/>
+    <circle cx="4.8" cy="3.5" r="1.8" fill="#FFFFFF"/>
+  </g>
+</defs>
+<rect width="504" height="224" fill="#FFFFFF"/>
+<rect x="4" y="4" width="217" height="15" rx="3.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/>
+<text x="12" y="14" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E293B">Split 1: H<tspan dy="1.5" font-size="5.8">train</tspan><tspan dy="-1.5" font-weight="normal" fill="#475569">  (Mining &amp; 3-Stage Initial Synthesis)</tspan></text>
+<rect x="231" y="4" width="79" height="15" rx="3.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/>
+<text x="238" y="14" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E293B">Split 2: H<tspan dy="1.5" font-size="5.8">repair</tspan></text>
+<rect x="313" y="4" width="74" height="15" rx="3.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/>
+<text x="320" y="14" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E293B">Split 3: H<tspan dy="1.5" font-size="5.8">select</tspan></text>
+<rect x="401" y="4" width="99" height="15" rx="3.5" fill="#334155"/>
+<text x="413.0" y="14" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#FFFFFF">Split 4: H<tspan dy="1.5" font-size="5.6">test</tspan><tspan dy="-1.5" font-weight="normal"> (Held-Out)</tspan></text>
+<rect x="4" y="24" width="94" height="195" rx="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M 4 29.5 A 5.5 5.5 0 0 1 9.5 24 H 92.5 A 5.5 5.5 0 0 1 98 29.5 V 42 H 4 Z" fill="#1E3A8A"/>
+<text x="51" y="35.8" text-anchor="middle" font-family="Helvetica" font-size="7.7" font-weight="bold" fill="#FFFFFF">1. Contrastive Mining</text>
+<rect x="10" y="48" width="82" height="31" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.85"/>
+<use xlink:href="#icon-logs" transform="translate(21 63) scale(0.85)"/>
+<text x="35" y="58.5" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E293B">Passive Logs</text>
+<text x="35" y="69" font-family="Helvetica" font-size="6.9" fill="#475569">(o<tspan dy="1.3" font-size="5.5">t</tspan><tspan dy="-1.3">, a</tspan><tspan dy="1.3" font-size="5.5">t</tspan><tspan dy="-1.3">, r, d, o</tspan><tspan dy="1.3" font-size="5.5">t+1</tspan><tspan dy="-1.3">)</tspan></text>
+<line x1="51.0" y1="79.0" x2="51.0" y2="87.0" stroke="#475569" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="51.0,91.0 48.7,86.2 53.3,86.2" fill="#475569"/>
+<rect x="10" y="92" width="82" height="72" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="51" y="102" text-anchor="middle" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E293B">Pool (α × κ) · Alg. 1</text>
+<rect x="14" y="107" width="35" height="23" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="31.5" y="116.6" text-anchor="middle" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#1E293B">Changed</text>
+<circle cx="24.0" cy="124.0" r="2.0" fill="#1E40AF"/>
+<circle cx="31.5" cy="124.0" r="2.0" fill="#1E40AF"/>
+<circle cx="39.0" cy="124.0" r="2.0" fill="#1E40AF"/>
+<rect x="53" y="107" width="35" height="23" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="70.5" y="116.6" text-anchor="middle" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#1E293B">Blocked</text>
+<circle cx="63.0" cy="124.0" r="2.0" fill="#C2410C"/>
+<circle cx="70.5" cy="124.0" r="2.0" fill="#C2410C"/>
+<circle cx="78.0" cy="124.0" r="2.0" fill="#C2410C"/>
+<rect x="14" y="134" width="35" height="23" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="31.5" y="143.6" text-anchor="middle" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#1E293B">Query</text>
+<circle cx="24.0" cy="151.0" r="2.0" fill="#64748B"/>
+<circle cx="31.5" cy="151.0" r="2.0" fill="#64748B"/>
+<circle cx="39.0" cy="151.0" r="2.0" fill="#64748B"/>
+<rect x="53" y="134" width="35" height="23" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="70.5" y="143.6" text-anchor="middle" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#1E293B">Terminal</text>
+<circle cx="63.0" cy="151.0" r="2.0" fill="#334155"/>
+<circle cx="70.5" cy="151.0" r="2.0" fill="#334155"/>
+<circle cx="78.0" cy="151.0" r="2.0" fill="#334155"/>
+<line x1="51.0" y1="164.0" x2="51.0" y2="172.0" stroke="#475569" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="51.0,176.0 48.7,171.2 53.3,171.2" fill="#475569"/>
+<text x="55" y="172.8" font-family="Helvetica" font-size="6.8" fill="#475569">round-robin</text>
+<rect x="10" y="177" width="82" height="35" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1"/>
+<text x="20.2" y="188" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E293B">Balanced Set D<tspan dy="1.5" font-size="5.6">con</tspan></text>
+<circle cx="17.0" cy="197.2" r="2.3" fill="#1E40AF"/>
+<circle cx="26.5" cy="197.2" r="2.3" fill="#C2410C"/>
+<circle cx="36.0" cy="197.2" r="2.3" fill="#64748B"/>
+<circle cx="45.5" cy="197.2" r="2.3" fill="#334155"/>
+<circle cx="55.0" cy="197.2" r="2.3" fill="#1E40AF"/>
+<circle cx="64.5" cy="197.2" r="2.3" fill="#C2410C"/>
+<circle cx="74.0" cy="197.2" r="2.3" fill="#64748B"/>
+<circle cx="83.5" cy="197.2" r="2.3" fill="#334155"/>
+<text x="51" y="208.8" text-anchor="middle" font-family="Helvetica" font-size="6.9" fill="#475569">Productive + blocked</text>
+<line x1="98.0" y1="122.0" x2="103.4" y2="122.0" stroke="#334155" stroke-width="1.35" stroke-linecap="round"/>
+<polygon points="108.0,122.0 102.6,119.3 102.6,124.7" fill="#334155"/>
+<rect x="109" y="24" width="112" height="195" rx="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M 109 29.5 A 5.5 5.5 0 0 1 114.5 24 H 215.5 A 5.5 5.5 0 0 1 221 29.5 V 42 H 109 Z" fill="#1E3A8A"/>
+<text x="165" y="35.8" text-anchor="middle" font-family="Helvetica" font-size="7.7" font-weight="bold" fill="#FFFFFF">2. Staged Synthesis</text>
+<rect x="115" y="48" width="100" height="26" rx="3.8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+<text x="119" y="58" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E3A8A">Stage 1: Parser Gate</text>
+<text x="119" y="68.8" font-family="Helvetica" font-size="6.9" fill="#334155">Dynamic-entity recall</text>
+<line x1="165.0" y1="74.0" x2="165.0" y2="79.2" stroke="#1D4ED8" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="165.0,83.0 162.8,78.4 167.2,78.4" fill="#1D4ED8"/>
+<rect x="115" y="84" width="100" height="26" rx="3.8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+<text x="119" y="94" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E3A8A">Stage 2: Empirical Diffs</text>
+<text x="119" y="104.8" font-family="Helvetica" font-size="6.9" fill="#334155">State diffs per verb</text>
+<line x1="165.0" y1="110.0" x2="165.0" y2="115.2" stroke="#1D4ED8" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="165.0,119.0 162.8,114.4 167.2,114.4" fill="#1D4ED8"/>
+<rect x="115" y="120" width="100" height="27" rx="3.8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+<text x="119" y="130" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E3A8A">Stage 3: Rules &amp; Guards</text>
+<text x="119" y="141" font-family="Helvetica" font-size="6.9" fill="#334155">Guards ψ<tspan dy="1.3" font-size="5.5">c</tspan><tspan dy="-1.3">, f</tspan><tspan dy="1.3" font-size="5.5">c</tspan><tspan dy="-1.3">, η</tspan><tspan dy="1.3" font-size="5.5">c</tspan><tspan dy="-1.3"> + AST</tspan></text>
+<line x1="165.0" y1="147.0" x2="165.0" y2="152.0" stroke="#1D4ED8" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="165.0,156.0 162.7,151.2 167.3,151.2" fill="#1D4ED8"/>
+<rect x="115" y="157" width="100" height="55" rx="4" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.15"/>
+<rect x="115" y="157" width="100" height="14" rx="4" fill="#DBEAFE"/>
+<text x="119" y="166.5" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E3A8A">BaseWorldModel c<tspan dy="1.4" font-size="5.6">0</tspan><tspan dy="-1.4" font-weight="normal"> (.py)</tspan></text>
+<text x="118" y="178.2" font-family="Courier" font-size="6.8" fill="#1E293B">correct_belief</text>
+<text x="202" y="178.2" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E40AF">g<tspan dy="1.2" font-size="5.5">c</tspan></text>
+<text x="118" y="185.6" font-family="Courier" font-size="6.8" fill="#1E293B">check_precondition</text>
+<text x="202" y="185.6" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E40AF">ψ<tspan dy="1.2" font-size="5.5">c</tspan></text>
+<text x="118" y="193.0" font-family="Courier" font-size="6.8" fill="#1E293B">predict_belief</text>
+<text x="202" y="193.0" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E40AF">f<tspan dy="1.2" font-size="5.5">c</tspan></text>
+<text x="118" y="200.4" font-family="Courier" font-size="6.8" fill="#1E293B">predict_signals</text>
+<text x="202" y="200.4" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E40AF">η<tspan dy="1.2" font-size="5.5">c</tspan></text>
+<text x="118" y="207.8" font-family="Courier" font-size="6.8" fill="#1E293B">readout_observation</text>
+<text x="202" y="207.8" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E40AF">ρ<tspan dy="1.2" font-size="5.5">c</tspan></text>
+<line x1="221.0" y1="122.0" x2="225.4" y2="122.0" stroke="#334155" stroke-width="1.35" stroke-linecap="round"/>
+<polygon points="230.0,122.0 224.6,119.3 224.6,124.7" fill="#334155"/>
+<rect x="231" y="24" width="156" height="195" rx="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M 231 29.5 A 5.5 5.5 0 0 1 236.5 24 H 381.5 A 5.5 5.5 0 0 1 387 29.5 V 42 H 231 Z" fill="#1E3A8A"/>
+<text x="309" y="35.8" text-anchor="middle" font-family="Helvetica" font-size="7.7" font-weight="bold" fill="#FFFFFF">3. CEGIS Repair &amp; Selection Gate</text>
+<rect x="237" y="47" width="144" height="101" rx="4.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.95"/>
+<text x="241" y="56.8" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">Replay Repair on H<tspan dy="1.4" font-size="5.6">repair</tspan><tspan dy="-1.4" font-weight="normal" fill="#64748B"> (Alg. 2, R=6)</tspan></text>
+<rect x="242" y="62" width="60" height="27" rx="3.5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+<text x="272" y="73" text-anchor="middle" font-family="Helvetica" font-size="7.1" font-weight="bold" fill="#1E3A8A">Replay c</text>
+<text x="272" y="83.5" text-anchor="middle" font-family="Helvetica" font-size="6.9" fill="#475569">Eqs. (1)–(4)</text>
+<line x1="302.0" y1="75.5" x2="310.2" y2="75.5" stroke="#1D4ED8" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="314.0,75.5 309.4,73.3 309.4,77.7" fill="#1D4ED8"/>
+<rect x="315" y="62" width="61" height="31" rx="3.5" fill="#FFF7ED" stroke="#C2410C" stroke-width="0.9"/>
+<text x="345.5" y="71.5" text-anchor="middle" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#9A3412">Violations E</text>
+<rect x="317.5" y="74" width="27" height="8" rx="2" fill="#FFEDD5"/>
+<text x="331.0" y="80.2" text-anchor="middle" font-family="Helvetica" font-size="6.7" font-weight="bold" fill="#9A3412">Exec</text>
+<rect x="346.5" y="74" width="27" height="8" rx="2" fill="#FFEDD5"/>
+<text x="360.0" y="80.2" text-anchor="middle" font-family="Helvetica" font-size="6.7" font-weight="bold" fill="#9A3412">Parse</text>
+<rect x="317.5" y="83" width="27" height="8" rx="2" fill="#FFEDD5"/>
+<text x="331.0" y="89.2" text-anchor="middle" font-family="Helvetica" font-size="6.7" font-weight="bold" fill="#9A3412">Guard</text>
+<rect x="346.5" y="83" width="27" height="8" rx="2" fill="#FFEDD5"/>
+<text x="360.0" y="89.2" text-anchor="middle" font-family="Helvetica" font-size="6.7" font-weight="bold" fill="#9A3412">Drift</text>
+<line x1="345.5" y1="93.0" x2="345.5" y2="104.2" stroke="#C2410C" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="345.5,108.0 343.3,103.4 347.7,103.4" fill="#C2410C"/>
+<rect x="315" y="109" width="61" height="32" rx="3.5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+<text x="345.5" y="119.2" text-anchor="middle" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">LLM Repair</text>
+<text x="345.5" y="128.8" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#475569">Rank &amp; sample</text>
+<text x="345.5" y="137.5" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#475569">B=2 diffs</text>
+<line x1="315.0" y1="125.0" x2="306.8" y2="125.0" stroke="#1D4ED8" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="303.0,125.0 307.6,122.8 307.6,127.2" fill="#1D4ED8"/>
+<rect x="242" y="109" width="60" height="32" rx="3.5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="0.95"/>
+<use xlink:href="#icon-ok" transform="translate(249 118) scale(0.75)"/>
+<text x="255" y="120.5" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">Score Gate</text>
+<text x="272" y="130" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#1E293B">(Score, |E|) ↓</text>
+<text x="272" y="138.2" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#475569">patience p=2</text>
+<line x1="272.0" y1="109.0" x2="272.0" y2="93.8" stroke="#1D4ED8" stroke-width="1.15" stroke-linecap="round"/>
+<polygon points="272.0,90.0 269.8,94.6 274.2,94.6" fill="#1D4ED8"/>
+<line x1="309.0" y1="148.0" x2="309.0" y2="154.0" stroke="#1D4ED8" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="309.0,158.0 306.7,153.2 311.3,153.2" fill="#1D4ED8"/>
+<rect x="237.0" y="159.0" width="144.0" height="54.0" rx="4.5" fill="#EFF6FF" stroke="none"/>
+<path d="M 241.5 159.0 L 245.0 159.0 M 247.4 159.0 L 250.9 159.0 M 253.3 159.0 L 256.8 159.0 M 259.2 159.0 L 262.7 159.0 M 265.1 159.0 L 268.6 159.0 M 271.0 159.0 L 274.5 159.0 M 276.9 159.0 L 280.4 159.0 M 282.8 159.0 L 286.3 159.0 M 288.7 159.0 L 292.2 159.0 M 294.6 159.0 L 298.1 159.0 M 300.5 159.0 L 304.0 159.0 M 306.4 159.0 L 309.9 159.0 M 312.3 159.0 L 315.8 159.0 M 318.2 159.0 L 321.7 159.0 M 324.1 159.0 L 327.6 159.0 M 330.0 159.0 L 333.5 159.0 M 335.9 159.0 L 339.4 159.0 M 341.8 159.0 L 345.3 159.0 M 347.7 159.0 L 351.2 159.0 M 353.6 159.0 L 357.1 159.0 M 359.5 159.0 L 363.0 159.0 M 365.4 159.0 L 368.9 159.0 M 371.3 159.0 L 374.8 159.0" fill="none" stroke="#1D4ED8" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M 241.5 213.0 L 245.0 213.0 M 247.4 213.0 L 250.9 213.0 M 253.3 213.0 L 256.8 213.0 M 259.2 213.0 L 262.7 213.0 M 265.1 213.0 L 268.6 213.0 M 271.0 213.0 L 274.5 213.0 M 276.9 213.0 L 280.4 213.0 M 282.8 213.0 L 286.3 213.0 M 288.7 213.0 L 292.2 213.0 M 294.6 213.0 L 298.1 213.0 M 300.5 213.0 L 304.0 213.0 M 306.4 213.0 L 309.9 213.0 M 312.3 213.0 L 315.8 213.0 M 318.2 213.0 L 321.7 213.0 M 324.1 213.0 L 327.6 213.0 M 330.0 213.0 L 333.5 213.0 M 335.9 213.0 L 339.4 213.0 M 341.8 213.0 L 345.3 213.0 M 347.7 213.0 L 351.2 213.0 M 353.6 213.0 L 357.1 213.0 M 359.5 213.0 L 363.0 213.0 M 365.4 213.0 L 368.9 213.0 M 371.3 213.0 L 374.8 213.0" fill="none" stroke="#1D4ED8" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M 237.0 163.5 L 237.0 167.0 M 237.0 169.4 L 237.0 172.9 M 237.0 175.3 L 237.0 178.8 M 237.0 181.2 L 237.0 184.7 M 237.0 187.1 L 237.0 190.6 M 237.0 193.0 L 237.0 196.5 M 237.0 198.9 L 237.0 202.4 M 237.0 204.8 L 237.0 208.3" fill="none" stroke="#1D4ED8" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M 381.0 163.5 L 381.0 167.0 M 381.0 169.4 L 381.0 172.9 M 381.0 175.3 L 381.0 178.8 M 381.0 181.2 L 381.0 184.7 M 381.0 187.1 L 381.0 190.6 M 381.0 193.0 L 381.0 196.5 M 381.0 198.9 L 381.0 202.4 M 381.0 204.8 L 381.0 208.3" fill="none" stroke="#1D4ED8" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M 237.0 163.5 A 4.5 4.5 0 0 1 241.5 159.0 M 376.5 159.0 A 4.5 4.5 0 0 1 381.0 163.5 M 381.0 208.5 A 4.5 4.5 0 0 1 376.5 213.0 M 241.5 213.0 A 4.5 4.5 0 0 1 237.0 208.5" fill="none" stroke="#1D4ED8" stroke-width="1.0" stroke-linecap="round"/>
+<use xlink:href="#icon-shield" transform="translate(246 170.5) scale(0.85)"/>
+<text x="255" y="169.8" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">Residuals &amp; H<tspan dy="1.4" font-size="5.6">select</tspan><tspan dy="-1.4"> Gate</tspan></text>
+<text x="255" y="178.8" font-family="Helvetica" font-size="6.8" fill="#475569">Wraps core c (PW-Simple):</text>
+<rect x="242" y="183" width="64" height="25" rx="3" fill="#FFFFFF" stroke="#3B82F6" stroke-width="0.85"/>
+<text x="274" y="193" text-anchor="middle" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">PW-TextRes</text>
+<text x="274" y="203" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#475569">Train lookup</text>
+<rect x="311" y="183" width="65" height="25" rx="3" fill="#FFFFFF" stroke="#3B82F6" stroke-width="0.85"/>
+<text x="343.5" y="193" text-anchor="middle" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#1E3A8A">PW-BeliefExec</text>
+<text x="343.5" y="203" text-anchor="middle" font-family="Helvetica" font-size="6.8" fill="#475569">Patches + Δ</text>
+<path d="M 394.0 24.0 L 394.0 28.2 M 394.0 31.2 L 394.0 35.4 M 394.0 38.4 L 394.0 42.6 M 394.0 45.6 L 394.0 49.8 M 394.0 52.8 L 394.0 57.0 M 394.0 60.0 L 394.0 64.2 M 394.0 67.2 L 394.0 71.4 M 394.0 74.4 L 394.0 78.6 M 394.0 81.6 L 394.0 85.8 M 394.0 88.8 L 394.0 93.0 M 394.0 96.0 L 394.0 100.2 M 394.0 103.2 L 394.0 107.4 M 394.0 110.4 L 394.0 114.6 M 394.0 117.6 L 394.0 121.8 M 394.0 124.8 L 394.0 129.0 M 394.0 132.0 L 394.0 136.2 M 394.0 139.2 L 394.0 143.4 M 394.0 146.4 L 394.0 150.6 M 394.0 153.6 L 394.0 157.8 M 394.0 160.8 L 394.0 165.0 M 394.0 168.0 L 394.0 172.2 M 394.0 175.2 L 394.0 179.4 M 394.0 182.4 L 394.0 186.6 M 394.0 189.6 L 394.0 193.8 M 394.0 196.8 L 394.0 201.0 M 394.0 204.0 L 394.0 208.2 M 394.0 211.2 L 394.0 215.4 M 394.0 218.4 L 394.0 219.0" fill="none" stroke="#334155" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="387.0" y1="122.0" x2="395.4" y2="122.0" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="400.0,122.0 394.6,119.3 394.6,124.7" fill="#334155"/>
+<rect x="401" y="24" width="99" height="195" rx="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.05"/>
+<path d="M 401 29.5 A 5.5 5.5 0 0 1 406.5 24 H 494.5 A 5.5 5.5 0 0 1 500 29.5 V 42 H 401 Z" fill="#334155"/>
+<text x="450.5" y="35.8" text-anchor="middle" font-family="Helvetica" font-size="7.6" font-weight="bold" fill="#FFFFFF">4. Held-Out Tests</text>
+<rect x="407" y="47" width="87" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="450.5" y="57" text-anchor="middle" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#0F172A">Frozen · 0 Pred. LLM</text>
+<rect x="407" y="67" width="87" height="44" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+<use xlink:href="#icon-target" transform="translate(417.5 79) scale(0.85)"/>
+<text x="427" y="77.5" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#0F172A">RQ1: One-Step</text>
+<text x="427" y="86.5" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#334155">Fidelity</text>
+<text x="411" y="97.5" font-family="Helvetica" font-size="6.8" fill="#475569">Token F1, L2 Match,</text>
+<text x="411" y="106" font-family="Helvetica" font-size="6.8" fill="#475569">Action Top-1</text>
+<rect x="407" y="117" width="87" height="44" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+<use xlink:href="#icon-chain" transform="translate(417.5 129) scale(0.95)"/>
+<text x="428" y="127.5" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#0F172A">RQ2: Open-Loop</text>
+<text x="428" y="136.5" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#334155">Rollout F1</text>
+<text x="411" y="147.5" font-family="Helvetica" font-size="6.8" fill="#475569">k ∈ {1,2,3,5,8,10}</text>
+<text x="411" y="156" font-family="Helvetica" font-size="6.8" fill="#475569">no obs. correction</text>
+<rect x="407" y="167" width="87" height="46" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+<use xlink:href="#icon-tree" transform="translate(417.5 180) scale(0.95)"/>
+<text x="427" y="177.5" font-family="Helvetica" font-size="7.0" font-weight="bold" fill="#0F172A">RQ3: Closed-Loop</text>
+<text x="427" y="186.5" font-family="Helvetica" font-size="6.9" font-weight="bold" fill="#334155">Live Planning</text>
+<text x="411" y="197.5" font-family="Helvetica" font-size="6.8" fill="#475569">Precond + H=3 beam</text>
+<text x="411" y="206" font-family="Helvetica" font-size="6.8" fill="#475569">50 tasks × 10 envs</text>
+</svg>

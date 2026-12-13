@@ -1,0 +1,98 @@
+{
+ "task_idx": 163,
+ "after_actions": 4,
+ "belief": {
+  "pos": [
+   1,
+   3
+  ],
+  "walls": [
+   "down",
+   "up"
+  ],
+  "known_wall_cells": {
+   "3,1": [
+    "left",
+    "right"
+   ],
+   "2,1": [
+    "left",
+    "right"
+   ],
+   "1,1": [
+    "left",
+    "up"
+   ],
+   "1,2": [
+    "down",
+    "up"
+   ],
+   "1,3": [
+    "down",
+    "up"
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "action": "move up",
+   "pos": [
+    1,
+    3
+   ],
+   "noop": true,
+   "readout": "The goal is at position 1, 11. Your current position is at position 1, 3. There are walls above you, below you.",
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.0,
+    "epistemic_uncertainty": 0.2
+   }
+  },
+  {
+   "action": "move down",
+   "pos": [
+    1,
+    3
+   ],
+   "noop": true,
+   "readout": "The goal is at position 1, 11. Your current position is at position 1, 3. There are walls above you, below you.",
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.0,
+    "epistemic_uncertainty": 0.2
+   }
+  },
+  {
+   "action": "move left",
+   "pos": [
+    1,
+    2
+   ],
+   "noop": false,
+   "readout": "The goal is at position 1, 11. Your current position is at position 1, 2. There are walls above you, below you.",
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": -0.125,
+    "epistemic_uncertainty": 0.2
+   }
+  },
+  {
+   "action": "move right",
+   "pos": [
+    1,
+    4
+   ],
+   "noop": false,
+   "readout": "The goal is at position 1, 11. Your current position is at position 1, 4. There are walls above you, below you.",
+   "signals": {
+    "reward": 0.0,
+    "done": 0.0,
+    "goal_progress": 0.125,
+    "epistemic_uncertainty": 0.2
+   }
+  }
+ ]
+}

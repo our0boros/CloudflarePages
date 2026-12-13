@@ -70,20 +70,23 @@
           <h2>Research</h2>
 
           <div class="cv-item">
+            <div class="cv-when">2026 —<br>Manuscript</div>
+            <div class="cv-what">
+              <h3>MosaicPFN</h3>
+              <p class="sub">With Jiaxin Bai</p>
+              <p>Behavioral operator tables let a frozen prior-fitted network infer missing local mechanisms from partial traces and transfer them across layouts without target-domain gradient updates.</p>
+              <ul><li>Reverse induction: 0.4258 emission NLL vs. 0.8280 for the same-prior transformer.</li><li>Streaming peak allocation grows by 27.7 MB from T=24 to T=3,072.</li></ul>
+              <div class="links"><a href="/projects/mosaicpfn/">Project page</a><a href="/projects/mosaicpfn/MosaicPFN.pdf">Paper</a></div>
+            </div>
+          </div>
+
+          <div class="cv-item">
             <div class="cv-when">2026 —<br>Under review</div>
             <div class="cv-what">
               <h3>ExperienceCompiler</h3>
               <p class="sub">First author · with Jiaxin Bai</p>
-              <p>
-                Compiles evaluator-verified subtask traces into parameterized, provenance-linked artifacts that a
-                system can invoke, inspect, and revise. An artifact is admitted only after sandboxed replay and
-                evaluator checks; when the environment disagrees, the revision runs backwards through the trace.
-              </p>
-              <ul>
-                <li>72.1% on SpreadsheetBench-Verified.</li>
-                <li>Highest average partial credit on DA-Code, 0.539.</li>
-                <li>Frozen-registry transfer improves from 43.3% to 63.3%.</li>
-              </ul>
+              <p>Stores successful tasks as verified instances and keeps every compiled artifact linked to its evidence through family-wide replay, compatible revision, and call-time applicability checks.</p>
+              <ul><li>WorkBench cross-model routed accuracy: 84.9% and 81.3% (post-hoc evidence routing).</li><li>Retail database success rises from 68.3% to 78.3% with runtime guards.</li></ul>
               <div class="links"><a href="/projects/experiencecompiler/">Project page</a><a href="/projects/experiencecompiler/paper.pdf">Paper</a><a href="https://github.com/HKBU-KnowComp/ExperienceCompiler">Code</a></div>
             </div>
           </div>
@@ -93,51 +96,20 @@
             <div class="cv-what">
               <h3>PatchWorld</h3>
               <p class="sub">Co-author · with Jiaxin Bai et al.</p>
-              <p>
-                Gradient-free executable world models. Counterexample-guided code repair turns offline trajectories
-                into readable Python simulators — no learned transition network, no gradient step, and no LLM call
-                at prediction time.
-              </p>
-              <ul>
-                <li>7 AgentGym environments.</li>
-                <li>76.4% macro one-step-lookahead success with zero LLM calls.</li>
-              </ul>
-              <div class="links"><a href="/work/#patchworld">Overview</a></div>
+              <p>Gradient-free induction turns offline trajectories into inspectable Python world models; typed replay and counterexample-guided repair target prediction failures.</p>
+              <ul><li>0.795 macro Token F1 for Belief-Exec over 10 interfaces.</li><li>64.0% H=3 live success over 500 episodes, tied with PoE-World.</li></ul>
+              <div class="links"><a href="/projects/patchworld/">Project page</a><a href="/projects/patchworld/PatchWorld.pdf">Paper</a></div>
             </div>
           </div>
 
           <div class="cv-item">
-            <div class="cv-when">2026 —<br>Preprint</div>
-            <div class="cv-what">
-              <h3>MosaicPFN</h3>
-              <p class="sub">With Jiaxin Bai</p>
-              <p>
-                Portable operator tables for unfamiliar environments. A frozen prior-fitted backbone infers hidden
-                state, coupling edges, and module bindings from a short interaction log, without target-domain
-                fine-tuning.
-              </p>
-              <ul>
-                <li>18 environments, zero-shot.</li>
-                <li>19 ms per episode.</li>
-              </ul>
-              <div class="links"><a href="/projects/mosaicpfn/">Project page</a><a href="/projects/mosaicpfn/MosaicPFN.pdf">Paper</a><a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a></div>
-            </div>
-          </div>
-
-          <div class="cv-item">
-            <div class="cv-when">2026 —<br>CIBDA 2026<br>Accepted</div>
+            <div class="cv-when">2026 —<br>CIBDA 2026<br>Published</div>
             <div class="cv-what">
               <h3>MERO</h3>
               <p class="sub">Sole author · ACM</p>
-              <p>
-                Training-free multimodal retrieval by evolving the question instead of the weights. Frozen
-                Qwen3-VL-8B, prompt search, and a layer-selection strategy that does the heavy lifting.
-              </p>
-              <ul>
-                <li>0.697 NDCG@5 in 2.83 GPU-hours.</li>
-                <li>Above LoRA-tuned ColQwen3-8B at 0.670.</li>
-              </ul>
-              <div class="links"><a href="https://github.com/our0boros/MERO">Code</a></div>
+              <p>Training-free multimodal retrieval through information-content prompts, hidden-layer selection, and evolutionary reflection, with the vision-language model frozen.</p>
+              <ul><li>0.697 NDCG@5 in 2.83 GPU-hours on Qwen3-VL-8B.</li><li>Published LoRA-finetuned ColQwen3-8B comparator: 0.670.</li></ul>
+              <div class="links"><a href="/projects/mero/">Project page</a><a href="https://github.com/our0boros/MERO/tree/main">Code</a><a href="https://doi.org/10.1145/3813822.3813941">Paper · DOI</a></div>
             </div>
           </div>
 
@@ -202,10 +174,18 @@
           <h2>Publications &amp; manuscripts</h2>
 
           <div class="cv-item">
+            <div class="cv-when">2026</div>
+            <div class="cv-what">
+              <h3>MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling</h3>
+              <p class="sub">Hongjun Xu, Jiaxin Bai · manuscript, 2026 · <a href="/projects/mosaicpfn/">project page</a></p>
+            </div>
+          </div>
+
+          <div class="cv-item">
             <div class="cv-when">2027</div>
             <div class="cv-what">
               <h3>ExperienceCompiler: Grounding Agent Experience in Verified Instances</h3>
-              <p class="sub">Hongjun Xu, Jiaxin Bai · under review · first author</p>
+              <p class="sub">Hongjun Xu, Jiaxin Bai · under review · first author · <a href="/projects/experiencecompiler/">project page</a></p>
             </div>
           </div>
 
@@ -213,23 +193,15 @@
             <div class="cv-when">2027</div>
             <div class="cv-what">
               <h3>PatchWorld: Gradient-Free Optimization of Executable World Models</h3>
-              <p class="sub">Hongjun Xu, Jiaxin Bai, et al. · under review · co-author</p>
+              <p class="sub">Hongjun Xu, Jiaxin Bai, et al. · under review · co-author · <a href="/projects/patchworld/">project page</a></p>
             </div>
           </div>
 
           <div class="cv-item">
             <div class="cv-when">2026</div>
             <div class="cv-what">
-              <h3>MERO: Training-Free Multimodal Retrieval via Prompt Optimization</h3>
-              <p class="sub">Hongjun Xu · CIBDA 2026, ACM, accepted · sole author</p>
-            </div>
-          </div>
-
-          <div class="cv-item">
-            <div class="cv-when">2026</div>
-            <div class="cv-what">
-              <h3>Portable Operator Tables for Agent Environment Exploration</h3>
-              <p class="sub">Hongjun Xu, Jiaxin Bai · preprint</p>
+              <h3>Training-Free Multimodal Retrieval via Prompt Optimization</h3>
+              <p class="sub">Hongjun Xu · CIBDA 2026, ACM, pp. 721–729 · published · sole author · <a href="/projects/mero/">project page</a> · <a href="https://doi.org/10.1145/3813822.3813941">DOI</a></p>
             </div>
           </div>
 

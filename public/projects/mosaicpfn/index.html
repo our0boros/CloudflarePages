@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MosaicPFN: Portable Operator Tables for Agent Environment Modeling</title>
-  <meta name="description" content="MosaicPFN (Mechanism-Oriented System Analysis and In-Context Composition): a Prior-Data Fitted Network backbone for modeling modular, partially observable agent environments via portable operator tables." />
+  <title>MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling</title>
+  <meta name="description" content="A frozen prior-fitted network completes behavioral operator tables to predict, induce, transfer, route, and stream models of unfamiliar environments." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -425,7 +425,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#method">Architecture</a>
         <a href="#results">Results</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#quickstart">Release</a>
         <a href="#citation">BibTeX</a>
       </nav>
     </div>
@@ -433,26 +433,18 @@
 
   <div class="hero">
     <div class="hero-card">
-      <div class="eyebrow">Prior-Data Fitted Networks for Interactive World Modeling</div>
-      <h1>MosaicPFN: Portable Operator Tables for Agent Environment Modeling</h1>
+      <div class="eyebrow">Behavioral Operator Tables · Prior-Data Fitted Networks</div>
+      <h1>MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling</h1>
       <p class="subtitle">
         <strong>M</strong>echanism-<strong>O</strong>riented <strong>S</strong>ystem <strong>A</strong>nalysis and <strong>I</strong>n-<strong>C</strong>ontext Composition
       </p>
-      <div class="authors">Hongjun Xu &nbsp;&middot;&nbsp; HKBU Knowledge Computation Group (KnowComp)</div>
+      <div class="authors">Hongjun Xu &nbsp;&middot;&nbsp; Jiaxin Bai</div>
       <div class="affil">Department of Computer Science, Hong Kong Baptist University</div>
 
       <div class="btn-row">
         <a class="btn primary" href="MosaicPFN.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           Paper (PDF)
-        </a>
-        <a class="btn" href="https://github.com/HKBU-KnowComp/MosaicPFN" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          Code (GitHub)
-        </a>
-        <a class="btn" href="https://huggingface.co/HKBU-KnowComp/MosaicPFN" target="_blank" rel="noopener">
-          <span>&#129303;</span>
-          Models (Hugging Face)
         </a>
         <a class="btn" href="#citation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
@@ -462,24 +454,24 @@
 
       <div class="stat-grid">
         <div class="stat">
-          <div class="val">18 Envs</div>
-          <div class="lbl">Zero-shot interactive, physical, causal &amp; scientific domains</div>
+          <div class="val">5 Uses</div>
+          <div class="lbl">One masked objective: predict, induce, transfer, route, stream</div>
         </div>
         <div class="stat">
-          <div class="val">19 ms</div>
-          <div class="lbl">Single-pass rollout &amp; reverse induction (91&times; faster than TabICLv2)</div>
+          <div class="val">0.4258</div>
+          <div class="lbl">Reverse emission NLL vs. 0.8280 for same-prior MosaicTF</div>
         </div>
         <div class="stat">
-          <div class="val">&minus;45.5%</div>
-          <div class="lbl">NLL reduction vs. TabICLv2 (&minus;55.7% vs. multi-table KumoRFM-2)</div>
+          <div class="val">0.842</div>
+          <div class="lbl">Novelty-routing AUROC (128 examples)</div>
         </div>
         <div class="stat">
-          <div class="val">75.5%</div>
-          <div class="lbl">Zero-shot object-rule clustering on real C++ AutumnBench (vs. 33.3%)</div>
+          <div class="val">+27.7 MB</div>
+          <div class="lbl">Peak memory growth from T=24 to T=3,072 with blocked carry</div>
         </div>
         <div class="stat">
-          <div class="val">69.8%</div>
-          <div class="lbl">Oracle gap recovered via 8-sample soft posterior transplantation</div>
+          <div class="val">0.3749</div>
+          <div class="lbl">Forward NLL on 16-cell benchmark; same-prior TF is lower at 0.3005</div>
         </div>
       </div>
     </div>
@@ -487,13 +479,11 @@
 
   <main>
     <section id="paradigm">
-      <h2>Agent Environment Modeling via Portable Operator Tables</h2>
+      <h2>Agent Environment Modeling via Behavioral Operator Tables</h2>
       <div class="fig-card">
-        <img src="assets/fig0_agent_paradigm.png" alt="MosaicPFN Paradigm Overview" onclick="openLightbox(this.src)" />
+        <img src="assets/fig0_agent_paradigm.png" alt="Current paper Figure 1: neural, program, and ECS-table representations of a coupled environment step" onclick="openLightbox(this.src)" />
         <div class="caption">
-          <strong>Figure 1: Agent environment modeling via portable operator tables.</strong>
-          <strong>Top:</strong> In an interactive <em>AutumnBench</em>-style room containing known appliances alongside an unseen mechanism, the agent collects a short partially observed rollout, induces the unknown object into a calibrated operator table in one forward pass, and transplants posterior table samples zero-shot into a rearranged room without gradient updates.
-          <strong>Bottom:</strong> Visual mechanism comparison across (a) LLM and program-synthesis world models, (b) static single- and multi-table PFNs, and (c) <strong>MosaicPFN</strong>.
+          <strong>Figure 1: One coupled environment step, three representations.</strong> Neural models entangle rules in dense weights; program search returns per-world code; ECS tables expose local mechanisms and their links. MosaicPFN fills unknown table rows in one forward pass so rules can be reused in a new layout.
         </div>
       </div>
     </section>
@@ -502,249 +492,92 @@
       <h2>Abstract</h2>
       <div class="card">
         <p>
-          Autonomous agents operating in interactive environments must build world models from sparse, partially observed trajectories, infer latent rules of unfamiliar objects, and reuse discovered rules when entering rearranged scenes. Existing neural world models require per-environment retraining, program-synthesis world models incur multi-second search latency and break under stochastic aliasing, and tabular or relational foundation models treat observations as static records without latent state dynamics or module induction.
+          An agent in an unfamiliar environment must infer how objects respond to actions from sparse, partially observed trajectories, while retaining uncertainty and reusing rules across layouts. For finite local mechanisms, a program and a lookup table describe the same function up to latent-state relabeling. MosaicPFN turns environment modeling into completing the missing rows of behavioral operator tables.
         </p>
         <p style="margin-bottom:0;">
-          We introduce <strong>MosaicPFN</strong> (<em>Mechanism-Oriented System Analysis and In-Context Composition</em>), a prior-data fitted network (PFN) paradigm for agent environment modeling built around <strong>portable operator tables</strong> that represent local object dynamics as composable state-transition and observation modules. Pretrained purely on a synthetic coupled-mechanism prior, MosaicPFN couples a library of candidate operator tables with multi-object interaction trajectories in a single forward pass: hierarchical prototype addressing and iterative coupled refinement execute forward environment rollouts while routing unseen objects to an open-world slot; row-aligned reverse heads induce calibrated transition and emission posteriors for unobserved modules so posterior samples can be transplanted zero-shot into new environment layouts; and unrolled slot-anchored recurrence carries latent beliefs across streaming horizons. Across 18 interactive programmatic, physical, causal, and scientific environments including real <em>AutumnBench</em> tasks, MosaicPFN achieves state-of-the-art masked rollout log-likelihood in 19 ms per episode.
+          We introduce <strong>MosaicPFN</strong> (<em>Mechanism-Oriented System Analysis and In-Context Composition</em>), a frozen PFN pretrained on synthetic coupled modular systems. One masked objective supports forward prediction, reverse table induction, cross-layout transfer, novelty routing, and bounded-memory streaming. On a 16-cell forward benchmark, MosaicPFN-M reaches 0.3749 NLL, 0.0475 ECE, and 21.1 ms per episode; the same-prior transformer has a lower short-static NLL of 0.3005. MosaicPFN's clearest gains are in reverse induction (0.4258 emission NLL vs. 0.8280 for the same-prior transformer) and fixed-memory streaming (+27.7 MB peak allocation from T=24 to T=3,072). These results apply to distinct protocols and should not be read as a single leaderboard.
         </p>
       </div>
     </section>
 
     <section id="method">
-      <h2>Bidirectional Operator-Table Interface &amp; Architecture</h2>
+      <h2>Behavioral Operator-Table Interface</h2>
       <div class="pillars">
         <div class="pillar">
-          <span class="pillar-tag tag-purple">Operator Tables</span>
-          <h3>Portable Behavioral Abstraction</h3>
-          <p>Encodes each local object module as a masked state-transition and observation tile invariant to latent state relabelings, unifying smooth ODEs, symbolic chemistry, and discrete interactive programs.</p>
+          <span class="pillar-tag tag-purple">Behavioral Operator Tables</span>
+          <h3>Complete missing rows</h3>
+          <p>For finite discrete local mechanisms, each row maps hidden state and input to a distribution over next state and observation. Masked rows represent unknown behavior.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-tag tag-blue">Prototype Addressing</span>
-          <h3>Coupled Trajectory &amp; Graph Inference</h3>
-          <p>Compresses arbitrary-row candidate tables into fixed-budget prototypes and refines inter-object coupling messages over unknown interaction graphs in one pass.</p>
+          <span class="pillar-tag tag-blue">Single masked objective</span>
+          <h3>Five inference regimes</h3>
+          <p>The same conditional model predicts observations, fills a blank table, transfers inferred rules, routes unexplained objects, and carries summaries across streaming blocks.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-tag tag-teal">Bidirectional Inversion</span>
-          <h3>Reverse Induction &amp; Soft Transplantation</h3>
-          <p>Reconstructs calibrated row posteriors for 100% withheld object modules and marginalizes over posterior table samples in new topologies to avoid hard-MAP aliasing traps.</p>
+          <span class="pillar-tag tag-teal">Reverse induction</span>
+          <h3>Infer a blank mechanism</h3>
+          <p>Condition on a coupled rollout and known object tables to estimate posterior distributions over the missing mechanism's transition and emission rows.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-tag tag-amber">Open-World &amp; Streaming</span>
-          <h3>Unknown Routing &amp; Slot-Anchored Carry</h3>
-          <p>Routes out-of-library objects to a dedicated open-world slot &ell;* while carrying recurrent slot beliefs across 6&times; longer streaming horizons and zero-shot active probing.</p>
+          <span class="pillar-tag tag-amber">Transfer &amp; streaming</span>
+          <h3>Reuse without weight updates</h3>
+          <p>Transfer posterior table samples to a new layout and process long traces in blocks with a fixed-size carried belief state.</p>
         </div>
       </div>
 
       <div class="fig-card">
-        <img src="assets/fig1_mosaic_overview.png" alt="MosaicPFN Bidirectional Interface" onclick="openLightbox(this.src)" />
+        <img src="assets/fig1_mosaic_overview.png" alt="Current paper Figure 2: operator-table library, coupled rollout, and bidirectional outputs" onclick="openLightbox(this.src)" />
         <div class="caption">
-          <strong>Figure 2: Bidirectional operator-table interface.</strong> A candidate module library (including a blank slot for unseen objects) and a partially observed interaction rollout over a hidden coupling graph are coupled in one forward pass to deliver forward simulation, reverse blank-table posterior induction, and zero-shot soft transplantation.
+          <strong>Figure 2: One network, one masked format.</strong> Known and blank operator tables condition on a coupled rollout to support forward prediction, reverse induction, and zero-shot transfer.
         </div>
       </div>
 
-      <div class="fig-card">
-        <img src="assets/fig2_architecture.png" alt="MosaicPFN Architecture" onclick="openLightbox(this.src)" />
-        <div class="caption">
-          <strong>Figure 3: Four-stage MosaicPFN architecture.</strong> Row-set Transformer encoding with learned prototypes, main-trajectory encoding with unrolled slot-anchored recurrent carry, iterative prototype-pooled cross-attention and soft message coupling, and dual trajectory/reverse-table decoding heads.
-        </div>
-      </div>
     </section>
 
     <section id="results">
-      <h2>Zero-Shot Empirical Highlights</h2>
-      <p>
-        All MosaicPFN models and parameter-matched neural baselines are trained strictly on our procedural Dirichlet&ndash;CRP synthetic prior and evaluated zero-shot across 18 unseen external environments without gradient updates.
-      </p>
-
+      <h2>Results by inference regime</h2>
+      <p>All numbers below come from the current v4.1 paper and use separate evaluation protocols. The model is trained on a synthetic prior and evaluated without target-environment gradient updates.</p>
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab(event, 'tab-pareto')">Pareto &amp; Scaling (18 Models)</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-autumn')">Real AutumnBench Walkthrough</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-reverse')">Reverse Induction &amp; Open-World</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-cross')">Cross-Domain &amp; Streaming</button>
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-reverse')">Reverse induction</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-forward')">Forward prediction</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-stream')">Streaming &amp; transfer</button>
       </div>
-
-      <div id="tab-pareto" class="tab-panel active">
+      <div id="tab-reverse" class="tab-panel active">
         <div class="fig-card">
-          <img src="assets/fig3_pareto_scaling.png" alt="Pareto Frontier and Scaling" onclick="openLightbox(this.src)" />
-          <div class="caption">
-            <strong>Accuracy&ndash;latency Pareto frontier across 18 models.</strong> MosaicPFN wins 77/80 sub-mechanism strata against parameter-matched FlatMetaGRU-12M and 74/80 against RelationalGNN-12M, while scaling FlatMetaTF 5.25&times; to 34.64M parameters remains flat near 1.04 NLL.
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Paradigm / Regime</th>
-                <th class="num">Params</th>
-                <th class="num">Mean NLL &darr;</th>
-                <th class="num">Acc &uarr;</th>
-                <th class="num">Latency / Ep</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="ref">
-                <td><code>Ind*</code> (privileged upper ref.)</td>
-                <td>Closed-library exact filter</td>
-                <td class="num">&mdash;</td>
-                <td class="num">0.1733</td>
-                <td class="num">0.939</td>
-                <td class="num">1.4 ms</td>
-              </tr>
-              <tr class="highlight">
-                <td><strong>MosaicPFN-S</strong></td>
-                <td>Operator-table PFN</td>
-                <td class="num">11.94M</td>
-                <td class="num"><strong>0.5484</strong></td>
-                <td class="num"><strong>0.782</strong></td>
-                <td class="num">19.0 ms</td>
-              </tr>
-              <tr class="highlight2">
-                <td><strong>MosaicPFN-S+Rec</strong></td>
-                <td>Operator-table PFN + recurrent carry</td>
-                <td class="num">11.94M</td>
-                <td class="num">0.5514</td>
-                <td class="num">0.779</td>
-                <td class="num">18.9 ms</td>
-              </tr>
-              <tr class="highlight2">
-                <td><strong>MosaicPFN-L</strong></td>
-                <td>Operator-table PFN</td>
-                <td class="num">34.05M</td>
-                <td class="num">0.5527</td>
-                <td class="num">0.776</td>
-                <td class="num">22.7 ms</td>
-              </tr>
-              <tr>
-                <td><code>RelationalGNN-12M</code></td>
-                <td>Parameter-matched message-passing GNN</td>
-                <td class="num">12.06M</td>
-                <td class="num">0.6310</td>
-                <td class="num">0.753</td>
-                <td class="num">9.1 ms</td>
-              </tr>
-              <tr>
-                <td><code>FlatMetaGRU-12M</code></td>
-                <td>Parameter-matched flat sequence GRU</td>
-                <td class="num">11.71M</td>
-                <td class="num">0.7392</td>
-                <td class="num">0.673</td>
-                <td class="num">23.3 ms</td>
-              </tr>
-              <tr>
-                <td><code>TabICLv2</code></td>
-                <td>Single-table tabular foundation model</td>
-                <td class="num">28M</td>
-                <td class="num">1.0070</td>
-                <td class="num">0.600</td>
-                <td class="num">1,741.2 ms</td>
-              </tr>
-              <tr>
-                <td><code>FlatMetaTF-35M</code></td>
-                <td>Parameter-matched flat Transformer</td>
-                <td class="num">34.64M</td>
-                <td class="num">1.0435</td>
-                <td class="num">0.546</td>
-                <td class="num">6.4 ms</td>
-              </tr>
-              <tr>
-                <td><code>KumoRFM-2</code> (strict / oracle FK)</td>
-                <td>Multi-table relational PFN (zero-shot)</td>
-                <td class="num">~30M</td>
-                <td class="num">1.2381 / 1.0650</td>
-                <td class="num">0.442 / 0.537</td>
-                <td class="num">105.4 ms</td>
-              </tr>
-              <tr>
-                <td><code>LightGBM</code></td>
-                <td>Gradient boosted decision trees</td>
-                <td class="num">&mdash;</td>
-                <td class="num">2.0271</td>
-                <td class="num">0.580</td>
-                <td class="num">94.5 ms</td>
-              </tr>
-              <tr>
-                <td><code>DeepSeek-V4-Flash</code> (Direct / CoT)</td>
-                <td>Prompted frontier LLM</td>
-                <td class="num">MoE</td>
-                <td class="num">7.2400 / 7.6975</td>
-                <td class="num">0.196 / 0.163</td>
-                <td class="num">4,860.1 ms</td>
-              </tr>
-            </tbody>
-          </table>
+          <img src="assets/fig4_bidirectional_ool.png" alt="Current v4.1 results for reverse operator-table induction, novelty routing, and cross-layout transfer" onclick="openLightbox(this.src)" />
+          <div class="caption"><strong>Reverse induction and open-world routing.</strong> On the matched 16-pair reverse benchmark, MosaicPFN-M reaches 0.4258 emission NLL versus 0.8280 for the same-prior MosaicTF. Novelty routing reaches 0.842 AUROC on 128 examples; this is a protocol-specific result, not a claim of novelty-detection state of the art.</div>
         </div>
       </div>
-
-      <div id="tab-autumn" class="tab-panel">
+      <div id="tab-forward" class="tab-panel">
         <div class="fig-card">
-          <img src="assets/fig_autumn_walkthrough.png" alt="AutumnBench Walkthrough" onclick="openLightbox(this.src)" />
-          <div class="caption">
-            <strong>End-to-end walkthrough on real C++ AutumnBench interactive programs.</strong> On program <code>VA6FQ</code>, MosaicPFN identifies all five object slots with 100% pointer accuracy, reconstructs 75.0% of the withheld <code>stove_burner_cycle</code> operator rows, and achieves positive Episode-2 transfer via 8-sample soft posterior marginalization (0.297 NLL vs. 0.340 for hard MAP).
-          </div>
+          <img src="assets/fig3_pareto_scaling.png" alt="Current v4.1 forward prediction benchmark results" onclick="openLightbox(this.src)" />
+          <div class="caption"><strong>Forward prediction on the 16-cell, 256-episode benchmark.</strong> MosaicPFN-M reaches 0.3749 NLL, 0.0475 ECE, and 21.1 ms per episode. The same-prior MosaicTF is lower on short static prediction at 0.3005 NLL; MosaicPFN's contribution is the shared table interface and support for induction, transfer, and streaming.</div>
         </div>
       </div>
-
-      <div id="tab-reverse" class="tab-panel">
+      <div id="tab-stream" class="tab-panel">
         <div class="fig-card">
-          <img src="assets/fig4_bidirectional_ool.png" alt="Bidirectional Completion and Open-World Novelty" onclick="openLightbox(this.src)" />
-          <div class="caption">
-            <strong>Reverse blank-table induction, open-world novelty routing, and soft posterior rescue.</strong> MosaicPFN beats 100-sweep collapsed reverse Gibbs sampling on three of four domains in a single forward pass, detects out-of-library mechanisms at 0.87 AUROC (where closed-library exact filtering degrades to 5.06 NLL), and rescues aliased two-hop transfer.
-          </div>
+          <img src="assets/fig5_recurrence_stream.png" alt="Current v4.1 streaming performance and peak-memory scaling" onclick="openLightbox(this.src)" />
+          <div class="caption"><strong>Blocked streaming.</strong> At T=192, carried state reduces tail NLL to 0.5274, compared with 0.8152 for full-context MosaicPFN-M and 0.9204 when block state resets. Peak allocation rises by 27.7 MB from T=24 to T=3,072 (B=4, K=4, L=10, block size 24, RTX 4070 Laptop); quality beyond T=192 was not measured.</div>
+        </div>
+        <div class="fig-card">
+          <img src="assets/fig6_cross_domain.png" alt="Evaluation on unseen scientific dynamics families" onclick="openLightbox(this.src)" />
+          <div class="caption"><strong>Unseen dynamics families.</strong> Zero-shot results cover ecology, neural excitability, chemistry, traffic, and epidemics. Good prediction does not always identify a unique mechanism; for example, pointer accuracy remains low on Traffic and SIRS.</div>
         </div>
       </div>
-
-      <div id="tab-cross" class="tab-panel">
-        <div class="fig-card">
-          <img src="assets/fig6_cross_domain.png" alt="Cross-Domain Scientific Transfer" onclick="openLightbox(this.src)" />
-          <div class="caption">
-            <strong>Cross-domain scientific transfer &amp; L=16 distractor scaling.</strong> MosaicPFN achieves the lowest unknown-DAG NLL across 13/13 coupled and newly added scientific domains (ecology, neural excitability, Brusselator, traffic, epidemics) while restricting L=16 distractor degradation to +0.023 nats.
-          </div>
-        </div>
-        <div class="fig-card">
-          <img src="assets/fig5_recurrence_stream.png" alt="Streaming Belief Transport and Active Probing" onclick="openLightbox(this.src)" />
-          <div class="caption">
-            <strong>Long-horizon slot-anchored belief transport (T=192) &amp; zero-shot active probing.</strong> Unrolled recurrent carry yields &Delta;<sub>rec</sub> = &minus;0.1282 nats under 90%-masked streaming horizons, while zero-shot uncertainty probing accelerates early mechanism identification.
-          </div>
-        </div>
-      </div>
+      <p class="caption" style="margin-top:22px">Scope: forward results use 16 domain–scale cells and 256 episodes; reverse induction uses 16 pairs across four domains; novelty routing uses n=128. Program builders are evaluated separately on a four-cell subset. Latency is descriptive across hardware, and Ind* is a privileged exact-filter reference.</p>
     </section>
 
-    <section id="quickstart">
-      <h2>Quickstart &amp; Pretrained Checkpoints</h2>
-      <div class="code-box">
-        <button class="copy-btn" onclick="copyCode('qs-code', this)">Copy</button>
-<pre id="qs-code" style="margin:0;">git clone https://github.com/HKBU-KnowComp/MosaicPFN.git
-cd MosaicPFN && pip install -e ".[baselines]"
-
-python - &lt;&lt;'PY'
-import numpy as np, torch
-from huggingface_hub import hf_hub_download
-from mosaicpfn import batch_to_torch, make_batch_v3, make_model
-
-ckpt = hf_hub_download(repo_id="HKBU-KnowComp/MosaicPFN", filename="mosaicpfn_l_rec.pt")
-model = make_model("mosaicpfn-l")
-model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=False)["model"])
-model.eval()
-
-batch = batch_to_torch(make_batch_v3(np.random.default_rng(0), B=1, K=4, L=6, T=16, sub_mask="blank", n_blank=1))
-with torch.no_grad():
-    out = model(batch)
-print("Rollout logits:", out["y_logits"].shape, "| Reverse table logits:", out["sub_y_logits"].shape)
-PY</pre>
-      </div>
-    </section>
+    <section id="quickstart"><h2>Release status</h2><p>The current English manuscript and its figures are available here. Code and checkpoint links are omitted until their public availability is confirmed.</p></section>
 
     <section id="citation">
       <h2>Citation</h2>
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode('bib-code', this)">Copy</button>
-<pre id="bib-code" style="margin:0;">@article{mosaicpfn2026,
-  title   = {MosaicPFN: Portable Operator Tables for Agent Environment Modeling},
-  author  = {Xu, Hongjun and HKBU Knowledge Computation Group},
+<pre id="bib-code" style="margin:0;">@misc{xu2026mosaicpfn,
+  title   = {MosaicPFN: Behavioral Operator Tables for Agent Environment Modeling},
+  author  = {Xu, Hongjun and Bai, Jiaxin},
   year    = {2026},
-  url     = {https://hkbu-knowcomp.github.io/MosaicPFN}
+  note    = {Manuscript}
 }</pre>
       </div>
     </section>
@@ -756,8 +589,6 @@ PY</pre>
 
   <footer>
     HKBU Knowledge Computation Group (KnowComp) &middot;
-    <a href="https://github.com/HKBU-KnowComp/MosaicPFN">GitHub</a> &middot;
-    <a href="https://huggingface.co/HKBU-KnowComp/MosaicPFN">Hugging Face</a> &middot;
     <a href="MosaicPFN.pdf">Paper PDF</a>
   </footer>
 

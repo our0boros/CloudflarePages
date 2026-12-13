@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <title>PatchWorld — Executable World Models</title>
+  <meta name="description" content="PatchWorld induces inspectable Python world models from offline interaction traces and repairs them with typed counterexamples.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root { --night:#14212b; --night-2:#263743; --cream:#f6f4ee; --coral:#c64c32; --mint:#176b57; }
+    body { background:#fff; color:#20262b; }
+    .pw-nav { position:relative; background:#fff; border-bottom:1px solid #d9dcde; }
+    .pw-nav .brand,.pw-nav .nav-links a { color:#20262b; }
+    .pw-main { padding-top:0; }
+    .pw-wrap { width:min(1180px,100% - 48px); margin:auto; }
+    .pw-hero { padding:48px 0 38px; background:#fff; border-bottom:1px solid #d9dcde; }
+    .pw-paper { max-width:940px; margin:auto; }
+    .pw-hero .pw-kicker,.pw-label { font:600 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:#176b57; }
+    .pw-hero h1 { max-width:900px; margin:16px 0 12px; font-size:clamp(32px,4.2vw,50px); font-weight:720; line-height:1.12; letter-spacing:-.035em; }
+    .pw-authors { margin:0 0 6px; color:#323a40; font-size:15px; }
+    .pw-affil { margin:0; color:#68727a; font-size:13px; }
+    .pw-status { display:inline-block; margin-top:16px; padding:5px 8px; border:1px solid #aab4ba; color:#4b555c; font:600 9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .pw-abstract { margin-top:26px; padding-top:18px; border-top:2px solid #20262b; }
+    .pw-abstract h2 { margin:0 0 10px; font:600 10px var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+    .pw-abstract p { max-width:900px; margin:0; color:#343c42; font-size:15px; line-height:1.72; }
+    .pw-paper-links { display:flex; gap:16px; flex-wrap:wrap; margin-top:18px; font:600 10px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .pw-paper-links a { color:#176b57; text-decoration:underline; text-underline-offset:3px; }
+    .pw-teaser { display:block; width:100%; height:auto; max-height:420px; margin:24px 0 0; object-fit:contain; background:#f5f6f4; border:1px solid #d0d5d8; }
+    .pw-section { padding:58px 0; border-bottom:1px solid #d9dcde; background:#fff; }
+    .pw-section:nth-child(even) { background:#f5f6f4; }
+    .pw-section h2 { margin:8px 0 18px; font-size:clamp(27px,4vw,42px); font-weight:650; line-height:1.12; letter-spacing:-.035em; }
+    .pw-intro { max-width:780px; color:#39444b; font-size:15px; line-height:1.75; }
+    .pw-grid { display:grid; grid-template-columns:repeat(3,1fr); margin-top:28px; border-top:1px solid #bfc6ca; border-bottom:1px solid #bfc6ca; }
+    .pw-grid article { padding:20px 22px 20px 0; }
+    .pw-grid b { color:#176b57; font:600 10px var(--mono); }
+    .pw-grid h3 { margin:16px 0 8px; font-size:19px; font-weight:650; }
+    .pw-grid p { margin:0; color:#49545b; font-size:13px; line-height:1.65; }
+    .demo-shell { display:grid; grid-template-columns:minmax(300px,1.1fr) minmax(300px,.9fr); border:1px solid #bfc6ca; margin-top:28px; }
+    .demo-visual { padding:22px; background:#f5f6f4; }
+    .demo-top { display:flex; justify-content:space-between; gap:12px; font:600 9px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .demo-top span:last-child { color:var(--mint); }
+    #maze { display:grid; grid-auto-flow:row; width:min(100%,520px); aspect-ratio:13 / 11; margin:22px auto; border:1px solid #64737d; overflow:hidden; }
+    .cell { position:relative; min-width:0; min-height:0; display:grid; place-items:center; overflow:hidden; border:1px solid #d7dfe2; color:#b8c7ce; font:600 11px/1 var(--mono); }
+    .cell.wall { background:#324754; box-shadow:inset 0 0 0 1px #223743; }
+    .cell.visited { background:#c6e5d8; }
+    .cell.visited::after { content:""; position:absolute; width:4px; height:4px; border-radius:50%; background:#176b57; }
+    .cell.agent { background:var(--coral); color:#fff; font-size:clamp(8px,1.3vw,16px); }
+    .cell.goal { color:#176b57; font-size:clamp(8px,1.2vw,15px); }
+    .demo-controls { display:flex; gap:8px; flex-wrap:wrap; }
+    .demo-controls button { padding:9px 12px; border:1px solid #89959b; background:#fff; color:#20262b; cursor:pointer; font:600 9px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .demo-controls button:hover,.demo-controls button:focus-visible { background:#20262b; color:#fff; }
+    .demo-readout { margin-top:16px; min-height:44px; max-height:120px; overflow:auto; color:#176b57; font:11px/1.6 var(--mono); }
+    .demo-code { padding:20px; overflow:auto; max-height:680px; background:#14212b; }
+    .demo-code pre { margin:12px 0 0; white-space:pre; color:#e0e7e5; font:12px/1.75 var(--mono); }
+    .code-muted { color:#a1b0b7; }
+    .code-active { color:#87d0b4; }
+    .code-patch { color:var(--coral); }
+    .pw-poster { display:block; width:100%; margin-top:26px; border:1px solid #bfc6ca; }
+    .pw-figure { display:block; width:100%; max-height:540px; object-fit:contain; margin-top:28px; background:#fff; border:1px solid #d0d5d8; }
+    .pw-results { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:28px; border-top:1px solid #bfc6ca; border-bottom:1px solid #bfc6ca; }
+    .pw-result { padding:20px 22px 20px 0; background:transparent; }
+    .pw-result strong { display:block; color:#176b57; font:700 clamp(27px,4vw,40px) var(--mono); }
+    .pw-result span { display:block; margin-top:8px; color:#39444b; font-size:13px; line-height:1.6; }
+    .pw-caveat { max-width:780px; margin-top:18px; color:#59656c; font-size:12px; line-height:1.65; }
+    .pw-footer { padding:24px 0; color:#59656c; font:10px var(--mono); background:#fff; }
+    .pw-footer a { color:#176b57; }
+    @media(max-width:760px) {
+      .pw-wrap{width:calc(100% - 32px)}
+      .pw-hero{padding:34px 0 28px}
+      .pw-paper{width:calc(100% - 32px)}
+      .pw-dek{max-width:100%}
+      .pw-grid article{padding:16px 12px 16px 0}
+      .pw-results{grid-template-columns:1fr}
+      .pw-result{padding:18px 0}
+      .pw-grid,.pw-results,.demo-shell{grid-template-columns:1fr}
+      .pw-grid article{padding:20px}
+    }
+  </style>
+</head>
+<body class="doc">
+  <header class="nav pw-nav"><a class="brand" href="/" aria-label="Home"><span>HX</span></a><nav class="nav-links" aria-label="Primary"><a href="/work/">Work</a><a href="/projects/mosaicpfn/">MosaicPFN</a><a href="/projects/experiencecompiler/">ExperienceCompiler</a></nav><span class="nav-meta"></span></header>
+  <main class="pw-main">
+    <section class="pw-hero"><div class="pw-paper"><div class="pw-kicker">Research paper</div><h1>PatchWorld: Gradient-Free Optimization of Executable World Models for Agent Environments</h1><p class="pw-authors">Jiaxin Bai, Hongjun Xu, Yue Guo, Yifei Dong, Jiaxuan Xiong, Tianshi Zheng, Yixia Li, Tianqing Fang, Yufei Li, Yisen Gao, Haoyu Huang, Zhongwei Xie, Hong Ting Tsang, Zihao Wang, Lihui Liu, Jeff Z. Pan, and Yangqiu Song</p><p class="pw-affil">Authors affiliated with Hong Kong Baptist University, HKUST, Beijing Institute of Technology, SUSTech, Wayne State University, University of Edinburgh, and independent research.</p><span class="pw-status"></span><div class="pw-abstract"><h2>Abstract</h2><p>Text-based environments expose their state through verbose observations, making it difficult for agents to predict action consequences, plan ahead, and reuse experience. PatchWorld induces standalone executable world models from offline observation-action trajectories using contrastive transition mining and parser-gated staged synthesis. It then applies counterexample-guided replay repair with typed, AST-verified local patches, selecting models on an independent validation split and evaluating on locked held-out tasks. Across ten interactive text environments, the induced models improve offline prediction and support competitive lookahead planning without gradient updates to the frozen predictor.</p></div><div class="pw-paper-links"><a href="PatchWorld.pdf">Paper PDF ↗</a><a href="https://github.com/our0boros/PatchWorld-Resubmit">Code ↗</a><a href="#demo">Interactive replay ↓</a></div><img class="pw-teaser" src="teaser.png" alt="PatchWorld cabinet benchmark example and world-model induction schematic"></div></section>
+    <section class="pw-section"><div class="pw-wrap"><div class="pw-label">01 / The idea</div><h2>Learn a model you can inspect.</h2><p class="pw-intro">Text environments hide their state behind verbose observations. PatchWorld separates parsing, belief-state prediction, and observation readout. Contrastive transition mining supplies successful actions and failed preconditions. Typed replay and counterexample-guided repair improve the model while keeping repair, model selection, and locked testing on separate data splits.</p><div class="pw-grid"><article><b>01 / INDUCE</b><h3>From traces to code</h3><p>Mine action–outcome contrasts and synthesize a modular Python model with explicit parse, predict, and readout stages.</p></article><article><b>02 / VALIDATE</b><h3>Replay the evidence</h3><p>Check model predictions against typed observations and transitions on a dedicated repair split.</p></article><article><b>03 / REPAIR</b><h3>Patch counterexamples</h3><p>Accept a local edit only when replay errors fall; select the final model on an independent validation split.</p></article></div><img class="pw-figure" src="fig3-induction.svg" alt="PatchWorld induction, replay validation, and counterexample-guided repair pipeline"></div></section>
+    <section class="pw-section" id="demo"><div class="pw-wrap"><div class="pw-label">02 / Browser replay</div><h2>Follow one real maze trace.</h2><p class="pw-intro">This playback loads a held-out Maze task and its recorded model predictions, then renders positions and observed walls. The released induced Python is displayed read-only; browser controls step through saved outputs and never execute the model.</p><div class="demo-shell"><div class="demo-visual"><div class="demo-top"><span id="task-label">MAZE / LOADING</span><span id="demo-state">RECORDED TRACE</span></div><div id="maze" role="img" aria-label="Held-out maze trajectory replay"></div><div class="demo-controls"><button id="back" type="button">Previous</button><button id="step" type="button">Next step</button><button id="probe" type="button">Counterfactual probe</button><button id="reset" type="button">Reset</button></div><div class="demo-readout" id="readout" aria-live="polite">Loading the recorded trace…</div></div><div class="demo-code"><div class="demo-top"><span>INDUCED MODEL SOURCE</span><a href="maze_world_model.py" style="color:var(--mint)">OPEN PY ↗</a></div><pre id="code-view">Loading the released MazeWorldModel source…</pre></div></div><p class="pw-caveat">Maze task 163 from the locked test pool: 12 actions, start (3, 1), goal (1, 11). The backdrop shows the complete layout for context; mint dots mark visited cells where local wall observations are recorded. Each step replays a saved prediction/outcome pair from the induced model. Counterfactual probes use the recorded belief after step 4 and are diagnostics, not held-out benchmark outcomes.</p><img class="pw-poster" src="patchworld-poster.png" alt="Diagram of an executable model receiving a counterexample and a repaired transition path"></div></section>
+    <section class="pw-section"><div class="pw-wrap"><div class="pw-label">03 / Reported results</div><h2>Evaluate prediction and decisions separately.</h2><p class="pw-intro">The clean Plan A evaluation spans 10 AgentGym and BALROG interfaces. Offline results use 2,775 held-out transitions; live planning uses 50 shared tasks per interface (500 episodes per arm) with DeepSeek-V4-Flash.</p><div class="pw-results"><div class="pw-result"><strong>0.795</strong><span>Highest evaluated code-based observation fidelity: Belief-Exec macro Token F1 (L1).</span></div><div class="pw-result"><strong>64.0%</strong><span>Belief-Exec H=3 live success over 500 episodes; tied with PoE-World (p=1.0).</span></div><div class="pw-result"><strong>+11.4 pp</strong><span>Over POMDP-Coder in paired H=3 success; Holm-adjusted p &lt; 0.05.</span></div></div><p class="pw-caveat">Simple reaches 64.2% pooled success and H=1 reaches 65.4%; H=3 is not uniformly best. “Zero LLM calls” applies only to the frozen predictor, not the full agent/controller. Reported live results include domain-specific reversals.</p></div></section>
+  </main>
+  <footer class="pw-footer"><div class="pw-wrap"><a href="/work/">← All work</a> &nbsp;·&nbsp; PatchWorld · Hongjun Xu and collaborators</div></footer>
+  <script src="/projects/patchworld/demo.js"></script>
+</body>
+</html>
